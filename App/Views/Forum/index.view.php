@@ -72,8 +72,8 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
     <a href="<?= $addUrl ?>" class="btn btn-primary">Pridať novú tému</a>
     <div class="sort">
         <span class="sort-label">Zoradiť podľa:</span>
-        <button type="button" class="btn">Dátum</button>
-        <button type="button" class="btn">Počet odpovedí</button>
+        <button type="button" class="btn btn-primary" data-sort="created">Dátum <span class="sort-arrow">↓</span></button>
+        <button type="button" class="btn" data-sort="replies">Počet odpovedí <span class="sort-arrow"></span></button>
     </div>
 </div>
 
@@ -93,8 +93,13 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
             <tbody>
             <!-- Riadky tem sa nacitaju z DB. Vytvorene s pomocou AI (Claude). -->
             <?php foreach ($topics as $topic) { ?>
-                <?php $lastPost = $topic->getLastPost(); ?>
-                <tr>
+                <?php
+                $lastPost = $topic->getLastPost();
+                $postCount = $topic->getPostCount();
+                ?>
+                <!-- data- atributy cita JavaScript pri hladani a zoradovani tem -->
+                <tr data-title="<?= e($topic->getTitle()) ?>" data-author="<?= e($topic->getAuthor()) ?>"
+                    data-created="<?= e($topic->getCreatedAt()) ?>" data-replies="<?= $postCount ?>">
                     <td class="author">
                         <img src="<?= $link->asset('images/logo.svg') ?>" alt="Avatar" width="32" height="32" class="avatar">
                         <a href="<?= $link->url('profile.index') ?>"><?= e($topic->getAuthor()) ?></a>
@@ -103,7 +108,7 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
                         <a href="<?= $link->url('forum.topic', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>
                         <div class="muted">Pridané <?= date('j. n. Y', strtotime($topic->getCreatedAt())) ?></div>
                     </td>
-                    <td class="count"><span class="badge"><?= $topic->getPostCount() ?></span></td>
+                    <td class="count"><span class="badge"><?= $postCount ?></span></td>
                     <!-- Ziadna odpoved -> posledna odpoved sa nezobrazuje -->
                     <td class="last-reply">
                         <?php if ($lastPost != null) { ?>
