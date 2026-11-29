@@ -17,6 +17,8 @@ class TopicTable {
     constructor(tableBody) {
         this.tableBody = tableBody;
         this.rows = [];
+        this.sortKey = 'created';
+        this.descending = true;
 
         let elements = tableBody.querySelectorAll('tr');
         for (let i = 0; i < elements.length; i++) {
@@ -47,6 +49,43 @@ class TopicTable {
             this.emptyRow.remove();
         }
     }
+
+    sort(key) {
+        if (this.sortKey === key) {
+            this.descending = !this.descending;
+        } else {
+            this.sortKey = key;
+            this.descending = true;
+        }
+        this.rows.sort((a, b) => this.compare(a, b));
+        for (let i = 0; i < this.rows.length; i++) {
+            this.tableBody.appendChild(this.rows[i].element);
+        }
+    }
+
+    compare(a, b) {
+        let result = 0;
+        if (this.sortKey === 'replies') {
+            result = a.replies - b.replies;
+        } else if (a.created < b.created) {
+            result = -1;
+        } else if (a.created > b.created) {
+            result = 1;
+        }
+        if (this.descending) {
+            result = -result;
+        }
+        return result;
+    }
+}
+
+function markSortButton(buttons, activeButton, descending) {
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('btn-primary');
+        buttons[i].querySelector('.sort-arrow').textContent = '';
+    }
+    activeButton.classList.add('btn-primary');
+    activeButton.querySelector('.sort-arrow').textContent = descending ? '↓' : '↑';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -65,4 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         table.filter(searchInput.value);
     });
+
+    let sortButtons = document.querySelectorAll('.sort button');
+    for (let i = 0; i < sortButtons.length; i++) {
+        sortButtons[i].addEventListener('click', () => {
+            table.sort(sortButtons[i].getAttribute('data-sort'));
+            markSortButton(sortButtons, sortButtons[i], table.descending);
+        });
+    }
 });
