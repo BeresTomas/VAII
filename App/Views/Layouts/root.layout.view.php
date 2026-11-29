@@ -14,6 +14,7 @@
     <title><?= App\Configuration::APP_NAME ?> – Diskusné fórum pre včelárov</title>
     <link rel="icon" type="image/svg+xml" href="<?= $link->asset('images/logo.svg') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
+    <script src="<?= $link->asset('js/script.js') ?>"></script>
 </head>
 <body>
 
