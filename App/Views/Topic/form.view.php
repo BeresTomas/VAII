@@ -23,7 +23,8 @@ $categoryId = isset($category) ? $category->getId() : '';
     </ul>
 <?php } ?>
 
-<form method="post" action="<?= $link->url('topic.save') ?>" class="editor-form">
+<form method="post" action="<?= $link->url('topic.save') ?>" class="editor-form"
+      data-preview-url="<?= $link->url('post.preview') ?>">
     <!-- Skryte id - pri novej teme je prazdne, pri uprave obsahuje id upravovanej temy -->
     <input type="hidden" name="id" value="<?= e($id) ?>">
     <!-- Kategoria, do ktorej sa nova tema ulozi. Prazdna = koren fora. -->

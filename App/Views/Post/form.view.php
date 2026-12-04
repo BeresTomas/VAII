@@ -17,7 +17,8 @@
     </ul>
 <?php } ?>
 
-<form method="post" action="<?= $link->url('post.save') ?>" class="editor-form">
+<form method="post" action="<?= $link->url('post.save') ?>" class="editor-form"
+      data-preview-url="<?= $link->url('post.preview') ?>">
     <!-- Skryte id - pri novej odpovedi je prazdne, pri uprave obsahuje id upravovanej odpovede -->
     <input type="hidden" name="id" value="<?= e($post->getId()) ?>">
 

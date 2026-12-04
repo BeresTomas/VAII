@@ -4,6 +4,7 @@
 
 namespace App\Controllers;
 
+use App\Helpers\BbCode;
 use App\Models\Post;
 use App\Models\Topic;
 use Exception;
@@ -150,6 +151,24 @@ class PostController extends BaseController
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }
         return $this->redirect($this->url('forum.topic', ['id' => $post->getTopicId()]));
+    }
+
+    /**
+     * Converts the text from the form (of a reply or a topic) to HTML for the preview. JavaScript sends the form
+     * by fetch() and shows the returned HTML, so the page is not reloaded.
+     *
+     * @param Request $request
+     * @return Response JSON {"html": "..."}
+     * @throws HttpException
+     */
+    public function preview(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $html = BbCode::toHtml((string)$request->value('text'));
+        return $this->json(['html' => $html]);
     }
 
     /**

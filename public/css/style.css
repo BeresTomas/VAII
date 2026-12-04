@@ -947,6 +947,25 @@ a.btn:hover {
   margin-bottom: 6px;
 }
 
+/* Nahlad textu pred odoslanim (vytvara ho JavaScript) */
+.text-preview {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px dashed #d0c3ad;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.text-preview h3 {
+  margin: 0 0 8px;
+  color: #2f5d3a;
+  font-size: 14px;
+}
+
+.preview-button {
+  margin-right: 6px;
+}
+
 /* Chybove hlasenia formulara temy (zo servera). Pridane s pomocou AI (Claude). */
 .form-errors {
   margin: 0 0 12px;

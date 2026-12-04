@@ -134,6 +134,41 @@ class TextEditor {
             toolbar.appendChild(button);
         }
         this.textarea.before(toolbar);
+
+        this.preview = document.createElement('div');
+        this.preview.className = 'text-preview';
+        this.preview.style.display = 'none';
+        let title = document.createElement('h3');
+        title.textContent = 'Náhľad';
+        this.previewText = document.createElement('div');
+        this.previewText.className = 'post-text';
+        this.preview.appendChild(title);
+        this.preview.appendChild(this.previewText);
+        this.textarea.after(this.preview);
+
+        let previewButton = document.createElement('button');
+        previewButton.type = 'button';
+        previewButton.className = 'btn preview-button';
+        previewButton.textContent = 'Náhľad';
+        previewButton.addEventListener('click', () => {
+            this.showPreview();
+        });
+        form.querySelector('button[type="submit"]').before(previewButton);
+    }
+
+    async showPreview() {
+        let response = await fetch(this.form.getAttribute('data-preview-url'), {
+            method: 'POST',
+            headers: {'Accept': 'application/json'},
+            body: new FormData(this.form)
+        });
+        if (response.ok) {
+            let data = await response.json();
+            this.previewText.innerHTML = data.html;
+        } else {
+            this.previewText.textContent = 'Náhľad sa nepodarilo načítať.';
+        }
+        this.preview.style.display = '';
     }
 
     insertTag(tag) {
