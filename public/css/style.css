@@ -798,7 +798,6 @@ a.btn:hover {
 
 /* Kod v prispevku - samostatny blok s neproporcionalnym pismom */
 .post-code {
-  display: block;
   margin: 8px 0;
   padding: 8px 12px;
   border: 1px solid #d0c3ad;

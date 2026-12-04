@@ -27,7 +27,7 @@ class BbCode
         $html = preg_replace('/\[i\](.*?)\[\/i\]/s', '<em>$1</em>', $html);
         $html = preg_replace('/\[u\](.*?)\[\/u\]/s', '<u>$1</u>', $html);
         $html = preg_replace('/\[quote\](.*?)\[\/quote\]\r?\n?/s', '<blockquote class="post-quote">$1</blockquote>', $html);
-        $html = preg_replace('/\[code\](.*?)\[\/code\]\r?\n?/s', '<code class="post-code">$1</code>', $html);
+        $html = preg_replace('/\[code\](.*?)\[\/code\]\r?\n?/s', '<div class="post-code"><code>$1</code></div>', $html);
         $html = preg_replace('/\[\*\]([^\r\n]*)\r?\n?/', '<li>$1</li>', $html);
         $html = preg_replace('/\[list\]\s*(.*?)\[\/list\]\r?\n?/s', '<ul>$1</ul>', $html);
         $html = preg_replace('/\[url\](https?:\/\/[^\s\[\]<]+)\[\/url\]/', '<a href="$1">$1</a>', $html);
