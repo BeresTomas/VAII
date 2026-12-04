@@ -785,8 +785,26 @@ a.btn:hover {
   border-bottom: 1px solid #eee;
 }
 
-.post-body p {
+/* Text prispevku - dlhy odkaz sa zalomi, aby na mobile nepretiekol */
+.post-text {
   margin: 0 0 12px;
+  overflow-wrap: break-word;
+}
+
+.post-text ul {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+/* Kod v prispevku - samostatny blok s neproporcionalnym pismom */
+.post-code {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid #d0c3ad;
+  border-radius: 4px;
+  background-color: #faf6ef;
+  font-family: monospace;
 }
 
 /* Nahlady fotiek v prispevku - odsadenie od paticky pod nimi */
