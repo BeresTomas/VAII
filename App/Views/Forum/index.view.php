@@ -16,7 +16,9 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
 <nav class="breadcrumb">
     <a href="<?= $link->url('forum.index') ?>">Fórum</a>
     <?php if ($category != null) { ?>
-        / <span><?= e($category->getName()) ?></span>
+        <?php foreach ($category->getPath() as $pathCategory) { ?>
+            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
+        <?php } ?>
     <?php } ?>
 </nav>
 

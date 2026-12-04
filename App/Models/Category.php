@@ -59,6 +59,34 @@ class Category extends Model
     }
 
     /**
+     * Returns the parent category, or null if this is a main category.
+     *
+     * @return Category|null
+     * @throws \Exception
+     */
+    public function getParent(): ?Category
+    {
+        return Category::getOne($this->parent_id);
+    }
+
+    /**
+     * Returns the list of categories from the main category down to this one (for the breadcrumb navigation).
+     *
+     * @return Category[]
+     * @throws \Exception
+     */
+    public function getPath(): array
+    {
+        $path = [$this];
+        $parent = $this->getParent();
+        while ($parent != null) {
+            array_unshift($path, $parent);
+            $parent = $parent->getParent();
+        }
+        return $path;
+    }
+
+    /**
      * Returns the number of topics directly in this category (topics in subcategories are not counted).
      *
      * @return int

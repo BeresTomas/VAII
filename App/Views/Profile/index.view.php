@@ -92,7 +92,7 @@
             <div class="section-body">
                 <ul class="profile-active">
                     <li><a href="#">Začínajúci včelár</a> <span class="badge">128</span></li>
-                    <li><a href="<?= $link->url('forum.index') ?>">Voľná debata</a> <span class="badge">96</span></li>
+                    <li><a href="<?= $link->url('forum.index', ['id' => 9]) ?>">Voľná debata</a> <span class="badge">96</span></li>
                     <li><a href="#">Choroby včiel</a> <span class="badge">54</span></li>
                 </ul>
             </div>
@@ -115,7 +115,7 @@
         <!-- Casova os aktivity - kazda polozka je samostatna karta -->
         <article class="card activity-item">
             <div class="activity-head">
-                <span>Založil tému vo <a href="<?= $link->url('forum.index') ?>">Voľná debata</a></span>
+                <span>Založil tému vo <a href="<?= $link->url('forum.index', ['id' => 9]) ?>">Voľná debata</a></span>
                 <span>Pred 2 dňami</span>
             </div>
             <h3><a href="<?= $link->url('forum.topic', ['id' => 1]) ?>">Primiešavate aj vy štipku soli do sirupu?</a></h3>

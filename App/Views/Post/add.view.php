@@ -5,7 +5,6 @@
 
 <nav class="breadcrumb">
     <a href="<?= $link->url('forum.index') ?>">Fórum</a> /
-    <a href="<?= $link->url('forum.index') ?>">Voľná debata</a> /
     <span>Nová odpoveď</span>
 </nav>
 

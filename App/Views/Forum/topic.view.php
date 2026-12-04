@@ -12,15 +12,21 @@ $actionUrl = $user->isLoggedIn() ? '#' : App\Configuration::LOGIN_URL;
 // Upravit a zmazat temu moze jej autor alebo admin (rovnaka kontrola je aj v TopicController::authorize).
 // Roly zatial nemame, admin je testovaci ucet s menom Admin.
 $canManage = $user->isLoggedIn() && ($user->getName() == 'Admin' || $user->getName() == $topic->getAuthor());
+
+$category = $topic->getCategory();
 ?>
 <!-- Detail temy - tema aj jej odpovede su z DB.
      Generovane s pomocou AI (Claude) a upravene. -->
 
 <!-- Omrvinkova navigacia -->
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a> /
-    <a href="<?= $link->url('forum.index') ?>">Voľná debata</a> /
-    <span><?= e($topic->getTitle()) ?></span>
+    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
+    <?php if ($category != null) { ?>
+        <?php foreach ($category->getPath() as $pathCategory) { ?>
+            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
+        <?php } ?>
+    <?php } ?>
+    / <span><?= e($topic->getTitle()) ?></span>
 </nav>
 
 <!-- Tlacidla k teme a strankovanie -->
