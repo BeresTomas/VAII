@@ -120,14 +120,14 @@ class TextEditor {
         this.textarea = form.querySelector('textarea');
 
         let tags = ['b', 'i', 'u', 'quote', 'code', 'list', 'url'];
-        let labels = ['B', 'I', 'U', 'Citát', 'Kód', 'Zoznam', 'Odkaz'];
+        let labels = ['<strong>B</strong>', '<em>i</em>', '<u>u</u>', 'Citát', 'Kód', 'Zoznam', 'Odkaz'];
         let toolbar = document.createElement('div');
         toolbar.className = 'editor-toolbar';
         for (let i = 0; i < tags.length; i++) {
             let button = document.createElement('button');
             button.type = 'button';
             button.className = 'btn';
-            button.textContent = labels[i];
+            button.innerHTML = labels[i];
             button.addEventListener('click', () => {
                 this.insertTag(tags[i]);
             });
