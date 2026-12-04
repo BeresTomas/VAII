@@ -920,6 +920,7 @@ a.btn:hover {
 }
 
 .reply-form input[type="text"],
+.reply-form input[type="password"],
 .reply-form select,
 .reply-form textarea {
   display: block;
@@ -936,6 +937,12 @@ a.btn:hover {
 
 .reply-form .btn {
   min-height: 44px;
+}
+
+/* Prihlasenie a registracia - uzsi formular v strede stranky */
+.auth-form {
+  max-width: 420px;
+  margin: 24px auto;
 }
 
 /* Panel s tlacidlami na formatovanie textu (vytvara ho JavaScript) */

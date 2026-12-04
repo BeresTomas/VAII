@@ -53,7 +53,7 @@ class AuthController extends BaseController
             }
         }
 
-        $message = $logged === false ? 'Bad username or password' : null;
+        $message = $logged === false ? 'Nesprávne meno alebo heslo.' : null;
         return $this->html(compact("message"));
     }
 
