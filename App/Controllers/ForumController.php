@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Category;
 use App\Models\Post;
 use App\Models\Topic;
 use Exception;
@@ -14,27 +15,44 @@ use Framework\Http\Responses\Response;
  * Class ForumController
  * Handles the forum pages (categories, topics).
  *
- * Topics are loaded from the database, the rest of the content is still static.
+ * Categories, topics and replies are loaded from the database, the rest of the content is still static.
  *
  * @package App\Controllers
  */
 class ForumController extends BaseController
 {
     /**
-     * Displays the forum category page with its subcategories and topics.
+     * Displays the forum page. Without an id it is the root of the forum (main categories and topics
+     * without a category), with an id it is one category with its subcategories and topics.
      *
      * @return Response The response object containing the rendered HTML for the forum page.
      * @throws HttpException
      */
     public function index(Request $request): Response
     {
-        // Nacitanie tem z DB, najnovsie hore. Vytvorene s pomocou AI (Claude).
+        // Nacitanie kategorii a tem z DB, najnovsie temy hore. Vytvorene s pomocou AI (Claude).
+        $id = (int)$request->value('id');
+        $category = null;
+
+        if ($id > 0) {
+            $category = Category::getOne($id);
+            if (is_null($category)) {
+                throw new HttpException(404);
+            }
+        }
+
         try {
-            $topics = Topic::getAll(null, [], 'createdAt DESC');
+            if ($category == null) {
+                $categories = Category::getAll('`parent_id` IS NULL');
+                $topics = Topic::getAll('`category_id` IS NULL', [], 'createdAt DESC');
+            } else {
+                $categories = Category::getAll('`parent_id` = ?', [$id]);
+                $topics = Topic::getAll('`category_id` = ?', [$id], 'createdAt DESC');
+            }
         } catch (Exception $e) {
             throw new HttpException(500, "DB Chyba: " . $e->getMessage());
         }
-        return $this->html(compact('topics'));
+        return $this->html(compact('category', 'categories', 'topics'));
     }
 
     /**

@@ -57,4 +57,31 @@ class Category extends Model
     {
         $this->parent_id = $parentId;
     }
+
+    /**
+     * Returns the number of topics directly in this category (topics in subcategories are not counted).
+     *
+     * @return int
+     * @throws \Exception
+     */
+    public function getTopicCount(): int
+    {
+        return Topic::getCount('`category_id` = ?', [$this->id]);
+    }
+
+    /**
+     * Returns the number of replies in all topics directly in this category.
+     *
+     * @return int
+     * @throws \Exception
+     */
+    public function getPostCount(): int
+    {
+        $topics = Topic::getAll('`category_id` = ?', [$this->id]);
+        $count = 0;
+        foreach ($topics as $topic) {
+            $count = $count + $topic->getPostCount();
+        }
+        return $count;
+    }
 }
