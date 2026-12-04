@@ -607,6 +607,16 @@ tbody tr:nth-child(even) {
   background-color: #ffffff;
 }
 
+/* Zoznam tem a odpovedi na profile - polozky oddelene tenkou ciarou */
+.profile-list .activity-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-list .activity-item:last-child {
+  border-bottom: none;
+}
+
 /* Hlavicka polozky aktivity: typ akcie vlavo, cas vpravo, malym pismom */
 .activity-head {
   display: flex;

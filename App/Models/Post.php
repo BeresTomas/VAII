@@ -63,4 +63,15 @@ class Post extends Model
     {
         $this->topic_id = $topicId;
     }
+
+    /**
+     * Returns the topic this post (reply) belongs to.
+     *
+     * @return Topic|null
+     * @throws \Exception
+     */
+    public function getTopic(): ?Topic
+    {
+        return Topic::getOne($this->topic_id);
+    }
 }
