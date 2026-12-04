@@ -19,6 +19,7 @@ class Topic extends Model
     protected ?string $text;
     protected ?string $createdAt;
     protected ?string $author;
+    protected ?int $category_id = null;
 
     public function getId(): ?int
     {
@@ -68,6 +69,27 @@ class Topic extends Model
     public function setAuthor(string $author): void
     {
         $this->author = $author;
+    }
+
+    public function getCategoryId(): ?int
+    {
+        return $this->category_id;
+    }
+
+    public function setCategoryId(?int $categoryId): void
+    {
+        $this->category_id = $categoryId;
+    }
+
+    /**
+     * Returns the category of this topic, or null if the topic is in the root of the forum.
+     *
+     * @return Category|null
+     * @throws \Exception
+     */
+    public function getCategory(): ?Category
+    {
+        return Category::getOne($this->category_id);
     }
 
     /**
