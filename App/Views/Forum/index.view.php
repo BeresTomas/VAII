@@ -121,7 +121,7 @@ $canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isA
                         data-created="<?= e($topic->getCreatedAt()) ?>" data-replies="<?= $postCount ?>">
                         <td class="author">
                             <img src="<?= $link->asset('images/logo.svg') ?>" alt="Avatar" width="32" height="32" class="avatar">
-                            <a href="<?= $link->url('profile.index') ?>"><?= e($topic->getAuthor()) ?></a>
+                            <a href="<?= $link->url('profile.index', ['login' => $topic->getAuthor()]) ?>"><?= e($topic->getAuthor()) ?></a>
                         </td>
                         <td>
                             <a href="<?= $link->url('forum.topic', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>

@@ -52,7 +52,7 @@ $category = $topic->getCategory();
         <div class="post-author">
             <img src="<?= $link->asset('images/logo.svg') ?>" alt="Profilová fotka – <?= e($topic->getAuthor()) ?>" width="64" height="64" class="avatar">
             <div>
-                <h2><a href="<?= $link->url('profile.index') ?>"><?= e($topic->getAuthor()) ?></a></h2>
+                <h2><a href="<?= $link->url('profile.index', ['login' => $topic->getAuthor()]) ?>"><?= e($topic->getAuthor()) ?></a></h2>
                 <span class="badge">Autor témy</span>
             </div>
         </div>
@@ -119,7 +119,7 @@ $category = $topic->getCategory();
             <div class="post-author">
                 <img src="<?= $link->asset('images/logo.svg') ?>" alt="Profilová fotka – <?= e($post->getAuthor()) ?>" width="64" height="64" class="avatar">
                 <div>
-                    <h2><a href="<?= $link->url('profile.index') ?>"><?= e($post->getAuthor()) ?></a></h2>
+                    <h2><a href="<?= $link->url('profile.index', ['login' => $post->getAuthor()]) ?>"><?= e($post->getAuthor()) ?></a></h2>
                     <?php if ($post->getAuthor() == $topic->getAuthor()) { ?>
                         <span class="badge">Autor témy</span>
                     <?php } ?>
