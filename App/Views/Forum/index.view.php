@@ -62,6 +62,62 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
                 <td class="count"><span class="badge">5</span></td>
                 <td class="count"><span class="badge">78</span></td>
             </tr>
+            <tr>
+                <td>
+                    <a href="#">Chov včelích matiek</a>
+                    <div class="muted">Odchov, výmena a označovanie matiek</div>
+                </td>
+                <td class="count"><span class="badge">3</span></td>
+                <td class="count"><span class="badge">35</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">Liečenie včiel</a>
+                    <div class="muted">Choroby a škodcovia včiel a ich liečenie</div>
+                </td>
+                <td class="count"><span class="badge">6</span></td>
+                <td class="count"><span class="badge">64</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">Včelie produkty</a>
+                    <div class="muted">Med, vosk, peľ, propolis a ich spracovanie</div>
+                </td>
+                <td class="count"><span class="badge">4</span></td>
+                <td class="count"><span class="badge">51</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">Bazár</a>
+                    <div class="muted">Predaj a kúpa včelstiev, medu a vybavenia</div>
+                </td>
+                <td class="count"><span class="badge">8</span></td>
+                <td class="count"><span class="badge">30</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">Stroje a náradie</a>
+                    <div class="muted">Medomety, úle, rámiky a ďalšie vybavenie</div>
+                </td>
+                <td class="count"><span class="badge">5</span></td>
+                <td class="count"><span class="badge">47</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">FAQ</a>
+                    <div class="muted">Najčastejšie otázky a odpovede</div>
+                </td>
+                <td class="count"><span class="badge">2</span></td>
+                <td class="count"><span class="badge">12</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#">Off topic</a>
+                    <div class="muted">Rozhovory o všetkom, čo nesúvisí so včelami</div>
+                </td>
+                <td class="count"><span class="badge">7</span></td>
+                <td class="count"><span class="badge">89</span></td>
+            </tr>
             </tbody>
         </table>
     </div>
