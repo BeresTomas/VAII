@@ -83,6 +83,7 @@ class AuthController extends BaseController
                 $user->setLogin($login);
                 $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
                 $user->setRole('user');
+                $user->setCreatedAt(date('Y-m-d H:i:s'));
                 try {
                     $user->save();
                 } catch (Exception $e) {

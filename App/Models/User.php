@@ -21,6 +21,7 @@ class User extends Model implements IIdentity
     protected ?string $login;
     protected ?string $password;
     protected ?string $role;
+    protected ?string $createdAt;
 
     public function getId(): ?int
     {
@@ -60,6 +61,31 @@ class User extends Model implements IIdentity
     public function setRole(string $role): void
     {
         $this->role = $role;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(string $createdAt): void
+    {
+        $this->createdAt = $createdAt;
+    }
+
+    /**
+     * Returns the name of the role in Slovak (shown on the profile page).
+     *
+     * @return string
+     */
+    public function getRoleName(): string
+    {
+        if ($this->role == 'admin') {
+            return 'Administrátor';
+        } elseif ($this->role == 'moderator') {
+            return 'Moderátor';
+        }
+        return 'Používateľ';
     }
 
     /**
