@@ -4,6 +4,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Category;
 use App\Models\Topic;
 use Exception;
 use Framework\Core\BaseController;
@@ -59,14 +60,17 @@ class TopicController extends BaseController
     }
 
     /**
-     * Shows the empty form for a new topic.
+     * Shows the empty form for a new topic. The topic will be added to the category from the URL,
+     * without a category it will be in the root of the forum.
      *
      * @param Request $request
      * @return Response
+     * @throws Exception
      */
     public function add(Request $request): Response
     {
-        return $this->html();
+        $category = $this->getCategory($request);
+        return $this->html(compact('category'));
     }
 
     /**
@@ -106,9 +110,13 @@ class TopicController extends BaseController
             }
         } else {
             $topic = new Topic();
-            // Datum zalozenia a autor sa nastavia len pri novej teme, pri uprave zostanu povodne
+            // Datum zalozenia, autor a kategoria sa nastavia len pri novej teme, pri uprave zostanu povodne
             $topic->setCreatedAt(date('Y-m-d H:i:s'));
             $topic->setAuthor($this->user->getName());
+            $category = $this->getCategory($request);
+            if ($category != null) {
+                $topic->setCategoryId($category->getId());
+            }
         }
 
         // (string) zmeni null na prazdny text, trim odstrani medzery na zaciatku a konci
@@ -118,7 +126,8 @@ class TopicController extends BaseController
         $formErrors = $this->formErrors($topic);
         if (count($formErrors) > 0) {
             // Formular sa zobrazi znova aj s chybami a s tym, co pouzivatel uz napisal
-            return $this->html(compact('topic', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+            $category = $topic->getCategory();
+            return $this->html(compact('topic', 'category', 'formErrors'), ($id > 0) ? 'edit' : 'add');
         }
 
         try {
@@ -130,7 +139,7 @@ class TopicController extends BaseController
     }
 
     /**
-     * Deletes the topic (only with POST) and goes back to the forum page.
+     * Deletes the topic (only with POST) and goes back to its category.
      * Its replies are deleted by the database (ON DELETE CASCADE).
      *
      * @param Request $request
@@ -155,7 +164,28 @@ class TopicController extends BaseController
         } catch (Exception $e) {
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }
-        return $this->redirect($this->url('forum.index'));
+        return $this->redirect($this->url('forum.index', ['id' => $topic->getCategoryId()]));
+    }
+
+    /**
+     * Returns the category with the id from the request (field category_id), or null if there is no id
+     * (the root of the forum). A category that does not exist gives the error 404.
+     *
+     * @param Request $request
+     * @return Category|null
+     * @throws Exception
+     */
+    private function getCategory(Request $request): ?Category
+    {
+        $categoryId = (int)$request->value('category_id');
+        if ($categoryId == 0) {
+            return null;
+        }
+        $category = Category::getOne($categoryId);
+        if (is_null($category)) {
+            throw new HttpException(404);
+        }
+        return $category;
     }
 
     /**

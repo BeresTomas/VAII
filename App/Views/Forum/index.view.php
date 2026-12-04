@@ -6,8 +6,10 @@
 /** @var \App\Models\Topic[] $topics */
 /** @var \Framework\Auth\AppUser $user */
 
-// Neprihlaseneho posle tlacidlo Pridat novu temu na Login (rovnako ako v detaile temy)
-$addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOGIN_URL;
+// Neprihlaseneho posle tlacidlo Pridat novu temu na Login (rovnako ako v detaile temy).
+// Nova tema sa zalozi v aktualnej kategorii, v koreni fora je $categoryId null a parameter sa do URL neprida.
+$categoryId = $category != null ? $category->getId() : null;
+$addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categoryId]) : App\Configuration::LOGIN_URL;
 ?>
 <!-- Stranka fora - bez id koren fora, s id jedna kategoria. Obsah prevzaty z html/forum.html
      (Uloha 4, generovane s pomocou AI a upravene). -->

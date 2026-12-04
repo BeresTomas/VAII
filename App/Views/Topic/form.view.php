@@ -6,11 +6,13 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var array $formErrors */
 /** @var \App\Models\Topic $topic */
+/** @var \App\Models\Category|null $category */
 
 // Pri novej teme $topic este neexistuje, preto su polia prazdne
 $id = isset($topic) ? $topic->getId() : '';
 $title = isset($topic) ? $topic->getTitle() : '';
 $text = isset($topic) ? $topic->getText() : '';
+$categoryId = isset($category) ? $category->getId() : '';
 ?>
 
 <?php if (isset($formErrors)) { ?>
@@ -24,6 +26,8 @@ $text = isset($topic) ? $topic->getText() : '';
 <form method="post" action="<?= $link->url('topic.save') ?>">
     <!-- Skryte id - pri novej teme je prazdne, pri uprave obsahuje id upravovanej temy -->
     <input type="hidden" name="id" value="<?= e($id) ?>">
+    <!-- Kategoria, do ktorej sa nova tema ulozi. Prazdna = koren fora. -->
+    <input type="hidden" name="category_id" value="<?= e($categoryId) ?>">
 
     <label for="title">Názov témy</label>
     <input type="text" id="title" name="title" value="<?= e($title) ?>" required minlength="5" maxlength="150">
