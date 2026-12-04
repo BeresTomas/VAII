@@ -95,3 +95,17 @@ Bude predstavovať spoločné miesto, kde si budú online vymieňať názory, ve
 - komentáre a hodnotenie fotografií v galérii
 - pokročilé moderátorské nástroje (presúvanie tém medzi kategóriami, dočasné obmedzenia pre používateľov)
 - možnosť pripájať súbory k témam (napr. PDF tlačivá v oznamovacích kategóriách)
+
+## Testovacie účty
+Účty sa vytvoria pri prvom spustení v Dockeri zo skriptu `docker/sql/ddl.users_01.sql`. Heslá sú v databáze
+uložené len zahashované (`password_hash`). Sú to iba testovacie údaje.
+
+| Prihlasovacie meno | Heslo | Rola |
+|---|---|---|
+| Admin | admin123 | administrátor – upravuje a maže všetky témy a odpovede, ako jediná rola zakladá témy priamo v koreni fóra |
+| Anka | anka123 | moderátor – upravuje a maže všetky témy a odpovede |
+| Jožo | jozo123 | prihlásený používateľ – zakladá témy v kategóriách, odpovedá, upravuje a maže len svoje |
+| Fero | fero123 | prihlásený používateľ |
+
+Pri prihlasovaní nezáleží na veľkých písmenách ani diakritike (napr. `jozo` = `Jožo`).
+Nový účet s rolou prihlásený používateľ sa dá vytvoriť cez registráciu.
