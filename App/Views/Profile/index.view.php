@@ -91,7 +91,7 @@
             <h2 class="section-title">Najaktívnejší v</h2>
             <div class="section-body">
                 <ul class="profile-active">
-                    <li><a href="#">Tipy a triky</a> <span class="badge">128</span></li>
+                    <li><a href="#">Začínajúci včelár</a> <span class="badge">128</span></li>
                     <li><a href="<?= $link->url('forum.index') ?>">Voľná debata</a> <span class="badge">96</span></li>
                     <li><a href="#">Choroby včiel</a> <span class="badge">54</span></li>
                 </ul>
@@ -124,7 +124,7 @@
 
         <article class="card activity-item">
             <div class="activity-head">
-                <span>Odpovedal v sekcii <a href="#">Tipy a triky</a></span>
+                <span>Odpovedal v sekcii <a href="#">Začínajúci včelár</a></span>
                 <span>Pred 3 dňami</span>
             </div>
             <h3><a href="#">Ako pripraviť včelstvá na zimu?</a></h3>

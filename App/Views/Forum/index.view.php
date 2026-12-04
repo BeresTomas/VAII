@@ -56,8 +56,8 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add') : App\Configuration::LOG
             </tr>
             <tr>
                 <td>
-                    <a href="#">Tipy a triky</a>
-                    <div class="muted">Praktické rady od skúsených včelárov</div>
+                    <a href="#">Začínajúci včelár</a>
+                    <div class="muted">Otázky a rady pre začínajúcich včelárov</div>
                 </td>
                 <td class="count"><span class="badge">5</span></td>
                 <td class="count"><span class="badge">78</span></td>
