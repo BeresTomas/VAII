@@ -113,3 +113,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+class TextEditor {
+    constructor(form) {
+        this.form = form;
+        this.textarea = form.querySelector('textarea');
+
+        let tags = ['b', 'i', 'u', 'quote', 'code', 'list', 'url'];
+        let labels = ['B', 'I', 'U', 'Citát', 'Kód', 'Zoznam', 'Odkaz'];
+        let toolbar = document.createElement('div');
+        toolbar.className = 'editor-toolbar';
+        for (let i = 0; i < tags.length; i++) {
+            let button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn';
+            button.textContent = labels[i];
+            button.addEventListener('click', () => {
+                this.insertTag(tags[i]);
+            });
+            toolbar.appendChild(button);
+        }
+        this.textarea.before(toolbar);
+    }
+
+    insertTag(tag) {
+        let start = this.textarea.selectionStart;
+        let end = this.textarea.selectionEnd;
+        let text = this.textarea.value;
+        let selected = text.substring(start, end);
+        let opening = '[' + tag + ']';
+        let closing = '[/' + tag + ']';
+
+        if (tag === 'list') {
+            let lines = selected.split('\n');
+            selected = '';
+            for (let i = 0; i < lines.length; i++) {
+                selected = selected + '\n[*]' + lines[i];
+            }
+            closing = '\n' + closing;
+        }
+
+        this.textarea.value = text.substring(0, start) + opening + selected + closing + text.substring(end);
+        let cursor = start + opening.length + selected.length;
+        this.textarea.focus();
+        this.textarea.setSelectionRange(cursor, cursor);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    let forms = document.querySelectorAll('.editor-form');
+    for (let i = 0; i < forms.length; i++) {
+        new TextEditor(forms[i]);
+    }
+});

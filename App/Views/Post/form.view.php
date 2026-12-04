@@ -17,7 +17,7 @@
     </ul>
 <?php } ?>
 
-<form method="post" action="<?= $link->url('post.save') ?>">
+<form method="post" action="<?= $link->url('post.save') ?>" class="editor-form">
     <!-- Skryte id - pri novej odpovedi je prazdne, pri uprave obsahuje id upravovanej odpovede -->
     <input type="hidden" name="id" value="<?= e($post->getId()) ?>">
 

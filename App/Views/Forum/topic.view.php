@@ -179,7 +179,7 @@ $category = $topic->getCategory();
 <?php if ($user->isLoggedIn()) { ?>
     <section class="card reply-form" id="odpoved">
         <h2>Napísať odpoveď</h2>
-        <form method="post" action="<?= $link->url('post.save') ?>">
+        <form method="post" action="<?= $link->url('post.save') ?>" class="editor-form">
             <input type="hidden" name="topic_id" value="<?= $topic->getId() ?>">
             <label for="reply-text">Text odpovede</label>
             <textarea id="reply-text" name="text" rows="5" required minlength="5" maxlength="5000"></textarea>

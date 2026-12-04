@@ -939,6 +939,14 @@ a.btn:hover {
   min-height: 44px;
 }
 
+/* Panel s tlacidlami na formatovanie textu (vytvara ho JavaScript) */
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
 /* Chybove hlasenia formulara temy (zo servera). Pridane s pomocou AI (Claude). */
 .form-errors {
   margin: 0 0 12px;

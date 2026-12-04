@@ -23,16 +23,16 @@ $categoryId = isset($category) ? $category->getId() : '';
     </ul>
 <?php } ?>
 
-<form method="post" action="<?= $link->url('topic.save') ?>">
+<form method="post" action="<?= $link->url('topic.save') ?>" class="editor-form">
     <!-- Skryte id - pri novej teme je prazdne, pri uprave obsahuje id upravovanej temy -->
     <input type="hidden" name="id" value="<?= e($id) ?>">
     <!-- Kategoria, do ktorej sa nova tema ulozi. Prazdna = koren fora. -->
     <input type="hidden" name="category_id" value="<?= e($categoryId) ?>">
 
-    <label for="title">Názov témy</label>
+    <label for="title">Názov:</label>
     <input type="text" id="title" name="title" value="<?= e($title) ?>" required minlength="5" maxlength="150">
 
-    <label for="text">Text príspevku</label>
+    <label for="text">Text:</label>
     <textarea id="text" name="text" rows="8" required minlength="10"><?= e($text) ?></textarea>
 
     <button type="submit" class="btn btn-primary">Uložiť</button>
