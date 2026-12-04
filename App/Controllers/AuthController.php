@@ -36,7 +36,7 @@ class AuthController extends BaseController
      * Authenticates a user and processes the login request.
      *
      * This action handles user login attempts. If the login form is submitted, it attempts to authenticate the user
-     * with the provided credentials. Upon successful login, the user is redirected to the admin dashboard.
+     * with the provided credentials. Upon successful login, the user is redirected to the home page.
      * If authentication fails, an error message is displayed on the login page.
      *
      * @return Response The response object which can either redirect on success or render the login view with
@@ -49,7 +49,7 @@ class AuthController extends BaseController
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                return $this->redirect($this->url('home.index'));
             }
         }
 
