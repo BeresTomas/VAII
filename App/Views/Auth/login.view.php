@@ -22,4 +22,6 @@
 
         <button type="submit" name="submit" class="btn btn-primary">Prihlásiť sa</button>
     </form>
+
+    <p class="muted">Nemáte účet? <a href="<?= $link->url('auth.register') ?>">Zaregistrujte sa.</a></p>
 </section>
