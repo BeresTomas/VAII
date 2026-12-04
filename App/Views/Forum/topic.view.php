@@ -9,9 +9,8 @@
 $replyUrl = $user->isLoggedIn() ? '#odpoved' : App\Configuration::LOGIN_URL;
 $actionUrl = $user->isLoggedIn() ? '#' : App\Configuration::LOGIN_URL;
 
-// Upravit a zmazat temu moze jej autor alebo admin (rovnaka kontrola je aj v TopicController::authorize).
-// Roly zatial nemame, admin je testovaci ucet s menom Admin.
-$canManage = $user->isLoggedIn() && ($user->getName() == 'Admin' || $user->getName() == $topic->getAuthor());
+// Upravit a zmazat temu moze jej autor, moderator alebo admin (rovnaka kontrola je aj v TopicController::authorize)
+$canManage = $user->isLoggedIn() && $user->getIdentity()->canManage($topic->getAuthor());
 
 $category = $topic->getCategory();
 ?>
@@ -113,8 +112,8 @@ $category = $topic->getCategory();
     <?php foreach ($posts as $post) { ?>
         <?php
         $number++;
-        // Upravit a zmazat odpoved moze jej autor alebo admin (rovnaka kontrola je aj v PostController::authorize)
-        $canManagePost = $user->isLoggedIn() && ($user->getName() == 'Admin' || $user->getName() == $post->getAuthor());
+        // Upravit a zmazat odpoved moze jej autor, moderator alebo admin (rovnaka kontrola je aj v PostController::authorize)
+        $canManagePost = $user->isLoggedIn() && $user->getIdentity()->canManage($post->getAuthor());
         ?>
         <article class="post" id="odpoved-<?= $post->getId() ?>">
             <div class="post-author">

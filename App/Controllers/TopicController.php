@@ -21,7 +21,8 @@ use Framework\Http\Responses\Response;
 class TopicController extends BaseController
 {
     /**
-     * A new topic can be added by any logged-in user, but only the author or the admin can edit or delete it.
+     * A new topic can be added by any logged-in user (to the root of the forum only by admins). Only the author,
+     * moderators and admins can edit or delete it.
      * Users who are not logged in are redirected to the login page, others get the error 403.
      *
      * @param Request $request
@@ -35,13 +36,15 @@ class TopicController extends BaseController
             case 'edit':
             case 'delete':
                 return $this->canManage($request);
+            case 'add':
+                return $this->canAdd($request);
             case 'save':
-                // Ulozenie upravenej temy (ma id) moze len autor alebo admin, novu temu (bez id) kazdy prihlaseny
+                // Upravenu temu (ma id) moze ulozit len ten, kto ju smie upravit, novu temu (bez id) ten, kto ju smie pridat
                 $id = (int)$request->value('id');
                 if ($id > 0) {
                     return $this->canManage($request);
                 }
-                return $this->user->isLoggedIn();
+                return $this->canAdd($request);
             default:
                 return $this->user->isLoggedIn();
         }
@@ -190,7 +193,7 @@ class TopicController extends BaseController
 
     /**
      * Checks if the logged-in user can edit and delete the topic with the id from the request:
-     * the admin can manage every topic, other users only their own.
+     * moderators and admins can manage every topic, other users only their own.
      *
      * @param Request $request
      * @return bool
@@ -205,11 +208,25 @@ class TopicController extends BaseController
         if (is_null($topic)) {
             return false;
         }
-        // Roly zatial nemame, admin je testovaci ucet s menom Admin
-        if ($this->user->getName() == 'Admin') {
-            return true;
+        return $this->user->getIdentity()->canManage($topic->getAuthor());
+    }
+
+    /**
+     * Checks if the logged-in user can add a new topic to the category from the request (field category_id).
+     * Topics in the root of the forum (without a category) can be added only by admins.
+     *
+     * @param Request $request
+     * @return bool
+     */
+    private function canAdd(Request $request): bool
+    {
+        if (!$this->user->isLoggedIn()) {
+            return false;
         }
-        return $topic->getAuthor() == $this->user->getName();
+        if ((int)$request->value('category_id') == 0) {
+            return $this->user->getIdentity()->isAdmin();
+        }
+        return true;
     }
 
     /**

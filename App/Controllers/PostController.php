@@ -22,7 +22,7 @@ use Framework\Http\Responses\Response;
 class PostController extends BaseController
 {
     /**
-     * Any logged-in user can reply, but only the author or the admin can edit or delete a reply.
+     * Any logged-in user can reply, but only the author, moderators and admins can edit or delete a reply.
      * Users who are not logged in are redirected to the login page, others get the error 403.
      *
      * @param Request $request
@@ -173,7 +173,7 @@ class PostController extends BaseController
 
     /**
      * Checks if the logged-in user can edit and delete the reply with the id from the request:
-     * the admin can manage every reply, other users only their own.
+     * moderators and admins can manage every reply, other users only their own.
      *
      * @param Request $request
      * @return bool
@@ -188,11 +188,7 @@ class PostController extends BaseController
         if (is_null($post)) {
             return false;
         }
-        // Roly zatial nemame, admin je testovaci ucet s menom Admin
-        if ($this->user->getName() == 'Admin') {
-            return true;
-        }
-        return $post->getAuthor() == $this->user->getName();
+        return $this->user->getIdentity()->canManage($post->getAuthor());
     }
 
     /**

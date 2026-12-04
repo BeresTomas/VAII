@@ -10,6 +10,9 @@
 // Nova tema sa zalozi v aktualnej kategorii, v koreni fora je $categoryId null a parameter sa do URL neprida.
 $categoryId = $category != null ? $category->getId() : null;
 $addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categoryId]) : App\Configuration::LOGIN_URL;
+
+// V koreni fora moze zakladat temy len admin (rovnaka kontrola je aj v TopicController::authorize)
+$canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isAdmin());
 ?>
 <!-- Stranka fora - bez id koren fora, s id jedna kategoria. Obsah prevzaty z html/forum.html
      (Uloha 4, generovane s pomocou AI a upravene). -->
@@ -78,7 +81,9 @@ $addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categ
 
 <!-- Nastroje nad temami: pridanie novej temy + zoradenie -->
 <div class="topics-toolbar">
-    <a href="<?= $addUrl ?>" class="btn btn-primary">Pridať novú tému</a>
+    <?php if ($canAdd) { ?>
+        <a href="<?= $addUrl ?>" class="btn btn-primary">Pridať novú tému</a>
+    <?php } ?>
     <?php if (count($topics) > 0) { ?>
         <div class="sort">
             <span class="sort-label">Zoradiť podľa:</span>
