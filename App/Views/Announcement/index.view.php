@@ -33,12 +33,6 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
     if ($announcement->getPinned() == 1) {
         $cardClass = $cardClass . ' ann-pinned';
     }
-    // Uryvok: text bez BBCode znaciek, najviac 160 znakov
-    $plainText = strip_tags(App\Helpers\BbCode::toHtml($announcement->getText()));
-    $excerpt = mb_substr($plainText, 0, 160);
-    if (mb_strlen($plainText) > 160) {
-        $excerpt = $excerpt . '…';
-    }
     ?>
     <article class="<?= $cardClass ?>">
         <!-- Kalendarik s datumom zverejnenia -->
@@ -57,7 +51,7 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
             <h2 class="ann-title">
                 <a href="<?= $link->url('announcement.show', ['id' => $announcement->getId()]) ?>"><?= e($announcement->getTitle()) ?></a>
             </h2>
-            <p class="ann-excerpt"><?= e($excerpt) ?></p>
+            <p class="ann-excerpt"><?= e($announcement->getExcerpt()) ?></p>
             <p class="muted ann-author"><?= e($announcement->getAuthor()) ?> · reakcie: <?= $announcement->getCommentCount() ?></p>
         </div>
     </article>
