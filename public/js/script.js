@@ -160,3 +160,62 @@ document.addEventListener('DOMContentLoaded', () => {
         new TextEditor(forms[i]);
     }
 });
+
+class LiveSearch {
+    constructor(form) {
+        this.input = form.querySelector('input[name="q"]');
+        this.url = form.getAttribute('data-search-url');
+
+        this.results = document.createElement('ul');
+        this.results.className = 'search-results';
+        this.results.style.display = 'none';
+        form.appendChild(this.results);
+
+        this.input.addEventListener('input', () => {
+            this.search();
+        });
+    }
+
+    async search() {
+        let text = this.input.value.trim();
+        if (text.length < 2) {
+            this.results.style.display = 'none';
+            return;
+        }
+
+        let response = await fetch(this.url + '&q=' + encodeURIComponent(text), {
+            headers: {'Accept': 'application/json'}
+        });
+        if (!response.ok || text !== this.input.value.trim()) {
+            return;
+        }
+        let topics = await response.json();
+        this.show(topics);
+    }
+
+    show(topics) {
+        this.results.textContent = '';
+        if (topics.length === 0) {
+            let item = document.createElement('li');
+            item.className = 'muted';
+            item.textContent = 'Nič sa nenašlo';
+            this.results.appendChild(item);
+        }
+        for (let i = 0; i < topics.length; i++) {
+            let item = document.createElement('li');
+            let link = document.createElement('a');
+            link.href = topics[i].url;
+            link.textContent = topics[i].title;
+            item.appendChild(link);
+            this.results.appendChild(item);
+        }
+        this.results.style.display = '';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    let searchForm = document.querySelector('.header-search');
+    if (searchForm !== null) {
+        new LiveSearch(searchForm);
+    }
+});

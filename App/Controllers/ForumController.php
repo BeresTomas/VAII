@@ -57,9 +57,9 @@ class ForumController extends BaseController
 
     /**
      * Displays the topics whose title or text contains the searched text (field q from the URL).
-     * The searched text must have at least 2 characters.
+     * The searched text must have at least 2 characters. A request from fetch() gets the first 5 topics as JSON.
      *
-     * @return Response The response object containing the rendered HTML for the search results.
+     * @return Response The rendered HTML for the search results, or JSON [{"title": ..., "url": ...}, ...].
      * @throws HttpException
      */
     public function search(Request $request): Response
@@ -73,6 +73,19 @@ class ForumController extends BaseController
             } catch (Exception $e) {
                 throw new HttpException(500, "DB Chyba: " . $e->getMessage());
             }
+        }
+
+        // Pri pisani do pola v hlavicke posiela JavaScript poziadavku s hlavickou Accept: application/json.
+        // Vtedy sa namiesto stranky vrati len prvych 5 tem (nazov a odkaz) ako JSON.
+        if ($request->wantsJson()) {
+            $results = [];
+            foreach (array_slice($topics, 0, 5) as $topic) {
+                $results[] = [
+                    'title' => $topic->getTitle(),
+                    'url' => $this->url('forum.topic', ['id' => $topic->getId()]),
+                ];
+            }
+            return $this->json($results);
         }
         return $this->html(compact('query', 'topics'));
     }

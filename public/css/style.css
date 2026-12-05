@@ -195,9 +195,41 @@ input[type="search"] {
   border-radius: 4px;
 }
 
-/* Hladanie v hlavicke stranky - uzsie pole medzi logom a menu */
+/* Hladanie v hlavicke stranky - uzsie pole medzi logom a menu.
+   position: relative - zoznam vysledkov sa zobrazi hned pod formularom. */
+.header-search {
+  position: relative;
+}
+
 .header-search input {
   width: 220px;
+}
+
+/* Vysledky pocas pisania (vytvara ich JavaScript) - biely zoznam pod polom, ako menu ⋯ */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background-color: #ffffff;
+  border: 1px solid #d0c3ad;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.search-results a,
+.search-results .muted {
+  display: block;
+  padding: 8px 12px;
+}
+
+.search-results a:hover {
+  background-color: #f1e9db;
+  text-decoration: none;
 }
 
 /* Tlacidla */

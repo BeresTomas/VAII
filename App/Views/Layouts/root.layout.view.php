@@ -26,7 +26,8 @@
             <span class="logo-text">ApiForum</span>
         </a>
         <!-- Hladanie v celom fore. GET formular by ?c=...&a=... z action zahodil, preto su c a a v skrytych poliach. -->
-        <form class="search-form header-search" method="get" action="<?= $link->url('forum.search') ?>">
+        <form class="search-form header-search" method="get" action="<?= $link->url('forum.search') ?>"
+              data-search-url="<?= $link->url('forum.search') ?>">
             <input type="hidden" name="c" value="forum">
             <input type="hidden" name="a" value="search">
             <input type="search" name="q" placeholder="Hľadať vo fóre" required minlength="2">
