@@ -47,7 +47,7 @@ Bude predstavovať spoločné miesto, kde si budú online vymieňať názory, ve
 - **Téma** – reprezentuje samostatné vlákno v rámci kategórie. Obsahuje názov, dátum založenia, príznak uzamknutia, autora...
 - **Príspevok** – jednotlivá správa pridaná v rámci témy. Obsahuje text, dátum pridania a referenciu na autora a tému.
 - **Fotografia** – obrázok nahraný do galérie. Obsahuje názov , popis, dátum pridania a referenciu na autora.
-- **Oznámenie** – príspevok od administrátora určený pre celú komunitu. Obsahuje nadpis, text, dátum zverejnenia a referenciu na autora.
+- **Oznámenie** – nie je samostatná entita: oznámenie je téma v kategórii **Oznamy**, v ktorej môže zakladať témy len administrátor. Reakcie na oznámenie sú bežné príspevky v téme. Stránka Oznámenia vypisuje témy z tejto kategórie.
 
 ## Vzťahy medzi entitami
 - **Kategória – Kategória** (1:N, self-reference) – kategória môže obsahovať viacero podkategórií, každá podkategória má práve jednu nadradenú kategóriu (alebo žiadnu, ak je na najvyššej úrovni).
@@ -56,7 +56,6 @@ Bude predstavovať spoločné miesto, kde si budú online vymieňať názory, ve
 - **Používateľ – Téma** (1:N) – používateľ je autorom viacerých tém, každá téma má práve jedného autora.
 - **Používateľ – Príspevok** (1:N) – používateľ je autorom viacerých príspevkov, každý príspevok patrí práve jednému autorovi.
 - **Používateľ – Fotografia** (1:N) – používateľ môže nahrať viacero fotografií, každá fotografia má práve jedného autora.
-- **Používateľ – Oznámenie** (1:N) – administrátor môže vytvoriť viacero oznámení, každé oznámenie má práve jedného autora.
 
 ## Hlavné stránky aplikácie
 - **Úvodná stránka** – privítanie, prehľad najnovších oznámení a najaktívnejších tém.
@@ -102,7 +101,7 @@ uložené len zahashované (`password_hash`). Sú to iba testovacie údaje.
 
 | Prihlasovacie meno | Heslo | Rola |
 |---|---|---|
-| Admin | admin123 | administrátor – upravuje a maže všetky témy a odpovede, ako jediná rola zakladá témy priamo v koreni fóra |
+| Admin | admin123 | administrátor – upravuje a maže všetky témy a odpovede, ako jediná rola zakladá témy priamo v koreni fóra a v kategórii Oznamy |
 | Anka | anka123 | moderátor – upravuje a maže všetky témy a odpovede |
 | Jožo | jozo123 | prihlásený používateľ – zakladá témy v kategóriách, odpovedá, upravuje a maže len svoje |
 | Fero | fero123 | prihlásený používateľ |
