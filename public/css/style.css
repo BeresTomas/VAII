@@ -260,6 +260,7 @@ input[type="search"] {
 
 /* Popis kategorie mensim sikmym sivym pismom - vysvetlivka */
 .category-info .category-desc {
+  margin-bottom: 4px;
   font-size: 14px;
   font-style: italic;
   color: #666;
@@ -271,18 +272,6 @@ input[type="search"] {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-}
-
-.forum-search {
-  display: flex;
-  gap: 8px;
-  margin: 16px 0;
-}
-
-.forum-search input {
-  flex: 1;
-  /* min-width: 0 dovoli vstupu zmensit sa, aby na uzkych obrazovkach nepretiekol */
-  min-width: 0;
 }
 
 /* Hlavicka kategorie - pocty a popis pod nadpisom */
@@ -1083,8 +1072,6 @@ a.btn:hover {
   }
 
   /* Vyhladavanie a zoradenie tem - aspon 44 px vysoke, aby sa na ne dalo pohodlne kliknut */
-  .forum-search input,
-  .forum-search .btn,
   .sort .btn {
     min-height: 44px;
   }

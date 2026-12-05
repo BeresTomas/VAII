@@ -56,15 +56,6 @@ $canAdd = $category != null || $isAdmin;
         <h1>Fórum</h1>
         <p class="category-desc">Diskusné fórum pre včelárov. Vyberte si kategóriu alebo si prečítajte dôležité témy nižšie.</p>
     <?php } ?>
-
-    <!-- Vyhladavaci riadok s filtrom -->
-    <?php if (count($topics) > 0) { ?>
-        <form class="forum-search">
-            <input type="search" placeholder="Sem píšte hľadaný výraz">
-            <button type="button" class="btn">Filtre</button>
-            <button type="submit" class="btn btn-primary">Vyhľadaj</button>
-        </form>
-    <?php } ?>
 </section>
 
 <!-- Pridanie kategorie na aktualne miesto - len pre adminov -->
@@ -141,9 +132,8 @@ $canAdd = $category != null || $isAdmin;
                     $lastPost = $topic->getLastPost();
                     $postCount = $topic->getPostCount();
                     ?>
-                    <!-- data- atributy cita JavaScript pri hladani a zoradovani tem -->
-                    <tr data-title="<?= e($topic->getTitle()) ?>" data-author="<?= e($topic->getAuthor()) ?>"
-                        data-created="<?= e($topic->getCreatedAt()) ?>" data-replies="<?= $postCount ?>">
+                    <!-- data- atributy cita JavaScript pri zoradovani tem -->
+                    <tr data-created="<?= e($topic->getCreatedAt()) ?>" data-replies="<?= $postCount ?>">
                         <td class="author">
                             <img src="<?= $link->asset('images/logo.svg') ?>" alt="Avatar" width="32" height="32" class="avatar">
                             <a href="<?= $link->url('profile.index', ['login' => $topic->getAuthor()]) ?>"><?= e($topic->getAuthor()) ?></a>
