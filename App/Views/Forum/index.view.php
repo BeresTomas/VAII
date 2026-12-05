@@ -31,9 +31,19 @@ $canAdd = $category != null || $isAdmin;
 
 <!-- Hlavicka kategorie v samostatnom boxe, oddelena od zvysku stranky -->
 <section class="card category-header">
-    <!-- Moderator menu by bolo tu napravo, ale je skryte (pouzivatel nie je prihlaseny) -->
     <?php if ($category != null) { ?>
-        <h1><?= e($category->getName()) ?></h1>
+        <!-- Nazov kategorie a vpravo menu ⋯ na jej spravu, ktore vidi len admin -->
+        <div class="category-top">
+            <h1><?= e($category->getName()) ?></h1>
+            <?php if ($isAdmin) { ?>
+                <details class="post-menu">
+                    <summary class="btn" aria-label="Možnosti kategórie">⋯</summary>
+                    <ul class="post-menu-list">
+                        <li><a href="<?= $link->url('category.edit', ['id' => $category->getId()]) ?>">Upraviť</a></li>
+                    </ul>
+                </details>
+            <?php } ?>
+        </div>
         <p class="category-meta">Témy: <?= $category->getTopicCount() ?> · Príspevky: <?= $category->getPostCount() ?></p>
         <p class="category-desc"><?= e($category->getDescription()) ?></p>
     <?php } else { ?>

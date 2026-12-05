@@ -60,7 +60,25 @@ class CategoryController extends BaseController
     }
 
     /**
-     * Saves a new category from the form and shows its page.
+     * Shows the form filled with the name and description of an existing category.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws HttpException
+     */
+    public function edit(Request $request): Response
+    {
+        $id = (int)$request->value('id');
+        $category = Category::getOne($id);
+
+        if (is_null($category)) {
+            throw new HttpException(404);
+        }
+        return $this->html(compact('category'));
+    }
+
+    /**
+     * Saves the category from the form (a new one or an edited one) and shows its page.
      *
      * @param Request $request
      * @return Response
@@ -68,10 +86,21 @@ class CategoryController extends BaseController
      */
     public function save(Request $request): Response
     {
-        $category = new Category();
-        $parent = $this->getParent($request);
-        if ($parent != null) {
-            $category->setParentId($parent->getId());
+        // Ak formular poslal id, upravujeme existujucu kategoriu, inak vytvarame novu
+        $id = (int)$request->value('id');
+
+        if ($id > 0) {
+            $category = Category::getOne($id);
+            if (is_null($category)) {
+                throw new HttpException(404);
+            }
+        } else {
+            $category = new Category();
+            // Nadradena kategoria sa nastavi len pri novej kategorii, pri uprave zostane povodna
+            $parent = $this->getParent($request);
+            if ($parent != null) {
+                $category->setParentId($parent->getId());
+            }
         }
 
         $category->setName(trim((string)$request->value('name')));
@@ -79,7 +108,9 @@ class CategoryController extends BaseController
 
         $formErrors = $this->formErrors($category);
         if (count($formErrors) > 0) {
-            return $this->html(compact('category', 'parent', 'formErrors'), 'add');
+            // Formular sa zobrazi znova aj s chybami a s tym, co admin uz napisal
+            $parent = $category->getParent();
+            return $this->html(compact('category', 'parent', 'formErrors'), ($id > 0) ? 'edit' : 'add');
         }
 
         try {

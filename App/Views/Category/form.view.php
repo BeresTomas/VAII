@@ -8,6 +8,7 @@
 /** @var \App\Models\Category|null $parent */
 
 // Pri novej kategorii $category este neexistuje, preto su polia prazdne
+$id = isset($category) ? $category->getId() : '';
 $name = isset($category) ? $category->getName() : '';
 $description = isset($category) ? $category->getDescription() : '';
 $parentId = isset($parent) ? $parent->getId() : '';
@@ -22,6 +23,8 @@ $parentId = isset($parent) ? $parent->getId() : '';
 <?php } ?>
 
 <form method="post" action="<?= $link->url('category.save') ?>">
+    <!-- Skryte id - pri novej kategorii je prazdne, pri uprave obsahuje id upravovanej kategorie -->
+    <input type="hidden" name="id" value="<?= e($id) ?>">
     <!-- Nadradena kategoria, do ktorej sa nova kategoria ulozi. Prazdna = koren fora. -->
     <input type="hidden" name="parent_id" value="<?= e($parentId) ?>">
 

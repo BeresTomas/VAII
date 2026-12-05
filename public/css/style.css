@@ -243,6 +243,14 @@ input[type="search"] {
   color: #2f5d3a;
 }
 
+/* Nazov kategorie vlavo a menu ⋯ pre admina vpravo v jednom riadku */
+.category-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .forum-search {
   display: flex;
   gap: 8px;
@@ -527,7 +535,8 @@ tbody tr:nth-child(even) {
 .profile-toolbar .btn,
 .topic-buttons .btn,
 .posts-head .btn,
-.post-actions .btn {
+.post-actions .btn,
+.category-top .btn {
   min-height: 44px;
 }
 
