@@ -34,6 +34,16 @@
     </ul>
 </section>
 
+<!-- Kratky popis pouzivatela, len ak nejaky ma -->
+<?php if ($profile->getBio() != null) { ?>
+    <section class="card section-box">
+        <h2 class="section-title">O mne</h2>
+        <div class="section-body">
+            <p class="profile-bio"><?= e($profile->getBio()) ?></p>
+        </div>
+    </section>
+<?php } ?>
+
 <!-- Temy pouzivatela, najnovsie hore -->
 <section class="card section-box">
     <h2 class="section-title">Témy</h2>

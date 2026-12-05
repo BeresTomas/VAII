@@ -22,6 +22,7 @@ class User extends Model implements IIdentity
     protected ?string $password;
     protected ?string $role;
     protected ?string $createdAt;
+    protected ?string $bio = null;
 
     public function getId(): ?int
     {
@@ -71,6 +72,16 @@ class User extends Model implements IIdentity
     public function setCreatedAt(string $createdAt): void
     {
         $this->createdAt = $createdAt;
+    }
+
+    public function getBio(): ?string
+    {
+        return $this->bio;
+    }
+
+    public function setBio(?string $bio): void
+    {
+        $this->bio = $bio;
     }
 
     /**

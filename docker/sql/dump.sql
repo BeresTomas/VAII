@@ -149,6 +149,7 @@ CREATE TABLE `users` (
   `password` varchar(255) NOT NULL,
   `role` varchar(20) NOT NULL,
   `createdAt` datetime NOT NULL,
+  `bio` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_login_unique` (`login`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
@@ -161,10 +162,10 @@ CREATE TABLE `users` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`) VALUES (1,'Admin','$2y$12$X6jQYfeOxQU2lnqECQjxAOPaDkUJq9tNtwuPSkUImgsD7hWpIe23q','admin','2026-09-01 10:00:00');
-INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`) VALUES (2,'Anka','$2y$12$4VT6vY4eiI1CUZu0kYuwb.0J8xlCfMCDXqedmXg.vSBUSdl9PN8Iu','moderator','2026-09-03 18:20:00');
-INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`) VALUES (3,'Jožo','$2y$12$t5fks0FFsMJJ3sccphaUGe7naaa.c6qxM8lEkIm3dxBECJiEvunRi','user','2026-09-10 20:05:00');
-INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`) VALUES (4,'Fero','$2y$12$x8nRO7FozZpkgerIKLbKb.2bWWdiRAAckOrnVlrYfvXVAmdSTIJJ2','user','2026-09-14 07:45:00');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (1,'Admin','$2y$12$X6jQYfeOxQU2lnqECQjxAOPaDkUJq9tNtwuPSkUImgsD7hWpIe23q','admin','2026-09-01 10:00:00','Správca fóra ApiForum. Starám sa o kategórie, pravidlá a o to, aby fórum bežalo bez problémov.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (2,'Anka','$2y$12$4VT6vY4eiI1CUZu0kYuwb.0J8xlCfMCDXqedmXg.vSBUSdl9PN8Iu','moderator','2026-09-03 18:20:00','Moderátorka fóra. Včelárim 12 rokov na Kysuciach, mám 18 včelstiev v nadstavkových úľoch.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (3,'Jožo','$2y$12$t5fks0FFsMJJ3sccphaUGe7naaa.c6qxM8lEkIm3dxBECJiEvunRi','user','2026-09-10 20:05:00','Včelár z Liptova, začínal som s dvomi úľmi po dedovi. Dnes mám 24 včelstiev a najradšej chovám matky.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (4,'Fero','$2y$12$x8nRO7FozZpkgerIKLbKb.2bWWdiRAAckOrnVlrYfvXVAmdSTIJJ2','user','2026-09-14 07:45:00','Úle som zdedil po dedovi a zatiaľ sa len učím. Zaujíma ma hlavne, ako sa o včely starať čo najjednoduchšie.');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
