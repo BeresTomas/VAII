@@ -9,6 +9,7 @@
 /** @var \App\Models\Announcement[] $others */
 
 $daysLeft = $announcement->getDaysLeft();
+$isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
 
 <nav class="breadcrumb">
@@ -27,6 +28,20 @@ $daysLeft = $announcement->getDaysLeft();
             </div>
             <div class="category-top">
                 <h1><?= e($announcement->getTitle()) ?></h1>
+                <?php if ($isAdmin) { ?>
+                    <details class="post-menu">
+                        <summary class="btn" aria-label="Možnosti oznamu">⋯</summary>
+                        <ul class="post-menu-list">
+                            <li><a href="<?= $link->url('announcement.edit', ['id' => $announcement->getId()]) ?>">Upraviť</a></li>
+                            <li>
+                                <form method="post" action="<?= $link->url('announcement.delete') ?>">
+                                    <input type="hidden" name="id" value="<?= $announcement->getId() ?>">
+                                    <button type="submit">Zmazať oznam</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </details>
+                <?php } ?>
             </div>
             <p class="muted">
                 <a href="<?= $link->url('profile.index', ['login' => $announcement->getAuthor()]) ?>"><?= e($announcement->getAuthor()) ?></a>

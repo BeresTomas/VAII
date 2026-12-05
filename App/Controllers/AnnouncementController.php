@@ -136,4 +136,140 @@ class AnnouncementController extends BaseController
         }
         return $this->redirect($this->url('announcement.show', ['id' => $announcement->getId()]) . '#reakcie');
     }
+
+    /**
+     * Shows the empty form for a new announcement.
+     *
+     * @param Request $request
+     * @return Response
+     */
+    public function add(Request $request): Response
+    {
+        return $this->html();
+    }
+
+    /**
+     * Shows the form filled with an existing announcement.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function edit(Request $request): Response
+    {
+        $announcement = Announcement::getOne((int)$request->value('id'));
+        if (is_null($announcement)) {
+            throw new HttpException(404);
+        }
+        return $this->html(compact('announcement'));
+    }
+
+    /**
+     * Saves the announcement from the form (a new one or an edited one) and shows its detail.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function save(Request $request): Response
+    {
+        // Ak formular poslal id, upravujeme existujuci oznam, inak vytvarame novy
+        $id = (int)$request->value('id');
+
+        if ($id > 0) {
+            $announcement = Announcement::getOne($id);
+            if (is_null($announcement)) {
+                throw new HttpException(404);
+            }
+        } else {
+            $announcement = new Announcement();
+            $announcement->setCreatedAt(date('Y-m-d H:i:s'));
+            $announcement->setAuthor($this->user->getName());
+        }
+
+        $announcement->setTitle(trim((string)$request->value('title')));
+        $announcement->setText(trim((string)$request->value('text')));
+        $announcement->setType((string)$request->value('type'));
+
+        // Prazdny termin = oznam bez terminu (v DB NULL)
+        $deadline = (string)$request->value('deadline');
+        if ($deadline == '') {
+            $announcement->setDeadline(null);
+        } else {
+            $announcement->setDeadline($deadline);
+        }
+
+        // Nezaskrtnuty checkbox prehliadac vo formulari vobec neposle
+        if ($request->value('pinned') == '1') {
+            $announcement->setPinned(1);
+        } else {
+            $announcement->setPinned(0);
+        }
+
+        $formErrors = $this->formErrors($announcement);
+        if (count($formErrors) > 0) {
+            // Formular sa zobrazi znova aj s chybami a s tym, co admin uz napisal
+            return $this->html(compact('announcement', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+        }
+
+        try {
+            $announcement->save();
+        } catch (Exception $e) {
+            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+        }
+        return $this->redirect($this->url('announcement.show', ['id' => $announcement->getId()]));
+    }
+
+    /**
+     * Deletes the announcement (only with POST) and goes back to the list.
+     * Its reactions are deleted by the database (ON DELETE CASCADE).
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function delete(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $announcement = Announcement::getOne((int)$request->value('id'));
+        if (is_null($announcement)) {
+            throw new HttpException(404);
+        }
+
+        try {
+            $announcement->delete();
+        } catch (Exception $e) {
+            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+        }
+        return $this->redirect($this->url('announcement.index'));
+    }
+
+    /**
+     * Checks the values of the announcement before saving.
+     *
+     * @param Announcement $announcement
+     * @return array List of error messages, empty if everything is OK.
+     */
+    private function formErrors(Announcement $announcement): array
+    {
+        $errors = [];
+        if (mb_strlen($announcement->getTitle()) < 5 || mb_strlen($announcement->getTitle()) > 150) {
+            $errors[] = 'Názov oznamu musí mať 5 až 150 znakov!';
+        }
+        if (mb_strlen($announcement->getText()) < 10) {
+            $errors[] = 'Text oznamu musí mať aspoň 10 znakov!';
+        }
+        if (!in_array($announcement->getType(), ['termin', 'skolenie', 'zvaz'])) {
+            $errors[] = 'Vyberte typ oznamu!';
+        }
+        // Termin musi byt skutocny datum v tvare RRRR-MM-DD, napr. 2026-02-30 neprejde
+        $deadline = $announcement->getDeadline();
+        if ($deadline != null && date('Y-m-d', strtotime($deadline)) != $deadline) {
+            $errors[] = 'Termín nie je platný dátum!';
+        }
+        return $errors;
+    }
 }

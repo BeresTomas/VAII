@@ -1128,6 +1128,7 @@ a.btn:hover {
 
 .reply-form input[type="text"],
 .reply-form input[type="password"],
+.reply-form input[type="date"],
 .reply-form select,
 .reply-form textarea {
   display: block;
@@ -1400,6 +1401,11 @@ a.btn:hover {
 
 .comment-head {
   font-size: 14px;
+}
+
+/* Zaskrtavacie pole s textom v jednom riadku, pod nim medzera ako pod ostatnymi poliami */
+.reply-form .checkbox-label {
+  margin-bottom: 12px;
 }
 
 /* Formular na reakciu (alebo vyzva na prihlasenie) oddeleny od zoznamu reakcii ciarou */

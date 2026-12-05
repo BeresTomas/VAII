@@ -3,14 +3,24 @@
 // Vytvorene s pomocou AI (Claude).
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Announcement[] $announcements */
 /** @var \App\Models\Announcement[] $upcoming */
+
+$isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
 
 <section class="card category-header category-info">
     <h1>Oznamy</h1>
     <p class="category-desc">Správy a termíny od vedenia zväzu a fóra.</p>
 </section>
+
+<!-- Pridanie oznamu - len pre adminov -->
+<?php if ($isAdmin) { ?>
+    <div class="topics-toolbar">
+        <a href="<?= $link->url('announcement.add') ?>" class="btn btn-primary">Pridať oznam</a>
+    </div>
+<?php } ?>
 
 <div class="layout">
     <!-- Lavy stlpec: karty oznamov, pripnute navrchu -->
