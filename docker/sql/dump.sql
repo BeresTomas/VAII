@@ -63,6 +63,39 @@ COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
+-- Table structure for table `photos`
+--
+
+DROP TABLE IF EXISTS `photos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `photos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(100) NOT NULL,
+  `description` varchar(500) DEFAULT NULL,
+  `filename` varchar(255) NOT NULL,
+  `createdAt` datetime NOT NULL,
+  `author` varchar(30) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `photos`
+--
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `photos` WRITE;
+/*!40000 ALTER TABLE `photos` DISABLE KEYS */;
+INSERT INTO `photos` (`id`, `title`, `description`, `filename`, `createdAt`, `author`) VALUES (1,'Úle na lúke pod lesom','Rad farebných úľov na slnečnej lúke. Foto: Myrabella, CC BY-SA 3.0, Wikimedia Commons.','demo-ule.jpg','2026-10-12 15:00:00','Marta');
+INSERT INTO `photos` (`id`, `title`, `description`, `filename`, `createdAt`, `author`) VALUES (2,'Prehliadka rámika','Kontrola plodu na rámiku počas letnej prehliadky. Foto: Grendelkhan, CC BY-SA 4.0, Wikimedia Commons.','demo-vcelar.jpg','2026-10-27 18:30:00','Jožo');
+INSERT INTO `photos` (`id`, `title`, `description`, `filename`, `createdAt`, `author`) VALUES (3,'Vajíčka a larvy v plástoch','Detail plástu s vajíčkami a mladými larvami. Foto: Waugsberg, CC BY-SA 3.0, Wikimedia Commons.','demo-plast.jpg','2026-11-14 10:15:00','Peter');
+/*!40000 ALTER TABLE `photos` ENABLE KEYS */;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+--
 -- Table structure for table `posts`
 --
 
