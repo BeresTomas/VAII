@@ -861,6 +861,14 @@ tbody tr:nth-child(even) {
   color: #2f5d3a;
 }
 
+/* Aktualna fotka nad formularom na upravu */
+.photo-current {
+  display: block;
+  max-width: 200px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+}
+
 /* --- Detail temy --- */
 /* Odkaz vyzerajuci ako tlacidlo - text je vo vyske vycentrovany a nepodciarkuje sa */
 a.btn {

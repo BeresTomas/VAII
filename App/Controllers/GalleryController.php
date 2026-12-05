@@ -14,20 +14,23 @@ use Framework\Http\Responses\Response;
 
 /**
  * Class GalleryController
- * The gallery: all photos in a grid, the detail of one photo and uploading new photos.
- * Everybody can look at the photos, only logged-in users can add them.
+ * The gallery: all photos in a grid, the detail of one photo, uploading, editing and deleting photos.
+ * Everybody can look at the photos, logged-in users can add them, the author, moderators and admins
+ * can edit and delete them.
  *
  * @package App\Controllers
  */
 class GalleryController extends BaseController
 {
     /**
-     * The grid and the detail of a photo are for everybody, other actions only for logged-in users
-     * (users who are not logged in are redirected to the login page).
+     * The grid and the detail of a photo are for everybody. A new photo can be added by any logged-in user,
+     * editing and deleting only by the author, moderators and admins.
+     * Users who are not logged in are redirected to the login page, others get the error 403.
      *
      * @param Request $request
      * @param string $action
      * @return bool
+     * @throws Exception
      */
     public function authorize(Request $request, string $action): bool
     {
@@ -35,6 +38,15 @@ class GalleryController extends BaseController
             case 'index':
             case 'photo':
                 return true;
+            case 'edit':
+            case 'delete':
+                return $this->canManage($request);
+            case 'save':
+                // Upravenu fotku (ma id) moze ulozit len ten, kto ju smie upravit, novu fotku kazdy prihlaseny
+                if ((int)$request->value('id') > 0) {
+                    return $this->canManage($request);
+                }
+                return $this->user->isLoggedIn();
             default:
                 return $this->user->isLoggedIn();
         }
@@ -85,8 +97,24 @@ class GalleryController extends BaseController
     }
 
     /**
-     * Saves a new photo: checks the form, stores the uploaded file in the folder uploads and saves the photo
-     * into the database. Then it shows the detail of the photo.
+     * Shows the form filled with the title and description of an existing photo.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function edit(Request $request): Response
+    {
+        $photo = Photo::getOne((int)$request->value('id'));
+        if (is_null($photo)) {
+            throw new HttpException(404);
+        }
+        return $this->html(compact('photo'));
+    }
+
+    /**
+     * Saves a photo (a new one or an edited one): checks the form, stores the uploaded file in the folder
+     * uploads and saves the photo into the database. Then it shows the detail of the photo.
      *
      * @param Request $request
      * @return Response
@@ -98,33 +126,112 @@ class GalleryController extends BaseController
             throw new HttpException(405);
         }
 
-        $photo = new Photo();
-        $photo->setAuthor($this->user->getName());
-        $photo->setCreatedAt(date('Y-m-d H:i:s'));
+        // Ak formular poslal id, upravujeme existujucu fotku, inak vytvarame novu
+        $id = (int)$request->value('id');
+        if ($id > 0) {
+            $photo = Photo::getOne($id);
+            if (is_null($photo)) {
+                throw new HttpException(404);
+            }
+        } else {
+            $photo = new Photo();
+            $photo->setAuthor($this->user->getName());
+            $photo->setCreatedAt(date('Y-m-d H:i:s'));
+        }
         $photo->setTitle(trim((string)$request->value('title')));
         // Popis je nepovinny - prazdny sa ulozi ako NULL
         $description = trim((string)$request->value('description'));
         $photo->setDescription($description == '' ? null : $description);
 
-        $formErrors = $this->formErrors($request, $photo, true);
+        $formErrors = $this->formErrors($request, $photo, $id == 0);
         if (count($formErrors) > 0) {
-            return $this->html(compact('photo', 'formErrors'), 'add');
+            return $this->html(compact('photo', 'formErrors'), ($id > 0) ? 'edit' : 'add');
         }
 
-        // Subor sa ulozi pod jedinecnym menom (cas + povodne meno), aby sa subory s rovnakym menom neprepisali
+        // Pri uprave je novy subor nepovinny - bez neho ostane povodna fotka.
+        // Subor sa ulozi pod jedinecnym menom (cas + povodne meno), aby sa subory s rovnakym menom neprepisali.
+        $oldFileName = '';
         $file = $request->file('picture');
-        $fileName = time() . '-' . $file->getName();
-        if (!$file->store(Configuration::UPLOAD_DIR . $fileName)) {
-            throw new HttpException(500, 'Fotku sa nepodarilo uložiť.');
+        if ($file != null && $file->getName() != '') {
+            $fileName = time() . '-' . $file->getName();
+            if (!$file->store(Configuration::UPLOAD_DIR . $fileName)) {
+                throw new HttpException(500, 'Fotku sa nepodarilo uložiť.');
+            }
+            if ($id > 0) {
+                $oldFileName = $photo->getFilename();
+            }
+            $photo->setFilename($fileName);
         }
-        $photo->setFilename($fileName);
 
         try {
             $photo->save();
         } catch (Exception $e) {
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }
+        // Stary subor sa zmaze az vtedy, ked je fotka s novym suborom ulozena
+        $this->deletePicture($oldFileName);
         return $this->redirect($this->url('gallery.photo', ['id' => $photo->getId()]));
+    }
+
+    /**
+     * Deletes the photo (only with POST) together with its file and goes back to the gallery.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function delete(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $photo = Photo::getOne((int)$request->value('id'));
+        if (is_null($photo)) {
+            throw new HttpException(404);
+        }
+
+        try {
+            $photo->delete();
+        } catch (Exception $e) {
+            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+        }
+        $this->deletePicture($photo->getFilename());
+        return $this->redirect($this->url('gallery.index'));
+    }
+
+    /**
+     * Checks if the logged-in user can edit and delete the photo with the id from the request:
+     * the author, moderators and admins can.
+     *
+     * @param Request $request
+     * @return bool
+     * @throws Exception
+     */
+    private function canManage(Request $request): bool
+    {
+        if (!$this->user->isLoggedIn()) {
+            return false;
+        }
+        $photo = Photo::getOne((int)$request->value('id'));
+        if (is_null($photo)) {
+            return false;
+        }
+        return $this->user->getIdentity()->canManage($photo->getAuthor());
+    }
+
+    /**
+     * Deletes the photo file from the folder uploads, if it exists.
+     * The demo photos (demo-...) are kept, because they are part of the project in git.
+     *
+     * @param string $fileName
+     */
+    private function deletePicture(string $fileName): void
+    {
+        $path = Configuration::UPLOAD_DIR . $fileName;
+        if ($fileName != '' && !str_starts_with($fileName, 'demo-') && is_file($path)) {
+            unlink($path);
+        }
     }
 
     /**
