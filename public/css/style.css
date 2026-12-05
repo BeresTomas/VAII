@@ -1209,11 +1209,6 @@ a.btn:hover {
   background-color: #fffaf3;
 }
 
-/* Oznam s uplynulym terminom je stlmeny */
-.ann-past {
-  opacity: 0.72;
-}
-
 /* Kalendarik: skratka mesiaca na zelenom pruhu, pod nou den a rok */
 .ann-date {
   flex-shrink: 0;
@@ -1299,64 +1294,9 @@ a.btn:hover {
   color: #444;
 }
 
-/* Paticka karty: termin vlavo, autor a pocet reakcii vpravo */
-.ann-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 14px;
-}
-
-/* Termin cervenou farbou, uplynuly termin sivou */
-.deadline {
-  color: #b3261e;
-  font-weight: bold;
-}
-
-.deadline-past {
-  color: #777;
-  font-weight: normal;
-}
-
-/* Termin pod nazvom oznamu na uvodnej stranke - mensie pismo ako .muted */
-.notice-meta {
-  font-size: 13px;
-}
-
-/* Blizziace sa terminy: velke cislo dni vlavo, nazov oznamu vpravo */
-.countdown {
+/* Autor a pocet reakcii pod uryvkom */
+.ann-author {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.countdown li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid #d0c3ad;
-}
-
-.countdown li:first-child {
-  border-top: none;
-}
-
-.countdown-days {
-  flex-shrink: 0;
-  width: 48px;
-  color: #b3261e;
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 1;
-  text-align: center;
-}
-
-.countdown-days small {
-  display: block;
-  font-size: 12px;
-  font-weight: normal;
 }
 
 /* Detail oznamu */
@@ -1364,24 +1304,6 @@ a.btn:hover {
   margin: 0 0 4px;
   color: #2f5d3a;
   font-size: 26px;
-}
-
-/* Cerveny box s poctom dni do terminu */
-.due-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 12px 0;
-  padding: 10px 14px;
-  border-left: 4px solid #b3261e;
-  border-radius: 0 6px 6px 0;
-  background-color: #fbe3e0;
-  color: #b3261e;
-}
-
-.due-box strong {
-  font-size: 32px;
-  line-height: 1;
 }
 
 /* Reakcie pod oznamom oddelene tenkou ciarou */

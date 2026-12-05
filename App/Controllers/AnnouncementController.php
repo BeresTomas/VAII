@@ -14,7 +14,7 @@ use Framework\Http\Responses\Response;
 
 /**
  * Class AnnouncementController
- * Announcements (Oznamy) from the admins: the list with upcoming deadlines and the detail with reactions.
+ * Announcements (Oznamy) from the admins: the list and the detail with reactions.
  *
  * @package App\Controllers
  */
@@ -43,7 +43,7 @@ class AnnouncementController extends BaseController
     }
 
     /**
-     * Displays the announcements (pinned first, then the newest) and the 3 nearest deadlines.
+     * Displays all announcements, pinned first, then the newest.
      *
      * @param Request $request
      * @return Response
@@ -53,12 +53,10 @@ class AnnouncementController extends BaseController
     {
         try {
             $announcements = Announcement::getAll(null, [], '`pinned` DESC, `createdAt` DESC');
-            // Blizziace sa terminy - od dnesneho dna, najblizsi prvy
-            $upcoming = Announcement::getAll('`deadline` >= ?', [date('Y-m-d')], '`deadline` ASC', 3);
         } catch (Exception $e) {
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }
-        return $this->html(compact('announcements', 'upcoming'));
+        return $this->html(compact('announcements'));
     }
 
     /**
@@ -191,14 +189,6 @@ class AnnouncementController extends BaseController
         $announcement->setText(trim((string)$request->value('text')));
         $announcement->setType((string)$request->value('type'));
 
-        // Prazdny termin = oznam bez terminu (v DB NULL)
-        $deadline = (string)$request->value('deadline');
-        if ($deadline == '') {
-            $announcement->setDeadline(null);
-        } else {
-            $announcement->setDeadline($deadline);
-        }
-
         // Nezaskrtnuty checkbox prehliadac vo formulari vobec neposle
         if ($request->value('pinned') == '1') {
             $announcement->setPinned(1);
@@ -264,11 +254,6 @@ class AnnouncementController extends BaseController
         }
         if (!in_array($announcement->getType(), ['termin', 'skolenie', 'zvaz'])) {
             $errors[] = 'Vyberte typ oznamu!';
-        }
-        // Termin musi byt skutocny datum v tvare RRRR-MM-DD, napr. 2026-02-30 neprejde
-        $deadline = $announcement->getDeadline();
-        if ($deadline != null && date('Y-m-d', strtotime($deadline)) != $deadline) {
-            $errors[] = 'Termín nie je platný dátum!';
         }
         return $errors;
     }

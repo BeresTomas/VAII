@@ -7,8 +7,7 @@ use Framework\Core\Model;
 /**
  * Class Announcement
  * One announcement from the admins (Oznam). The ORM maps it to the DB table `announcements`.
- * Type is 'termin', 'skolenie' or 'zvaz', deadline is optional (NULL = no deadline),
- * a pinned announcement (pinned = 1) is shown first.
+ * Type is 'termin', 'skolenie' or 'zvaz' (shown as a label), a pinned announcement (pinned = 1) is shown first.
  *
  * @package App\Models
  */
@@ -20,7 +19,6 @@ class Announcement extends Model
     protected ?string $createdAt;
     protected ?string $author;
     protected ?string $type;
-    protected ?string $deadline = null;
     protected ?int $pinned = 0;
 
     public function getId(): ?int
@@ -83,16 +81,6 @@ class Announcement extends Model
         $this->type = $type;
     }
 
-    public function getDeadline(): ?string
-    {
-        return $this->deadline;
-    }
-
-    public function setDeadline(?string $deadline): void
-    {
-        $this->deadline = $deadline;
-    }
-
     public function getPinned(): ?int
     {
         return $this->pinned;
@@ -139,54 +127,5 @@ class Announcement extends Model
         $months = ['JAN', 'FEB', 'MAR', 'APR', 'MÁJ', 'JÚN', 'JÚL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
         // date('n') vrati cislo mesiaca 1-12, pole sa cisluje od 0
         return $months[date('n', strtotime($this->createdAt)) - 1];
-    }
-
-    /**
-     * Returns how many days are left until the deadline: 0 = today, a negative number = the deadline has passed,
-     * null = the announcement has no deadline.
-     *
-     * @return int|null
-     */
-    public function getDaysLeft(): ?int
-    {
-        if ($this->deadline == null) {
-            return null;
-        }
-        // Rozdiel v sekundach medzi terminom a dnesnym dnom, vydeleny poctom sekund za jeden den (86400)
-        return (int)floor((strtotime($this->deadline) - strtotime(date('Y-m-d'))) / 86400);
-    }
-
-    /**
-     * Returns the days left as a Slovak text, e.g. "ostáva 1 deň", "ostávajú 3 dni", "ostáva 26 dní".
-     *
-     * @return string
-     */
-    public function getDaysLeftText(): string
-    {
-        $days = $this->getDaysLeft();
-        if ($days == 0) {
-            return 'dnes je posledný deň';
-        } elseif ($days == 1) {
-            return 'ostáva 1 deň';
-        } elseif ($days >= 2 && $days <= 4) {
-            return 'ostávajú ' . $days . ' dni';
-        }
-        return 'ostáva ' . $days . ' dní';
-    }
-
-    /**
-     * Returns the Slovak word for days that fits the number of days left ("deň", "dni" or "dní").
-     *
-     * @return string
-     */
-    public function getDaysWord(): string
-    {
-        $days = $this->getDaysLeft();
-        if ($days == 1) {
-            return 'deň';
-        } elseif ($days >= 2 && $days <= 4) {
-            return 'dni';
-        }
-        return 'dní';
     }
 }

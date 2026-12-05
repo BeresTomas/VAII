@@ -70,7 +70,6 @@ CREATE TABLE `announcements` (
   `createdAt` datetime NOT NULL,
   `author` varchar(100) NOT NULL,
   `type` varchar(20) NOT NULL,
-  `deadline` date DEFAULT NULL,
   `pinned` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
@@ -83,10 +82,10 @@ CREATE TABLE `announcements` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `announcements` WRITE;
 /*!40000 ALTER TABLE `announcements` DISABLE KEYS */;
-INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `deadline`, `pinned`) VALUES (1,'Jesenné ošetrenie včelstiev – termíny','Pripomíname, že [b]jesenné ošetrenie proti varroáze[/b] je potrebné vykonať do 15. novembra. Liečivá si vyzdvihnite u svojho dôverníka.','2026-10-10 10:00:00','Peter','termin','2026-11-15',0);
-INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `deadline`, `pinned`) VALUES (2,'Školenie pre začínajúcich včelárov','Zväz organizuje bezplatné školenie pre začínajúcich včelárov. Prihlásiť sa dá do konca novembra na sekretariáte.','2026-10-22 08:30:00','Peter','skolenie','2026-11-30',0);
-INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `deadline`, `pinned`) VALUES (3,'Hlásenie počtu včelstiev','Nezabudnite nahlásiť aktuálny počet včelstiev do centrálneho registra hospodárskych zvierat. Termín je do 31. decembra.','2026-11-05 14:00:00','Admin','termin','2026-12-31',1);
-INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `deadline`, `pinned`) VALUES (4,'Zmena stanov zväzu','Na zjazde boli schválené nové stanovy. Najväčšia zmena sa týka hlasovania delegátov. Plné znenie majú predsedovia ZO.','2026-11-20 17:45:00','Peter','zvaz',NULL,0);
+INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `pinned`) VALUES (1,'Jesenné ošetrenie včelstiev – termíny','Pripomíname, že [b]jesenné ošetrenie proti varroáze[/b] je potrebné vykonať do 15. novembra. Liečivá si vyzdvihnite u svojho dôverníka.','2026-10-10 10:00:00','Peter','termin',0);
+INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `pinned`) VALUES (2,'Školenie pre začínajúcich včelárov','Zväz organizuje bezplatné školenie pre začínajúcich včelárov. Prihlásiť sa dá do konca novembra na sekretariáte.','2026-10-22 08:30:00','Peter','skolenie',0);
+INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `pinned`) VALUES (3,'Hlásenie počtu včelstiev','Nezabudnite nahlásiť aktuálny počet včelstiev do centrálneho registra hospodárskych zvierat. Termín je do 31. decembra.','2026-11-05 14:00:00','Admin','termin',1);
+INSERT INTO `announcements` (`id`, `title`, `text`, `createdAt`, `author`, `type`, `pinned`) VALUES (4,'Zmena stanov zväzu','Na zjazde boli schválené nové stanovy. Najväčšia zmena sa týka hlasovania delegátov. Plné znenie majú predsedovia ZO.','2026-11-20 17:45:00','Peter','zvaz',0);
 /*!40000 ALTER TABLE `announcements` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;

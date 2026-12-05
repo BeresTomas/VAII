@@ -10,7 +10,6 @@
 $id = isset($announcement) ? $announcement->getId() : '';
 $title = isset($announcement) ? $announcement->getTitle() : '';
 $type = isset($announcement) ? $announcement->getType() : '';
-$deadline = isset($announcement) ? $announcement->getDeadline() : '';
 $pinned = isset($announcement) ? $announcement->getPinned() : 0;
 $text = isset($announcement) ? $announcement->getText() : '';
 ?>
@@ -38,9 +37,6 @@ $text = isset($announcement) ? $announcement->getText() : '';
         <option value="skolenie" <?= ($type == 'skolenie') ? 'selected' : '' ?>>Školenie</option>
         <option value="zvaz" <?= ($type == 'zvaz') ? 'selected' : '' ?>>Zväz</option>
     </select>
-
-    <label for="deadline">Termín (nepovinný):</label>
-    <input type="date" id="deadline" name="deadline" value="<?= e($deadline) ?>">
 
     <label class="checkbox-label">
         <input type="checkbox" name="pinned" value="1" <?= ($pinned == 1) ? 'checked' : '' ?>> Pripnúť navrch

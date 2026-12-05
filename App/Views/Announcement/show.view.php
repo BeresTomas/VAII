@@ -8,7 +8,6 @@
 /** @var \App\Models\AnnouncementComment[] $comments */
 /** @var \App\Models\Announcement[] $others */
 
-$daysLeft = $announcement->getDaysLeft();
 $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
 
@@ -18,7 +17,7 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 
 <div class="layout">
     <div class="content">
-        <!-- Oznam: stitky, nadpis, autor a datum, termin a text -->
+        <!-- Oznam: stitky, nadpis, autor a datum, text -->
         <article class="card ann-detail">
             <div class="ann-labels">
                 <?php if ($announcement->getPinned() == 1) { ?>
@@ -47,15 +46,6 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
                 <a href="<?= $link->url('profile.index', ['login' => $announcement->getAuthor()]) ?>"><?= e($announcement->getAuthor()) ?></a>
                 · zverejnené <?= date('j. n. Y', strtotime($announcement->getCreatedAt())) ?>
             </p>
-
-            <?php if (!is_null($daysLeft) && $daysLeft >= 0) { ?>
-                <div class="due-box">
-                    <strong><?= $daysLeft ?></strong>
-                    <div><b><?= $announcement->getDaysWord() ?> do termínu</b><br>Termín je do <?= date('j. n. Y', strtotime($announcement->getDeadline())) ?>.</div>
-                </div>
-            <?php } elseif (!is_null($daysLeft)) { ?>
-                <p><span class="deadline deadline-past">termín <?= date('j. n. Y', strtotime($announcement->getDeadline())) ?> uplynul</span></p>
-            <?php } ?>
 
             <div class="post-text"><?= App\Helpers\BbCode::toHtml($announcement->getText()) ?></div>
         </article>
