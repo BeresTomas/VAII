@@ -83,4 +83,57 @@ class AnnouncementController extends BaseController
         }
         return $this->html(compact('announcement', 'comments', 'others'));
     }
+
+    /**
+     * Saves a short reaction (2-500 characters) under the announcement. The form is sent by JavaScript
+     * (Accept: application/json), so the answer is JSON with the new reaction or with the error message.
+     * Without JavaScript it redirects back to the reactions of the announcement.
+     *
+     * @param Request $request
+     * @return Response
+     * @throws Exception
+     */
+    public function comment(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $announcement = Announcement::getOne((int)$request->value('id'));
+        if (is_null($announcement)) {
+            throw new HttpException(404);
+        }
+
+        $text = trim((string)$request->value('text'));
+        $error = null;
+        if (mb_strlen($text) < 2) {
+            $error = 'Reakcia musí mať aspoň 2 znaky.';
+        } elseif (mb_strlen($text) > 500) {
+            $error = 'Reakcia môže mať najviac 500 znakov.';
+        }
+
+        if (!is_null($error)) {
+            if ($request->wantsJson()) {
+                return $this->json(['error' => $error]);
+            }
+            throw new HttpException(400, $error);
+        }
+
+        $comment = new AnnouncementComment();
+        $comment->setText($text);
+        $comment->setCreatedAt(date('Y-m-d H:i:s'));
+        $comment->setAuthor($this->user->getName());
+        $comment->setAnnouncementId($announcement->getId());
+        $comment->save();
+
+        if ($request->wantsJson()) {
+            return $this->json([
+                'author' => $comment->getAuthor(),
+                'profileUrl' => $this->url('profile.index', ['login' => $comment->getAuthor()]),
+                'date' => date('j. n. Y'),
+                'text' => $comment->getText(),
+            ]);
+        }
+        return $this->redirect($this->url('announcement.show', ['id' => $announcement->getId()]) . '#reakcie');
+    }
 }

@@ -1402,6 +1402,28 @@ a.btn:hover {
   font-size: 14px;
 }
 
+/* Formular na reakciu (alebo vyzva na prihlasenie) oddeleny od zoznamu reakcii ciarou */
+.comment-form,
+.comment-login {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #9a8262;
+}
+
+/* Pod textom vlavo poznamka o dlzke, vpravo tlacidlo */
+.comment-form-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Chyba z overenia reakcie na serveri (vypisuje ju JavaScript) */
+.comment-error {
+  margin: -6px 0 12px;
+  color: #c62828;
+}
+
 /* --- Responzivita: mobil a uzke obrazovky --- */
 @media (max-width: 768px) {
   /* Hlavicka sa zalomi do stlpca */

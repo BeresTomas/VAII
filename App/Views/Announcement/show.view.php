@@ -3,6 +3,7 @@
 // Vytvorene s pomocou AI (Claude).
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Announcement $announcement */
 /** @var \App\Models\AnnouncementComment[] $comments */
 /** @var \App\Models\Announcement[] $others */
@@ -62,6 +63,24 @@ $daysLeft = $announcement->getDaysLeft();
                         </article>
                     <?php } ?>
                 </div>
+
+                <!-- Reagovat mozu len prihlaseni -->
+                <?php if ($user->isLoggedIn()) { ?>
+                    <form class="reply-form comment-form" method="post" action="<?= $link->url('announcement.comment') ?>">
+                        <input type="hidden" name="id" value="<?= $announcement->getId() ?>">
+                        <label for="comment-text">Vaša reakcia:</label>
+                        <textarea id="comment-text" name="text" rows="3" required minlength="2" maxlength="500"
+                                  placeholder="Napíšte krátku reakciu…"></textarea>
+                        <div class="comment-form-foot">
+                            <span class="muted">Max. 500 znakov</span>
+                            <button type="submit" class="btn btn-primary">Odoslať</button>
+                        </div>
+                    </form>
+                <?php } else { ?>
+                    <p class="comment-login">
+                        <a href="<?= App\Configuration::LOGIN_URL ?>">Prihláste sa</a>, aby ste mohli reagovať.
+                    </p>
+                <?php } ?>
             </div>
         </section>
     </div>
