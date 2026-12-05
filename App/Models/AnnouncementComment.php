@@ -13,6 +13,8 @@ use Framework\Core\Model;
  */
 class AnnouncementComment extends Model
 {
+    protected static ?string $tableName = 'announcement_comments';
+
     protected ?int $id = null;
     protected ?string $text;
     protected ?string $createdAt;

@@ -130,6 +130,18 @@ class Announcement extends Model
     }
 
     /**
+     * Returns the short Slovak name of the month when the announcement was published (for the date tile).
+     *
+     * @return string
+     */
+    public function getMonthName(): string
+    {
+        $months = ['JAN', 'FEB', 'MAR', 'APR', 'MÁJ', 'JÚN', 'JÚL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
+        // date('n') vrati cislo mesiaca 1-12, pole sa cisluje od 0
+        return $months[date('n', strtotime($this->createdAt)) - 1];
+    }
+
+    /**
      * Returns how many days are left until the deadline: 0 = today, a negative number = the deadline has passed,
      * null = the announcement has no deadline.
      *
@@ -160,5 +172,21 @@ class Announcement extends Model
             return 'ostávajú ' . $days . ' dni';
         }
         return 'ostáva ' . $days . ' dní';
+    }
+
+    /**
+     * Returns the Slovak word for days that fits the number of days left ("deň", "dni" or "dní").
+     *
+     * @return string
+     */
+    public function getDaysWord(): string
+    {
+        $days = $this->getDaysLeft();
+        if ($days == 1) {
+            return 'deň';
+        } elseif ($days >= 2 && $days <= 4) {
+            return 'dni';
+        }
+        return 'dní';
     }
 }

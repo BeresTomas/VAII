@@ -1195,6 +1195,208 @@ a.btn:hover {
   color: #c62828;
 }
 
+/* --- Oznamy --- */
+/* Karta oznamu: kalendarik s datumom vlavo, text vpravo */
+.ann-card {
+  display: flex;
+  gap: 16px;
+}
+
+/* Pripnuty oznam ma oranzovy ramik a jemne oranzove pozadie */
+.ann-pinned {
+  border-color: #f08a1d;
+  background-color: #fffaf3;
+}
+
+/* Oznam s uplynulym terminom je stlmeny */
+.ann-past {
+  opacity: 0.72;
+}
+
+/* Kalendarik: skratka mesiaca na zelenom pruhu, pod nou den a rok */
+.ann-date {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 64px;
+  border: 2px solid #9a8262;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.ann-date span {
+  display: block;
+}
+
+.ann-date-month {
+  padding: 2px 0;
+  background-color: #2f5d3a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.ann-date-day {
+  color: #2f5d3a;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.ann-date-year {
+  padding-bottom: 4px;
+  color: #777;
+  font-size: 12px;
+}
+
+.ann-main {
+  flex: 1;
+}
+
+/* Stitky nad nadpisom (Pripnute, typ oznamu) */
+.ann-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.label {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.label-pinned {
+  background-color: #f08a1d;
+  color: #ffffff;
+}
+
+.label-termin {
+  background-color: #fbe3e0;
+  color: #b3261e;
+}
+
+.label-skolenie {
+  background-color: #e1ebf5;
+  color: #2b5c8a;
+}
+
+.label-zvaz {
+  background-color: #ece0cb;
+  color: #6b5a3a;
+}
+
+.card .ann-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.ann-excerpt {
+  margin: 0 0 10px;
+  color: #444;
+}
+
+/* Paticka karty: termin vlavo, autor a pocet reakcii vpravo */
+.ann-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Termin cervenou farbou, uplynuly termin sivou */
+.deadline {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+.deadline-past {
+  color: #777;
+  font-weight: normal;
+}
+
+/* Blizziace sa terminy: velke cislo dni vlavo, nazov oznamu vpravo */
+.countdown {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.countdown li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #d0c3ad;
+}
+
+.countdown li:first-child {
+  border-top: none;
+}
+
+.countdown-days {
+  flex-shrink: 0;
+  width: 48px;
+  color: #b3261e;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+}
+
+.countdown-days small {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* Detail oznamu */
+.ann-detail h1 {
+  margin: 0 0 4px;
+  color: #2f5d3a;
+  font-size: 26px;
+}
+
+/* Cerveny box s poctom dni do terminu */
+.due-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid #b3261e;
+  border-radius: 0 6px 6px 0;
+  background-color: #fbe3e0;
+  color: #b3261e;
+}
+
+.due-box strong {
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Reakcie pod oznamom oddelene tenkou ciarou */
+.comment {
+  padding: 8px 0;
+  border-top: 1px solid #d0c3ad;
+}
+
+.comment:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.comment p {
+  margin: 0 0 4px;
+}
+
+.comment-head {
+  font-size: 14px;
+}
+
 /* --- Responzivita: mobil a uzke obrazovky --- */
 @media (max-width: 768px) {
   /* Hlavicka sa zalomi do stlpca */
