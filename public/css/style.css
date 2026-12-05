@@ -1132,6 +1132,12 @@ a.btn:hover {
   min-height: 44px;
 }
 
+/* Vyber suboru vo formulari galerie */
+.reply-form input[type="file"] {
+  display: block;
+  margin-bottom: 12px;
+}
+
 /* Prihlasenie a registracia - uzsi formular v strede stranky */
 .auth-form {
   max-width: 420px;

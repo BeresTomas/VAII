@@ -4,6 +4,10 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Photo[] $photos */
+/** @var \Framework\Auth\AppUser $user */
+
+// Neprihlaseneho posle tlacidlo Pridat fotku na Login (rovnako ako pri temach)
+$addUrl = $user->isLoggedIn() ? $link->url('gallery.add') : App\Configuration::LOGIN_URL;
 ?>
 
 <nav class="breadcrumb">
@@ -14,6 +18,10 @@
     <h1>Galéria</h1>
     <p class="category-desc">Fotky z včelníc, náradia a prírody od členov fóra.</p>
 </section>
+
+<div class="topics-toolbar">
+    <a href="<?= $addUrl ?>" class="btn btn-primary">Pridať fotku</a>
+</div>
 
 <!-- Mriezka fotiek - kazda fotka je odkaz na svoj detail -->
 <section class="card section-box">
