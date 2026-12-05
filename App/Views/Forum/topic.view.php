@@ -160,12 +160,8 @@ $category = $topic->getCategory();
     <?php } ?>
 </div>
 
-<!-- Rovnake tlacidla aj pod zoznamom, aby sa po docitani nemuselo rolovat hore -->
+<!-- Pod zoznamom pocet prispevkov a strankovanie -->
 <div class="topics-toolbar">
-    <div class="topic-buttons">
-        <a href="<?= $replyUrl ?>" class="btn btn-primary">Odpovedať</a>
-        <a href="<?= $actionUrl ?>" class="btn">Sledovať tému</a>
-    </div>
     <div class="sort">
         <span class="muted">Príspevkov v téme: <?= count($posts) + 1 ?></span>
         <nav class="pagination topic-pagination">
