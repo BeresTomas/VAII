@@ -37,7 +37,7 @@
 <!-- Temy pouzivatela, najnovsie hore -->
 <section class="card section-box">
     <h2 class="section-title">Témy</h2>
-    <div class="section-body profile-list">
+    <div class="section-body activity-list">
         <?php if (count($topics) == 0) { ?>
             <p class="muted">Zatiaľ tu nie sú žiadne témy.</p>
         <?php } ?>
@@ -62,7 +62,7 @@
 <!-- Odpovede pouzivatela, najnovsie hore -->
 <section class="card section-box">
     <h2 class="section-title">Odpovede</h2>
-    <div class="section-body profile-list">
+    <div class="section-body activity-list">
         <?php if (count($posts) == 0) { ?>
             <p class="muted">Zatiaľ tu nie sú žiadne odpovede.</p>
         <?php } ?>

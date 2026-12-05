@@ -56,6 +56,28 @@ class ForumController extends BaseController
     }
 
     /**
+     * Displays the topics whose title or text contains the searched text (field q from the URL).
+     * The searched text must have at least 2 characters.
+     *
+     * @return Response The response object containing the rendered HTML for the search results.
+     * @throws HttpException
+     */
+    public function search(Request $request): Response
+    {
+        $query = trim((string)$request->value('q'));
+        $topics = [];
+
+        if (mb_strlen($query) >= 2) {
+            try {
+                $topics = Topic::getAll('`title` LIKE ? OR `text` LIKE ?', ['%' . $query . '%', '%' . $query . '%'], 'createdAt DESC');
+            } catch (Exception $e) {
+                throw new HttpException(500, "DB Chyba: " . $e->getMessage());
+            }
+        }
+        return $this->html(compact('query', 'topics'));
+    }
+
+    /**
      * Displays the detail of one topic with its posts.
      *
      * @return Response The response object containing the rendered HTML for the topic page.
