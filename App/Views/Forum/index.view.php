@@ -11,8 +11,10 @@
 $categoryId = $category != null ? $category->getId() : null;
 $addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categoryId]) : App\Configuration::LOGIN_URL;
 
-// V koreni fora moze zakladat temy len admin (rovnaka kontrola je aj v TopicController::authorize)
-$canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isAdmin());
+// Kategorie spravuje len admin (rovnaka kontrola je aj v CategoryController::authorize).
+// V koreni fora moze zakladat temy tiez len admin (rovnaka kontrola je aj v TopicController::authorize).
+$isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
+$canAdd = $category != null || $isAdmin;
 ?>
 <!-- Stranka fora - bez id koren fora, s id jedna kategoria. Obsah prevzaty z html/forum.html
      (Uloha 4, generovane s pomocou AI a upravene). -->
@@ -48,6 +50,13 @@ $canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isA
         </form>
     <?php } ?>
 </section>
+
+<!-- Pridanie kategorie na aktualne miesto - len pre adminov -->
+<?php if ($isAdmin) { ?>
+    <div class="topics-toolbar">
+        <a href="<?= $link->url('category.add', ['parent_id' => $categoryId]) ?>" class="btn btn-primary">Pridať kategóriu</a>
+    </div>
+<?php } ?>
 
 <!-- Podkategorie - prekliky na hlbsie zanorene kategorie -->
 <?php if (count($categories) > 0) { ?>
