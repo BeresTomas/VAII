@@ -721,7 +721,7 @@ a.btn:hover {
 /* Nazov temy navrchu karty s uvodnym prispevkom, oddeleny ciarou od prispevku */
 .topic-title {
   padding: 16px;
-  border-bottom: 1px solid #e0d8cc;
+  border-bottom: 1px solid #d0c3ad;
 }
 
 .topic-pagination {
@@ -741,7 +741,7 @@ a.btn:hover {
   align-items: center;
   gap: 16px;
   margin-bottom: 8px;
-  border: 1px solid #d0c3ad;
+  border: 2px solid #9a8262;
   border-radius: 6px;
   font-weight: bold;
 }
@@ -765,7 +765,7 @@ a.btn:hover {
 .posts-list .post {
   margin-bottom: 8px;
   background-color: #ffffff;
-  border: 1px solid #d0c3ad;
+  border: 2px solid #9a8262;
   border-radius: 6px;
 }
 
@@ -779,7 +779,7 @@ a.btn:hover {
   width: 196px;
   flex-shrink: 0;
   padding: 16px;
-  border-right: 1px solid #eee;
+  border-right: 1px solid #d0c3ad;
 }
 
 .post-author h2 {
@@ -819,7 +819,7 @@ a.btn:hover {
   font-size: 13px;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #d0c3ad;
 }
 
 /* Text prispevku - dlhy odkaz sa zalomi, aby na mobile nepretiekol */
@@ -882,7 +882,7 @@ a.btn:hover {
   gap: 8px;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #d0c3ad;
 }
 
 .post-actions {
@@ -1091,7 +1091,7 @@ a.btn:hover {
     gap: 12px;
     padding: 12px 16px;
     border-right: none;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #d0c3ad;
   }
 
   /* Mensia fotka aj kruh s pismenom */
