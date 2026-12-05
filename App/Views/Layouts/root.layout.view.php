@@ -37,7 +37,7 @@
             <ul>
                 <li><a href="<?= $link->url('forum.index') ?>">Fórum</a></li>
                 <li><a href="#">Oznamy</a></li>
-                <li><a href="#">Galéria</a></li>
+                <li><a href="<?= $link->url('gallery.index') ?>">Galéria</a></li>
                 <li><a href="#">Viac</a></li>
                 <!-- Prihlaseny vidi profilovku a meno (preklik na profil) a Odhlasit, ostatni Login.
                      Pridane s pomocou AI (Claude). -->

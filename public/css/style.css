@@ -807,6 +807,60 @@ tbody tr:nth-child(even) {
   border-radius: 4px;
 }
 
+/* --- Galeria --- */
+/* Mriezka fotiek - tolko stlpcov, kolko sa zmesti, kazdy aspon 180 px siroky */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+/* Jedna fotka v mriezke: fotka, pod nou nazov a autor */
+.photo-tile {
+  display: block;
+}
+
+.photo-tile:hover {
+  text-decoration: none;
+}
+
+/* Fotky v mriezke maju rovnaku vysku, object-fit: cover ich oreze bez zdeformovania */
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 1px solid #d0c3ad;
+  border-radius: 6px;
+}
+
+.photo-tile-title {
+  display: block;
+  margin-top: 6px;
+  color: #2f5d3a;
+  font-weight: bold;
+}
+
+.photo-tile .muted {
+  display: block;
+}
+
+/* Detail fotky - cela fotka (contain) najviac 600 px vysoka */
+.photo-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  background-color: #f1e9db;
+  border-radius: 6px;
+}
+
+.photo-detail h1 {
+  margin: 16px 0 4px;
+  color: #2f5d3a;
+}
+
 /* --- Detail temy --- */
 /* Odkaz vyzerajuci ako tlacidlo - text je vo vyske vycentrovany a nepodciarkuje sa */
 a.btn {
