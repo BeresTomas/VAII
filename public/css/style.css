@@ -243,6 +243,28 @@ input[type="search"] {
   color: #2f5d3a;
 }
 
+/* Hlavicka kategorie je len informacia (nazov a popis), nepribudaju v nej prispevky.
+   Preto nie je biela karta s ramikom ako sekcie pod nou, ale jemne bezove pozadie, hnedy pruh vlavo
+   a mensi nadpis. */
+.category-info {
+  padding: 12px 16px;
+  background-color: #e6d9c4;
+  border: none;
+  border-left: 4px solid #9a8262;
+  border-radius: 0 6px 6px 0;
+}
+
+.category-info h1 {
+  font-size: 26px;
+}
+
+/* Popis kategorie mensim sikmym sivym pismom - vysvetlivka */
+.category-info .category-desc {
+  font-size: 14px;
+  font-style: italic;
+  color: #666;
+}
+
 /* Nazov kategorie vlavo a menu ⋯ pre admina vpravo v jednom riadku */
 .category-top {
   display: flex;

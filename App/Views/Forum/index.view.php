@@ -29,8 +29,8 @@ $canAdd = $category != null || $isAdmin;
     <?php } ?>
 </nav>
 
-<!-- Hlavicka kategorie v samostatnom boxe, oddelena od zvysku stranky -->
-<section class="card category-header">
+<!-- Hlavicka kategorie - len nazov a popis, preto vyzera inak ako sekcie s obsahom pod nou -->
+<section class="card category-header category-info">
     <?php if ($category != null) { ?>
         <!-- Nazov kategorie a vpravo menu ⋯ na jej spravu, ktore vidi len admin -->
         <div class="category-top">
