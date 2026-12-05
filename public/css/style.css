@@ -294,7 +294,7 @@ input[type="search"] {
    s nazvom prirodzene siaha az po okraje; obsah dostane odsadenie az cez .section-body.
    Vyraznejsi ramik, aby sekcia posobila uzavreto. */
 .section-box {
-  border-color: #d0c3ad;
+  border: 3px solid #b39d7a;
   padding: 0;
 }
 
@@ -304,7 +304,7 @@ input[type="search"] {
   padding: 10px 16px;
   background-color: #e6d9c4;
   border-bottom: 1px solid #d0c3ad;
-  border-radius: 6px 6px 0 0; /* zaoblenie len hore, rovnako ako karta */
+  border-radius: 3px 3px 0 0; /* zaoblenie len hore, o hrubku okraja mensie ako pri karte */
   color: #2f5d3a;
   font-size: 16px;
 }
@@ -316,6 +316,7 @@ input[type="search"] {
   padding: 16px;
   overflow-x: auto;
 }
+
 
 /* Tabulky */
 table {
