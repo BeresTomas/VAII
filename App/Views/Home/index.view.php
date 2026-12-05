@@ -3,7 +3,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Topic[] $latestTopics */
-/** @var \App\Models\Announcement[] $notices */
+/** @var \App\Models\Topic[] $notices */
 /** @var \App\Models\Photo[] $photos */
 ?>
 <!-- Uvodna stranka - obsah prevzaty z html/index.html (Uloha 4, generovane s pomocou AI a upravene). -->
@@ -85,13 +85,13 @@
             </form>
         </section>
 
-        <!-- Oznamy (z DB): pripnute prve, pod nazvom datum a autor -->
+        <!-- Najnovsie oznamy = temy z kategorie Oznamy (z DB), pod nazvom datum a autor -->
         <section class="card">
             <h3><a href="<?= $link->url('announcement.index') ?>">Najnovšie oznamy</a></h3>
             <ul class="notice-list">
                 <?php foreach ($notices as $notice) { ?>
                     <li>
-                        <a href="<?= $link->url('announcement.show', ['id' => $notice->getId()]) ?>"><?= e($notice->getTitle()) ?></a>
+                        <a href="<?= $link->url('forum.topic', ['id' => $notice->getId()]) ?>"><?= e($notice->getTitle()) ?></a>
                         <div class="muted"><?= date('j. n. Y', strtotime($notice->getCreatedAt())) ?> · <?= e($notice->getAuthor()) ?></div>
                     </li>
                 <?php } ?>

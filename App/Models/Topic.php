@@ -118,4 +118,32 @@ class Topic extends Model
         }
         return $posts[0];
     }
+
+    /**
+     * Returns the short Slovak name of the month when the topic was created (for the date tile on the Oznamy page).
+     *
+     * @return string
+     */
+    public function getMonthName(): string
+    {
+        $months = ['JAN', 'FEB', 'MAR', 'APR', 'MÁJ', 'JÚN', 'JÚL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
+        // date('n') vrati cislo mesiaca 1-12, pole sa cisluje od 0
+        return $months[date('n', strtotime($this->createdAt)) - 1];
+    }
+
+    /**
+     * Returns the beginning of the text without BBCode tags (at most 160 characters) for the Oznamy page.
+     *
+     * @return string
+     */
+    public function getExcerpt(): string
+    {
+        $tags = ['[b]', '[/b]', '[i]', '[/i]', '[u]', '[/u]', '[quote]', '[/quote]', '[code]', '[/code]',
+            '[list]', '[/list]', '[*]', '[url]', '[/url]'];
+        $text = str_replace($tags, '', $this->text);
+        if (mb_strlen($text) > 160) {
+            return mb_substr($text, 0, 160) . '…';
+        }
+        return $text;
+    }
 }

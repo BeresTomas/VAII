@@ -4,8 +4,10 @@
 
 namespace App\Controllers;
 
+use App\Configuration;
 use App\Models\Announcement;
 use App\Models\AnnouncementComment;
+use App\Models\Topic;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
@@ -43,7 +45,7 @@ class AnnouncementController extends BaseController
     }
 
     /**
-     * Displays all announcements, pinned first, then the newest.
+     * Displays the topics of the forum category Oznamy as announcements, the newest first.
      *
      * @param Request $request
      * @return Response
@@ -52,7 +54,7 @@ class AnnouncementController extends BaseController
     public function index(Request $request): Response
     {
         try {
-            $announcements = Announcement::getAll(null, [], '`pinned` DESC, `createdAt` DESC');
+            $announcements = Topic::getAll('`category_id` = ?', [Configuration::ANNOUNCEMENTS_CATEGORY_ID], 'createdAt DESC');
         } catch (Exception $e) {
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }

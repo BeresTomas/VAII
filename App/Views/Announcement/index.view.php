@@ -4,7 +4,7 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
-/** @var \App\Models\Announcement[] $announcements */
+/** @var \App\Models\Topic[] $announcements */
 
 $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
@@ -14,10 +14,10 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
     <p class="category-desc">Správy od vedenia zväzu a fóra.</p>
 </section>
 
-<!-- Pridanie oznamu - len pre adminov -->
+<!-- Pridanie oznamu = nova tema v kategorii Oznamy, len pre adminov -->
 <?php if ($isAdmin) { ?>
     <div class="topics-toolbar">
-        <a href="<?= $link->url('announcement.add') ?>" class="btn btn-primary">Pridať oznam</a>
+        <a href="<?= $link->url('topic.add', ['category_id' => App\Configuration::ANNOUNCEMENTS_CATEGORY_ID]) ?>" class="btn btn-primary">Pridať oznam</a>
     </div>
 <?php } ?>
 
@@ -25,16 +25,9 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
     <p class="muted">Zatiaľ tu nie sú žiadne oznamy.</p>
 <?php } ?>
 
-<!-- Karty oznamov, pripnute navrchu -->
+<!-- Karty oznamov, najnovsi hore. Klik otvori normalnu stranku temy. -->
 <?php foreach ($announcements as $announcement) { ?>
-    <?php
-    // Pripnuty oznam ma oranzovy ramik
-    $cardClass = 'card ann-card';
-    if ($announcement->getPinned() == 1) {
-        $cardClass = $cardClass . ' ann-pinned';
-    }
-    ?>
-    <article class="<?= $cardClass ?>">
+    <article class="card ann-card">
         <!-- Kalendarik s datumom zverejnenia -->
         <div class="ann-date">
             <span class="ann-date-month"><?= $announcement->getMonthName() ?></span>
@@ -42,17 +35,11 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
             <span class="ann-date-year"><?= date('Y', strtotime($announcement->getCreatedAt())) ?></span>
         </div>
         <div class="ann-main">
-            <div class="ann-labels">
-                <?php if ($announcement->getPinned() == 1) { ?>
-                    <span class="label label-pinned">Pripnuté</span>
-                <?php } ?>
-                <span class="label label-<?= e($announcement->getType()) ?>"><?= $announcement->getTypeName() ?></span>
-            </div>
             <h2 class="ann-title">
-                <a href="<?= $link->url('announcement.show', ['id' => $announcement->getId()]) ?>"><?= e($announcement->getTitle()) ?></a>
+                <a href="<?= $link->url('forum.topic', ['id' => $announcement->getId()]) ?>"><?= e($announcement->getTitle()) ?></a>
             </h2>
             <p class="ann-excerpt"><?= e($announcement->getExcerpt()) ?></p>
-            <p class="muted ann-author"><?= e($announcement->getAuthor()) ?> · reakcie: <?= $announcement->getCommentCount() ?></p>
+            <p class="muted ann-author"><?= e($announcement->getAuthor()) ?> · odpovede: <?= $announcement->getPostCount() ?></p>
         </div>
     </article>
 <?php } ?>
