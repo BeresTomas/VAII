@@ -6,6 +6,7 @@
 /** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Announcement[] $announcements */
 /** @var \App\Models\Announcement[] $upcoming */
+/** @var string $type */
 
 $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
@@ -15,12 +16,19 @@ $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
     <p class="category-desc">Správy a termíny od vedenia zväzu a fóra.</p>
 </section>
 
-<!-- Pridanie oznamu - len pre adminov -->
-<?php if ($isAdmin) { ?>
-    <div class="topics-toolbar">
+<!-- Pridanie oznamu (len admin) a filter podla typu - obycajne odkazy, aktualny typ je zvyrazneny -->
+<div class="topics-toolbar">
+    <?php if ($isAdmin) { ?>
         <a href="<?= $link->url('announcement.add') ?>" class="btn btn-primary">Pridať oznam</a>
+    <?php } ?>
+    <div class="sort">
+        <span class="sort-label">Zobraziť:</span>
+        <a href="<?= $link->url('announcement.index') ?>" class="btn <?= ($type == '') ? 'btn-primary' : '' ?>">Všetky</a>
+        <a href="<?= $link->url('announcement.index', ['type' => 'termin']) ?>" class="btn <?= ($type == 'termin') ? 'btn-primary' : '' ?>">Termíny</a>
+        <a href="<?= $link->url('announcement.index', ['type' => 'skolenie']) ?>" class="btn <?= ($type == 'skolenie') ? 'btn-primary' : '' ?>">Školenia</a>
+        <a href="<?= $link->url('announcement.index', ['type' => 'zvaz']) ?>" class="btn <?= ($type == 'zvaz') ? 'btn-primary' : '' ?>">Zväz</a>
     </div>
-<?php } ?>
+</div>
 
 <div class="layout">
     <!-- Lavy stlpec: karty oznamov, pripnute navrchu -->
