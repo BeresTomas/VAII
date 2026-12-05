@@ -50,8 +50,10 @@
     <aside class="sidebar">
         <section class="card">
             <h3>Vyhľadávanie</h3>
-            <form class="search-form">
-                <input type="search" placeholder="Hľadať vo fóre...">
+            <form class="search-form" method="get" action="<?= $link->url('forum.search') ?>">
+                <input type="hidden" name="c" value="forum">
+                <input type="hidden" name="a" value="search">
+                <input type="search" name="q" placeholder="Hľadať vo fóre..." required minlength="2">
                 <button type="submit">Hľadať</button>
             </form>
         </section>

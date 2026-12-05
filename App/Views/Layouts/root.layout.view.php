@@ -25,6 +25,13 @@
             <img src="<?= $link->asset('images/logo.svg') ?>" alt="Logo ApiForum" width="40" height="40">
             <span class="logo-text">ApiForum</span>
         </a>
+        <!-- Hladanie v celom fore. GET formular by ?c=...&a=... z action zahodil, preto su c a a v skrytych poliach. -->
+        <form class="search-form header-search" method="get" action="<?= $link->url('forum.search') ?>">
+            <input type="hidden" name="c" value="forum">
+            <input type="hidden" name="a" value="search">
+            <input type="search" name="q" placeholder="Hľadať vo fóre" required minlength="2">
+            <button type="submit" class="btn">Hľadať</button>
+        </form>
         <nav class="main-nav">
             <ul>
                 <li><a href="<?= $link->url('forum.index') ?>">Fórum</a></li>

@@ -195,6 +195,11 @@ input[type="search"] {
   border-radius: 4px;
 }
 
+/* Hladanie v hlavicke stranky - uzsie pole medzi logom a menu */
+.header-search input {
+  width: 220px;
+}
+
 /* Tlacidla */
 .btn {
   padding: 8px 14px;
@@ -1053,6 +1058,16 @@ a.btn:hover {
   .main-nav ul {
     flex-wrap: wrap;
     gap: 14px;
+  }
+
+  /* Hladanie v hlavicke na celu sirku, pole a tlacidlo aspon 44 px vysoke */
+  .header-search {
+    width: 100%;
+  }
+
+  .header-search input,
+  .header-search .btn {
+    min-height: 44px;
   }
 
   /* Dvojstlpcove rozlozenie sa zmeni na jeden stlpec */
