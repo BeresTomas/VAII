@@ -44,7 +44,6 @@ class AnnouncementController extends BaseController
 
     /**
      * Displays the announcements (pinned first, then the newest) and the 3 nearest deadlines.
-     * With the parameter type (termin, skolenie or zvaz) only the announcements of that type are shown.
      *
      * @param Request $request
      * @return Response
@@ -52,24 +51,14 @@ class AnnouncementController extends BaseController
      */
     public function index(Request $request): Response
     {
-        // Neznamy alebo prazdny typ = vsetky oznamy
-        $type = (string)$request->value('type');
-        if (!in_array($type, ['termin', 'skolenie', 'zvaz'])) {
-            $type = '';
-        }
-
         try {
-            if ($type == '') {
-                $announcements = Announcement::getAll(null, [], '`pinned` DESC, `createdAt` DESC');
-            } else {
-                $announcements = Announcement::getAll('`type` = ?', [$type], '`pinned` DESC, `createdAt` DESC');
-            }
+            $announcements = Announcement::getAll(null, [], '`pinned` DESC, `createdAt` DESC');
             // Blizziace sa terminy - od dnesneho dna, najblizsi prvy
             $upcoming = Announcement::getAll('`deadline` >= ?', [date('Y-m-d')], '`deadline` ASC', 3);
         } catch (Exception $e) {
             throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
         }
-        return $this->html(compact('announcements', 'upcoming', 'type'));
+        return $this->html(compact('announcements', 'upcoming'));
     }
 
     /**

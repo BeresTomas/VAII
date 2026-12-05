@@ -385,7 +385,6 @@ input[type="search"] {
 /* margin-left: auto ho drzi vpravo, aj ked vlavo nie je tlacidlo Pridat novu temu */
 .sort {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-left: auto;
