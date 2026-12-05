@@ -57,7 +57,7 @@ a:hover {
 /* --- Hlavicka --- */
 .site-header {
   background-color: #ffffff;
-  border-bottom: 1px solid #e0d8cc;
+  border-bottom: 2px solid #9a8262;
   box-shadow: 0 2px 6px rgba(60, 45, 20, 0.08);
 }
 
@@ -143,7 +143,7 @@ a:hover {
 /* Karta - zakladny obsahovy blok */
 .card {
   background-color: #ffffff;
-  border: 1px solid #d0c3ad;
+  border: 2px solid #9a8262;
   border-radius: 6px;
   padding: 16px;
   margin-bottom: 20px;
@@ -232,7 +232,7 @@ input[type="search"] {
   margin: 16px 0;
   padding: 10px 16px;
   background-color: #ffffff;
-  border: 1px solid #d0c3ad;
+  border: 2px solid #9a8262;
   border-radius: 6px;
   color: #666;
 }
@@ -294,7 +294,7 @@ input[type="search"] {
    s nazvom prirodzene siaha az po okraje; obsah dostane odsadenie az cez .section-body.
    Vyraznejsi ramik, aby sekcia posobila uzavreto. */
 .section-box {
-  border: 3px solid #b39d7a;
+  border: 3px solid #9a8262;
   padding: 0;
 }
 
@@ -303,7 +303,7 @@ input[type="search"] {
   margin: 0;
   padding: 10px 16px;
   background-color: #e6d9c4;
-  border-bottom: 1px solid #d0c3ad;
+  border-bottom: 1px solid #9a8262;
   border-radius: 3px 3px 0 0; /* zaoblenie len hore, o hrubku okraja mensie ako pri karte */
   color: #2f5d3a;
   font-size: 16px;
@@ -352,7 +352,7 @@ th,
 td {
   text-align: left;
   padding: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #d0c3ad;
 }
 
 th {
@@ -445,7 +445,7 @@ tbody tr:nth-child(even) {
    Paticka nadvazuje priamo na obsah (main). */
 .site-footer {
   background-color: #ffffff;
-  border-top: 1px solid #e0d8cc;
+  border-top: 2px solid #9a8262;
 }
 
 .footer-inner {
@@ -537,7 +537,7 @@ tbody tr:nth-child(even) {
   display: flex;
   margin: 0;
   padding: 0;
-  border-top: 1px solid #e0d8cc;
+  border-top: 1px solid #d0c3ad;
 }
 
 .profile-stats li {
@@ -635,7 +635,7 @@ tbody tr:nth-child(even) {
 /* Zoznam tem a odpovedi na profile - polozky oddelene tenkou ciarou */
 .profile-list .activity-item {
   padding: 12px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #d0c3ad;
 }
 
 .profile-list .activity-item:last-child {
