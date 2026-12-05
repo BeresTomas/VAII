@@ -306,6 +306,12 @@ input[type="search"] {
   border-radius: 4px;
 }
 
+/* Skutocne fotky z galerie v malych stvorcoch - orezane, nie zdeformovane */
+.gallery-mini img.photo {
+  display: block;
+  object-fit: cover;
+}
+
 /* --- Stranka fora --- */
 /* Omrvinkova navigacia vo vlastnom boxe - rovnaky ramik a zaoblenie ako karta */
 .breadcrumb {

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Photo;
 use App\Models\Topic;
 use Exception;
 use Framework\Core\BaseController;
@@ -34,8 +35,8 @@ class HomeController extends BaseController
     }
 
     /**
-     * Displays the home page with the 5 newest topics of the forum and the 3 newest notices
-     * (topics from the category Oznamy zvazu).
+     * Displays the home page with the 5 newest topics of the forum, the 3 newest notices
+     * (topics from the category Oznamy zvazu) and the 6 newest photos from the gallery.
      *
      * @return Response The response object containing the rendered HTML for the home page.
      * @throws HttpException
@@ -48,10 +49,11 @@ class HomeController extends BaseController
         try {
             $latestTopics = Topic::getAll(null, [], 'createdAt DESC', 5);
             $notices = Topic::getAll('`category_id` = ?', [$noticesCategoryId], 'createdAt DESC', 3);
+            $photos = Photo::getAll(null, [], 'createdAt DESC', 6);
         } catch (Exception $e) {
             throw new HttpException(500, "DB Chyba: " . $e->getMessage());
         }
-        return $this->html(compact('latestTopics', 'notices', 'noticesCategoryId'));
+        return $this->html(compact('latestTopics', 'notices', 'noticesCategoryId', 'photos'));
     }
 
     /**

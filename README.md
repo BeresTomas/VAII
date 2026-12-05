@@ -115,3 +115,12 @@ uložené len zahashované (`password_hash`). Sú to iba testovacie údaje.
 
 Pri prihlasovaní nezáleží na veľkých písmenách ani diakritike (napr. `jozo` = `Jožo`).
 Nový účet s rolou prihlásený používateľ sa dá vytvoriť cez registráciu.
+
+## Nahrávanie fotiek do galérie
+Fotky nahraté v galérii sa ukladajú do priečinka `public/uploads` (v gite sú len ukážkové súbory `demo-*.jpg`).
+Limit veľkosti súboru (10 MB) nastavuje `docker/php/uploads.ini`. Ak Docker beží priamo na Linuxe (nie cez
+Docker Desktop), treba priečinku nastaviť práva na zápis:
+
+```bash
+chmod 777 public/uploads
+```

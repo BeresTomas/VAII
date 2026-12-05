@@ -5,6 +5,7 @@
 /** @var \App\Models\Topic[] $latestTopics */
 /** @var \App\Models\Topic[] $notices */
 /** @var int $noticesCategoryId */
+/** @var \App\Models\Photo[] $photos */
 ?>
 <!-- Uvodna stranka - obsah prevzaty z html/index.html (Uloha 4, generovane s pomocou AI a upravene). -->
 
@@ -95,15 +96,16 @@
             </ul>
         </section>
 
+        <!-- Najnovsie fotky z galerie - kazda vedie na svoj detail -->
         <section class="card">
-            <h3><a href="#">Galéria</a></h3>
+            <h3><a href="<?= $link->url('gallery.index') ?>">Galéria</a></h3>
             <div class="gallery-mini">
-                <span class="photo"></span>
-                <span class="photo"></span>
-                <span class="photo"></span>
-                <span class="photo"></span>
-                <span class="photo"></span>
-                <span class="photo"></span>
+                <?php foreach ($photos as $photo) { ?>
+                    <a href="<?= $link->url('gallery.photo', ['id' => $photo->getId()]) ?>">
+                        <img src="<?= App\Configuration::UPLOAD_URL . e($photo->getFilename()) ?>" alt="<?= e($photo->getTitle()) ?>"
+                             width="60" height="60" class="photo">
+                    </a>
+                <?php } ?>
             </div>
         </section>
     </aside>
