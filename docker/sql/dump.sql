@@ -152,7 +152,7 @@ CREATE TABLE `users` (
   `bio` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_login_unique` (`login`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -166,6 +166,12 @@ INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALU
 INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (2,'Anka','$2y$12$4VT6vY4eiI1CUZu0kYuwb.0J8xlCfMCDXqedmXg.vSBUSdl9PN8Iu','moderator','2026-09-03 18:20:00','Moderátorka fóra. Včelárim 12 rokov na Kysuciach, mám 18 včelstiev v nadstavkových úľoch.');
 INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (3,'Jožo','$2y$12$t5fks0FFsMJJ3sccphaUGe7naaa.c6qxM8lEkIm3dxBECJiEvunRi','user','2026-09-10 20:05:00','Včelár z Liptova, začínal som s dvomi úľmi po dedovi. Dnes mám 24 včelstiev a najradšej chovám matky.');
 INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (4,'Fero','$2y$12$x8nRO7FozZpkgerIKLbKb.2bWWdiRAAckOrnVlrYfvXVAmdSTIJJ2','user','2026-09-14 07:45:00','Úle som zdedil po dedovi a zatiaľ sa len učím. Zaujíma ma hlavne, ako sa o včely starať čo najjednoduchšie.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (5,'Marta','$2y$12$ZSJfEZyHq.nICe/bJscCfuxMKamXzkDzUOGKnv92kISnLTEvtUoIm','user','2026-09-18 19:30:00','Včelárka z Oravy, mám 8 včelstiev. Med predávam zo dvora a z vlastného vosku robím sviečky.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (6,'Peter','$2y$12$1e9epnpoZy5WFVIw2UMvBesZzZB32c9K/F236lGfpmfFxG7RGOjd2','moderator','2026-09-20 08:15:00','Moderátor a dlhoročný člen SZV. Včelárim od roku 1998, venujem sa hlavne prevencii a liečeniu chorôb včiel.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (7,'Zuzka','$2y$12$.v8bomUdEIfs0J8mAhVmnOE3vHefiNhbnGt67jzMDPNlTwNQ4uFla','user','2026-09-25 21:40:00','Začínajúca včelárka z Trnavy, prvý rok s dvomi včelstvami. Pýtam sa veľa, ďakujem za trpezlivosť.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (8,'Ondrej','$2y$12$9VER4Qg0.UEakQN9GKSB8ekcgrkIjnhLOpd75CRVGDlHXaA63uvNC','user','2026-09-28 17:05:00','Kočovný včelár zo Záhoria, 60 včelstiev. Rád poradím s technikou – medomety, vozíky a úle.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (9,'Lucia','$2y$12$pQynogtsKjq.ILLXx0G.7.P3M4mXSHs28g/SFMG9m/efOiaITnnzu','user','2026-10-02 12:20:00','Biologička a hobby včelárka. Zaujímajú ma včelie produkty – peľ, propolis a materská kašička.');
+INSERT INTO `users` (`id`, `login`, `password`, `role`, `createdAt`, `bio`) VALUES (10,'Milan','$2y$12$eO9XTG.1jplJfPCmXFW04Od4i.xVARJAte/4s.7l.jBsfJNZ37zjq','user','2026-10-05 09:50:00','Stolár a včelár z Gemera. Úle a rámiky si vyrábam sám a rád sa podelím o nákresy.');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;

@@ -106,6 +106,12 @@ uložené len zahashované (`password_hash`). Sú to iba testovacie údaje.
 | Anka | anka123 | moderátor – upravuje a maže všetky témy a odpovede |
 | Jožo | jozo123 | prihlásený používateľ – zakladá témy v kategóriách, odpovedá, upravuje a maže len svoje |
 | Fero | fero123 | prihlásený používateľ |
+| Peter | peter123 | moderátor |
+| Marta | marta123 | prihlásený používateľ |
+| Zuzka | zuzka123 | prihlásený používateľ |
+| Ondrej | ondrej123 | prihlásený používateľ |
+| Lucia | lucia123 | prihlásený používateľ |
+| Milan | milan123 | prihlásený používateľ |
 
 Pri prihlasovaní nezáleží na veľkých písmenách ani diakritike (napr. `jozo` = `Jožo`).
 Nový účet s rolou prihlásený používateľ sa dá vytvoriť cez registráciu.
