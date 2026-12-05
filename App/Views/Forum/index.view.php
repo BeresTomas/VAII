@@ -40,6 +40,12 @@ $canAdd = $category != null || $isAdmin;
                     <summary class="btn" aria-label="Možnosti kategórie">⋯</summary>
                     <ul class="post-menu-list">
                         <li><a href="<?= $link->url('category.edit', ['id' => $category->getId()]) ?>">Upraviť</a></li>
+                        <li>
+                            <form method="post" action="<?= $link->url('category.delete') ?>">
+                                <input type="hidden" name="id" value="<?= $category->getId() ?>">
+                                <button type="submit">Zmazať kategóriu aj s obsahom</button>
+                            </form>
+                        </li>
                     </ul>
                 </details>
             <?php } ?>

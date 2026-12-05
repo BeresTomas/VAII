@@ -122,6 +122,35 @@ class CategoryController extends BaseController
     }
 
     /**
+     * Deletes the category (only with POST) and goes back to its parent category.
+     * Its subcategories, their topics and replies are deleted by the database (ON DELETE CASCADE).
+     *
+     * @param Request $request
+     * @return Response
+     * @throws HttpException
+     */
+    public function delete(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $id = (int)$request->value('id');
+        $category = Category::getOne($id);
+
+        if (is_null($category)) {
+            throw new HttpException(404);
+        }
+
+        try {
+            $category->delete();
+        } catch (Exception $e) {
+            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+        }
+        return $this->redirect($this->url('forum.index', ['id' => $category->getParentId()]));
+    }
+
+    /**
      * Returns the parent category with the id from the request (field parent_id), or null if there is no id
      * (the root of the forum). A category that does not exist gives the error 404.
      *
