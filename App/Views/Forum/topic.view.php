@@ -191,7 +191,7 @@ $category = $topic->getCategory();
 <!-- Podobne temy z tej istej sekcie - tabulka ako vo vypise fora -->
 <section class="card section-box">
     <h2 class="section-title">Podobné témy</h2>
-    <div class="section-body">
+    <div class="section-body section-table">
         <table class="forum-table">
             <thead>
             <tr>

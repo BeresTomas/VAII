@@ -317,6 +317,30 @@ input[type="search"] {
   overflow-x: auto;
 }
 
+/* Sekcia s tabulkou - riadky siahaju az po okraj boxu, odsadenie maju len krajne bunky,
+   strankovanie a text "Zatial tu nie su..." */
+.section-table {
+  padding: 0;
+}
+
+.section-table th:first-child,
+.section-table td:first-child {
+  padding-left: 16px;
+}
+
+.section-table th:last-child,
+.section-table td:last-child {
+  padding-right: 16px;
+}
+
+.section-table .pagination {
+  padding: 0 16px 12px;
+}
+
+.section-table > p {
+  margin: 0;
+  padding: 16px;
+}
 
 /* Tabulky */
 table {

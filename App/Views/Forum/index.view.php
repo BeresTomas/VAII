@@ -53,7 +53,7 @@ $canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isA
 <?php if (count($categories) > 0) { ?>
     <section class="card section-box">
         <h2 class="section-title">Kategórie</h2>
-        <div class="section-body">
+        <div class="section-body section-table">
             <table class="forum-table">
                 <thead>
                 <tr>
@@ -96,7 +96,7 @@ $canAdd = $category != null || ($user->isLoggedIn() && $user->getIdentity()->isA
 <!-- Tabulka tem -->
 <section class="card section-box">
     <h2 class="section-title">Témy</h2>
-    <div class="section-body">
+    <div class="section-body section-table">
         <?php if (count($topics) == 0) { ?>
             <p class="muted">Zatiaľ tu nie sú žiadne témy.</p>
         <?php } else { ?>
