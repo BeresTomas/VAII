@@ -3,8 +3,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Topic[] $latestTopics */
-/** @var \App\Models\Topic[] $notices */
-/** @var int $noticesCategoryId */
+/** @var \App\Models\Announcement[] $notices */
 /** @var \App\Models\Photo[] $photos */
 ?>
 <!-- Uvodna stranka - obsah prevzaty z html/index.html (Uloha 4, generovane s pomocou AI a upravene). -->
@@ -86,12 +85,20 @@
             </form>
         </section>
 
-        <!-- Najnovsie temy z kategorie Oznamy zvazu (z DB) -->
+        <!-- Oznamy (z DB): pripnute prve, pod nazvom termin alebo datum a autor -->
         <section class="card">
-            <h3><a href="<?= $link->url('forum.index', ['id' => $noticesCategoryId]) ?>">Najnovšie oznamy</a></h3>
+            <h3><a href="<?= $link->url('announcement.index') ?>">Najnovšie oznamy</a></h3>
             <ul class="notice-list">
                 <?php foreach ($notices as $notice) { ?>
-                    <li><a href="<?= $link->url('forum.topic', ['id' => $notice->getId()]) ?>"><?= e($notice->getTitle()) ?></a></li>
+                    <?php $daysLeft = $notice->getDaysLeft(); ?>
+                    <li>
+                        <a href="<?= $link->url('announcement.show', ['id' => $notice->getId()]) ?>"><?= e($notice->getTitle()) ?></a>
+                        <?php if (!is_null($daysLeft) && $daysLeft >= 0) { ?>
+                            <div class="deadline notice-meta">do <?= date('j. n.', strtotime($notice->getDeadline())) ?> · <?= $notice->getDaysLeftText() ?></div>
+                        <?php } else { ?>
+                            <div class="muted"><?= date('j. n. Y', strtotime($notice->getCreatedAt())) ?> · <?= e($notice->getAuthor()) ?></div>
+                        <?php } ?>
+                    </li>
                 <?php } ?>
             </ul>
         </section>

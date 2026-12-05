@@ -1318,6 +1318,11 @@ a.btn:hover {
   font-weight: normal;
 }
 
+/* Termin pod nazvom oznamu na uvodnej stranke - mensie pismo ako .muted */
+.notice-meta {
+  font-size: 13px;
+}
+
 /* Blizziace sa terminy: velke cislo dni vlavo, nazov oznamu vpravo */
 .countdown {
   margin: 0;
