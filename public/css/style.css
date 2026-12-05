@@ -1219,9 +1219,10 @@ a.btn:hover {
     min-height: 44px;
   }
 
-  /* Dvojstlpcove rozlozenie sa zmeni na jeden stlpec */
+  /* Dvojstlpcove rozlozenie sa zmeni na jeden stlpec, oba stlpce na celu sirku */
   .layout {
     flex-direction: column;
+    align-items: stretch;
   }
 
   /* Bloky vedla seba sa tiez poskladaju pod seba */
