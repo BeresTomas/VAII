@@ -1,16 +1,32 @@
 <?php
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 /** @var \App\Models\Topic[] $latestTopics */
 /** @var \App\Models\Topic[] $notices */
 /** @var int $noticesCategoryId */
 ?>
 <!-- Uvodna stranka - obsah prevzaty z html/index.html (Uloha 4, generovane s pomocou AI a upravene). -->
 
-<!-- Hero / privitanie -->
+<!-- Uvitanie: text s tlacidlami vlavo, fotka ulov vpravo.
+     Fotky su z Wikimedia Commons pod licenciou CC BY-SA, autor a zdroj su pod kazdou fotkou. -->
 <section class="hero">
-    <h1>ApiForum</h1>
-    <p>Diskusné fórum pre každého včelára.</p>
+    <div class="hero-text">
+        <h1>Vitajte na ApiForum</h1>
+        <p>Diskusné fórum pre včelárov zo Slovenska a Česka. Pýtajte sa, poraďte ostatným a podeľte sa o skúsenosti zo včelnice.</p>
+        <div class="hero-buttons">
+            <a href="<?= $link->url('forum.index') ?>" class="btn btn-primary">Prejsť do fóra</a>
+            <?php if ($user->isLoggedIn()) { ?>
+                <a href="<?= $link->url('profile.index') ?>" class="btn">Môj profil</a>
+            <?php } else { ?>
+                <a href="<?= $link->url('auth.register') ?>" class="btn">Zaregistrovať sa</a>
+            <?php } ?>
+        </div>
+    </div>
+    <figure class="hero-photo">
+        <img src="<?= $link->asset('images/home/ule.jpg') ?>" alt="Rad farebných úľov na lúke" width="960" height="617">
+        <figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ruches_Haute-Savoie.jpg">Myrabella</a>, CC BY-SA 3.0, Wikimedia Commons</figcaption>
+    </figure>
 </section>
 
 <!-- Dvojstlpcove rozlozenie: obsah + bocny panel -->
@@ -21,20 +37,25 @@
         <article class="card">
             <h2>Vitajte v komunite</h2>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-                commodo cursus magna, vel scelerisque nisl consectetur et. Donec sed
-                odio dui. Vivamus sagittis lacus vel augue laoreet rutrum faucibus.
+                ApiForum spája začínajúcich aj skúsených včelárov. Nájdete tu rady k chovu matiek, liečeniu
+                včiel a spracovaniu medu, oznamy zo zväzu aj bazár s náradím a včelstvami. Prečítať si môže
+                každý, témy a odpovede môžu pridávať prihlásení.
             </p>
         </article>
 
+        <!-- Karty s fotkou - preklik do kategorii z ukazkovych dat (Zacinajuci vcelar = 2, Liecenie vciel = 4) -->
         <div class="block-row">
-            <article class="card">
-                <h3><a href="#">Pre začiatočníkov</a></h3>
-                <p>Nulla vitae elit libero, a pharetra augue. Morbi leo risus.</p>
+            <article class="card photo-card">
+                <img src="<?= $link->asset('images/home/vcelar.jpg') ?>" alt="Včelár drží rámik so včelami" width="500" height="667">
+                <h3><a href="<?= $link->url('forum.index', ['id' => 2]) ?>">Začínajúci včelár</a></h3>
+                <p>Prvá zima, výber úľa, prvé prehliadky – otázky a rady pre tých, čo so včelami začínajú.</p>
+                <p class="photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Beekeeper_holding_frame_at_El_Sol_Winery.jpg">Grendelkhan</a>, CC BY-SA 4.0, Wikimedia Commons</p>
             </article>
-            <article class="card">
-                <h3><a href="#">Choroby včiel</a></h3>
-                <p>Cras mattis consectetur purus sit amet fermentum. Aenean lacinia.</p>
+            <article class="card photo-card">
+                <img src="<?= $link->asset('images/home/plast.jpg') ?>" alt="Plást s vajíčkami a larvami včiel" width="500" height="375">
+                <h3><a href="<?= $link->url('forum.index', ['id' => 4]) ?>">Liečenie včiel</a></h3>
+                <p>Varroáza, mor včelieho plodu, nosematóza – ako choroby rozpoznať, liečiť a predchádzať im.</p>
+                <p class="photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Bienenwabe_mit_Eiern_und_Brut_5.jpg">Waugsberg</a>, CC BY-SA 3.0, Wikimedia Commons</p>
             </article>
         </div>
 

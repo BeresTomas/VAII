@@ -110,10 +110,17 @@ a:hover {
 
 /* --- Hero --- */
 .hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
   background-color: #e6d9c4;
   border-radius: 6px;
   padding: 24px;
   margin: 20px 0;
+}
+
+.hero-text {
+  flex: 1;
 }
 
 .hero h1 {
@@ -123,6 +130,42 @@ a:hover {
 
 .hero p {
   margin: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.hero-photo {
+  flex: 1;
+  margin: 0;
+}
+
+/* Fotky na uvodnej stranke sa zmensia na sirku svojho boxu */
+.hero-photo img,
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Fotky v kartach maju rovnaku vysku, object-fit: cover ich oreze bez zdeformovania */
+.photo-card img {
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+/* Autor a licencia fotky - drobne pismo pod fotkou */
+.hero-photo figcaption,
+.photo-credit {
+  margin-top: 4px;
+  color: #777;
+  font-size: 12px;
 }
 
 /* --- Dvojstlpcove rozlozenie --- */
@@ -1110,6 +1153,12 @@ a.btn:hover {
   /* Bloky vedla seba sa tiez poskladaju pod seba */
   .block-row {
     flex-direction: column;
+  }
+
+  /* Uvitanie: fotka pod textom */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   /* Paticka pod seba */
