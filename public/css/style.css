@@ -1128,7 +1128,6 @@ a.btn:hover {
 
 .reply-form input[type="text"],
 .reply-form input[type="password"],
-.reply-form input[type="date"],
 .reply-form select,
 .reply-form textarea {
   display: block;
@@ -1203,12 +1202,6 @@ a.btn:hover {
   gap: 16px;
 }
 
-/* Pripnuty oznam ma oranzovy ramik a jemne oranzove pozadie */
-.ann-pinned {
-  border-color: #f08a1d;
-  background-color: #fffaf3;
-}
-
 /* Kalendarik: skratka mesiaca na zelenom pruhu, pod nou den a rok */
 .ann-date {
   flex-shrink: 0;
@@ -1249,41 +1242,6 @@ a.btn:hover {
   flex: 1;
 }
 
-/* Stitky nad nadpisom (Pripnute, typ oznamu) */
-.ann-labels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.label {
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.label-pinned {
-  background-color: #f08a1d;
-  color: #ffffff;
-}
-
-.label-termin {
-  background-color: #fbe3e0;
-  color: #b3261e;
-}
-
-.label-skolenie {
-  background-color: #e1ebf5;
-  color: #2b5c8a;
-}
-
-.label-zvaz {
-  background-color: #ece0cb;
-  color: #6b5a3a;
-}
-
 .card .ann-title {
   margin: 0 0 6px;
   font-size: 20px;
@@ -1294,62 +1252,9 @@ a.btn:hover {
   color: #444;
 }
 
-/* Autor a pocet reakcii pod uryvkom */
+/* Autor a pocet odpovedi pod uryvkom */
 .ann-author {
   margin: 0;
-}
-
-/* Detail oznamu */
-.ann-detail h1 {
-  margin: 0 0 4px;
-  color: #2f5d3a;
-  font-size: 26px;
-}
-
-/* Reakcie pod oznamom oddelene tenkou ciarou */
-.comment {
-  padding: 8px 0;
-  border-top: 1px solid #d0c3ad;
-}
-
-.comment:first-child {
-  border-top: none;
-  padding-top: 0;
-}
-
-.comment p {
-  margin: 0 0 4px;
-}
-
-.comment-head {
-  font-size: 14px;
-}
-
-/* Zaskrtavacie pole s textom v jednom riadku, pod nim medzera ako pod ostatnymi poliami */
-.reply-form .checkbox-label {
-  margin-bottom: 12px;
-}
-
-/* Formular na reakciu (alebo vyzva na prihlasenie) oddeleny od zoznamu reakcii ciarou */
-.comment-form,
-.comment-login {
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid #9a8262;
-}
-
-/* Pod textom vlavo poznamka o dlzke, vpravo tlacidlo */
-.comment-form-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Chyba z overenia reakcie na serveri (vypisuje ju JavaScript) */
-.comment-error {
-  margin: -6px 0 12px;
-  color: #c62828;
 }
 
 /* --- Responzivita: mobil a uzke obrazovky --- */
