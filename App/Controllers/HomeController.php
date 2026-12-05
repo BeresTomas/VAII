@@ -2,7 +2,10 @@
 
 namespace App\Controllers;
 
+use App\Models\Topic;
+use Exception;
 use Framework\Core\BaseController;
+use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
@@ -31,15 +34,24 @@ class HomeController extends BaseController
     }
 
     /**
-     * Displays the default home page.
-     *
-     * This action serves the main HTML view of the home page.
+     * Displays the home page with the 5 newest topics of the forum and the 3 newest notices
+     * (topics from the category Oznamy zvazu).
      *
      * @return Response The response object containing the rendered HTML for the home page.
+     * @throws HttpException
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        // Kategoria Oznamy zvazu z ukazkovych dat
+        $noticesCategoryId = 10;
+
+        try {
+            $latestTopics = Topic::getAll(null, [], 'createdAt DESC', 5);
+            $notices = Topic::getAll('`category_id` = ?', [$noticesCategoryId], 'createdAt DESC', 3);
+        } catch (Exception $e) {
+            throw new HttpException(500, "DB Chyba: " . $e->getMessage());
+        }
+        return $this->html(compact('latestTopics', 'notices', 'noticesCategoryId'));
     }
 
     /**

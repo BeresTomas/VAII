@@ -1,6 +1,9 @@
 <?php
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \App\Models\Topic[] $latestTopics */
+/** @var \App\Models\Topic[] $notices */
+/** @var int $noticesCategoryId */
 ?>
 <!-- Uvodna stranka - obsah prevzaty z html/index.html (Uloha 4, generovane s pomocou AI a upravene). -->
 
@@ -35,13 +38,16 @@
             </article>
         </div>
 
-        <!-- Trending temy -->
+        <!-- Najnovsie temy z celeho fora (z DB) -->
         <section class="card">
-            <h2>Trending Témy</h2>
+            <h2>Najnovšie témy</h2>
             <ul class="topic-list">
-                <li><a href="<?= $link->url('forum.topic', ['id' => 1]) ?>">Primiešavate aj vy štipku soli do sirupu?</a></li>
-                <li><a href="<?= $link->url('forum.topic', ['id' => 2]) ?>">Som zlý človek, ak nemám rád včely?</a></li>
-                <li><a href="<?= $link->url('forum.topic', ['id' => 4]) ?>">Najlepšie miesto na úľ v záhrade</a></li>
+                <?php foreach ($latestTopics as $topic) { ?>
+                    <li>
+                        <a href="<?= $link->url('forum.topic', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>
+                        <span class="muted">– <?= e($topic->getAuthor()) ?>, <?= date('j. n. Y', strtotime($topic->getCreatedAt())) ?></span>
+                    </li>
+                <?php } ?>
             </ul>
         </section>
     </div>
@@ -58,11 +64,13 @@
             </form>
         </section>
 
+        <!-- Najnovsie temy z kategorie Oznamy zvazu (z DB) -->
         <section class="card">
-            <h3>Najnovšie oznamy</h3>
+            <h3><a href="<?= $link->url('forum.index', ['id' => $noticesCategoryId]) ?>">Najnovšie oznamy</a></h3>
             <ul class="notice-list">
-                <li>Letná sezóna sa blíži – pripravte úle</li>
-                <li>Nové tlačivá na stiahnutie v sekcii Viac</li>
+                <?php foreach ($notices as $notice) { ?>
+                    <li><a href="<?= $link->url('forum.topic', ['id' => $notice->getId()]) ?>"><?= e($notice->getTitle()) ?></a></li>
+                <?php } ?>
             </ul>
         </section>
 
