@@ -12,9 +12,9 @@ $categoryId = $category != null ? $category->getId() : null;
 $addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categoryId]) : App\Configuration::LOGIN_URL;
 
 // Kategorie spravuje len admin (rovnaka kontrola je aj v CategoryController::authorize).
-// V koreni fora moze zakladat temy tiez len admin (rovnaka kontrola je aj v TopicController::authorize).
+// V koreni fora a v Oznamoch moze zakladat temy tiez len admin (rovnaka kontrola je aj v TopicController::authorize).
 $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
-$canAdd = $category != null || $isAdmin;
+$canAdd = ($category != null && $category->getId() != App\Configuration::ANNOUNCEMENTS_CATEGORY_ID) || $isAdmin;
 ?>
 <!-- Stranka fora - bez id koren fora, s id jedna kategoria. Obsah prevzaty z html/forum.html
      (Uloha 4, generovane s pomocou AI a upravene). -->

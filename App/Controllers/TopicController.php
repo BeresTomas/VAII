@@ -4,6 +4,7 @@
 
 namespace App\Controllers;
 
+use App\Configuration;
 use App\Models\Category;
 use App\Models\Topic;
 use Exception;
@@ -213,7 +214,7 @@ class TopicController extends BaseController
 
     /**
      * Checks if the logged-in user can add a new topic to the category from the request (field category_id).
-     * Topics in the root of the forum (without a category) can be added only by admins.
+     * Topics in the root of the forum (without a category) and in the category Oznamy can be added only by admins.
      *
      * @param Request $request
      * @return bool
@@ -223,7 +224,8 @@ class TopicController extends BaseController
         if (!$this->user->isLoggedIn()) {
             return false;
         }
-        if ((int)$request->value('category_id') == 0) {
+        $categoryId = (int)$request->value('category_id');
+        if ($categoryId == 0 || $categoryId == Configuration::ANNOUNCEMENTS_CATEGORY_ID) {
             return $this->user->getIdentity()->isAdmin();
         }
         return true;

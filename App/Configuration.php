@@ -87,6 +87,11 @@ class Configuration
     public const UPLOAD_URL = '/uploads/';
 
     /**
+     * Id of the forum category Oznamy. Its topics are the announcements, only admins can add them.
+     */
+    public const ANNOUNCEMENTS_CATEGORY_ID = 10;
+
+    /**
      * Flag to require a whitelist of properties for Model::setFromRequest() (protection against mass assignment).
      * If true, the model must define `protected static ?array $fillable = [...]` or the allowed fields must be passed
      * to setFromRequest(), otherwise an exception is thrown.

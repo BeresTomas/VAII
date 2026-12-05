@@ -125,6 +125,7 @@ INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (6,'B
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (7,'Stroje a náradie','Medomety, úle, rámiky a ďalšie vybavenie',NULL);
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (8,'FAQ','Najčastejšie otázky a odpovede',NULL);
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (9,'Voľná debata','Priestor na voľnú diskusiu o všetkom okolo včiel a včelárenia – skúsenosti, otázky, tipy aj bežné rozhovory medzi včelármi.',NULL);
+INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (10,'Oznamy','Správy a oznamy od vedenia zväzu a fóra',NULL);
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (11,'Tlačivá a dotácie','Tlačivá, žiadosti a informácie o dotáciách',1);
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (12,'Varroáza','Kliešť Varroa a jeho liečenie',4);
 INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`) VALUES (13,'Mor včelieho plodu','Príznaky, hlásenie a opatrenia',4);
@@ -211,6 +212,15 @@ INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (13
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (14,'Ja zatiaľ členom nie som, ale po tomto asi zmením názor.','2026-10-31 18:10:00','Fero',8);
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (15,'Skvelá správa! Bolo by fajn mať tu aj termíny školení.','2026-11-12 13:00:00','Anka',9);
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (16,'Pridala by som aj kalendár prednášok o včelích produktoch.','2026-11-13 13:00:00','Lucia',9);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (17,'Vďaka za pripomenutie, liečivá už mám doma.','2026-10-10 16:00:00','Jožo',10);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (18,'Kto je dôverník pre okres Trnava?','2026-10-11 10:00:00','Zuzka',10);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (19,'Zuzka, kontakt nájdeš na stránke svojej ZO, prípadne mi napíš.','2026-10-11 13:00:00','Peter',10);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (20,'Super, idem sa prihlásiť! Bude aj praktická časť?','2026-10-22 11:30:00','Zuzka',11);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (21,'Áno, na jar bude praktická časť priamo na včelnici.','2026-10-22 17:30:00','Peter',11);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (22,'Pri kočovaní to treba nahlásiť aj pri každom presune stanovišťa, nezabudnite.','2026-11-05 19:00:00','Ondrej',12);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (23,'Už mám nahlásené, cez internet to bolo rýchle.','2026-11-06 20:00:00','Marta',12);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (24,'Dostaneme to aj elektronicky?','2026-11-21 08:45:00','Jožo',13);
+INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (25,'Áno, predsedovia ZO ho dostanú mailom a môžu ho preposlať členom.','2026-11-21 13:45:00','Peter',13);
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (26,'A ak si úle vyrábam sám, dá sa uplatniť aspoň materiál?','2026-10-12 23:00:00','Milan',14);
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (27,'Milan, dotácia je len na úle kúpené od výrobcu, materiál žiaľ nie.','2026-10-13 03:00:00','Peter',14);
 INSERT INTO `posts` (`id`, `text`, `createdAt`, `author`, `topic_id`) VALUES (28,'Dobré vedieť, ďakujem za návod.','2026-10-14 01:00:00','Fero',14);
@@ -384,6 +394,10 @@ INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (7,'Výročné schôdze základných organizácií','Kedy máte výročné schôdze? Chcela by som porovnať, ako často sa vaše ZO stretávajú počas roka.','2026-10-15 20:30:00','Anka',1);
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (8,'Má zmysel byť členom zväzu?','Kamarát začína včeláriť a pýta sa, čo mu členstvo v SZV prinesie. Čo by ste mu odporučili?','2026-10-29 19:10:00','Jožo',1);
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (9,'Spolupráca fóra so zväzom','Rokujeme so zväzom, aby sa oficiálne oznamy objavovali aj tu na fóre v kategórii Oznamy zväzu. Ak máte nápady, napíšte ich sem.','2026-11-12 09:00:00','Admin',1);
+INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (10,'Jesenné ošetrenie včelstiev – termíny','Pripomíname, že [b]jesenné ošetrenie proti varroáze[/b] je potrebné vykonať do 15. novembra. Liečivá si vyzdvihnite u svojho dôverníka.','2026-10-10 10:00:00','Peter',10);
+INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (11,'Školenie pre začínajúcich včelárov','Zväz organizuje bezplatné školenie pre začínajúcich včelárov. Prihlásiť sa dá do konca novembra na sekretariáte.','2026-10-22 08:30:00','Peter',10);
+INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (12,'Hlásenie počtu včelstiev','Nezabudnite nahlásiť aktuálny počet včelstiev do centrálneho registra hospodárskych zvierat. Termín je do 31. decembra.','2026-11-05 14:00:00','Admin',10);
+INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (13,'Zmena stanov zväzu','Na zjazde boli schválené nové stanovy. Najväčšia zmena sa týka hlasovania delegátov. Plné znenie majú predsedovia ZO.','2026-11-20 17:45:00','Peter',10);
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (14,'Dotácia na obnovu úľov – ako vyplniť žiadosť','K žiadosti o dotáciu na úle treba priložiť [b]faktúru, doklad o úhrade a číslo stanovišťa[/b]. Najčastejšia chyba je chýbajúci dátum na faktúre.','2026-10-12 19:00:00','Peter',11);
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (15,'Registrácia predaja medu zo dvora','Predávam med zo dvora. Aké tlačivo potrebujem pre regionálnu veterinárnu správu?','2026-10-19 21:15:00','Marta',11);
 INSERT INTO `topics` (`id`, `title`, `text`, `createdAt`, `author`, `category_id`) VALUES (16,'Kočovný list – kde ho vybaviť?','Na jar idem kočovať na repku do iného okresu. Kde sa vybavuje kočovný list a koľko dopredu?','2026-11-03 16:40:00','Ondrej',11);
