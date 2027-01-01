@@ -76,7 +76,9 @@ CREATE TABLE `photos` (
   `filename` varchar(255) NOT NULL,
   `createdAt` datetime NOT NULL,
   `author` varchar(30) NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `photos_users_login_fk` (`author`),
+  CONSTRAINT `photos_users_login_fk` FOREIGN KEY (`author`) REFERENCES `users` (`login`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -106,11 +108,13 @@ CREATE TABLE `posts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `text` text NOT NULL,
   `createdAt` datetime NOT NULL,
-  `author` varchar(100) NOT NULL,
+  `author` varchar(30) NOT NULL,
   `topic_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `posts_topics_id_fk` (`topic_id`),
-  CONSTRAINT `posts_topics_id_fk` FOREIGN KEY (`topic_id`) REFERENCES `topics` (`id`) ON DELETE CASCADE
+  KEY `posts_users_login_fk` (`author`),
+  CONSTRAINT `posts_topics_id_fk` FOREIGN KEY (`topic_id`) REFERENCES `topics` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `posts_users_login_fk` FOREIGN KEY (`author`) REFERENCES `users` (`login`)
 ) ENGINE=InnoDB AUTO_INCREMENT=158 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -295,11 +299,13 @@ CREATE TABLE `topics` (
   `title` varchar(150) NOT NULL,
   `text` text NOT NULL,
   `createdAt` datetime NOT NULL,
-  `author` varchar(100) NOT NULL,
+  `author` varchar(30) NOT NULL,
   `category_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `topics_categories_id_fk` (`category_id`),
-  CONSTRAINT `topics_categories_id_fk` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE
+  KEY `topics_users_login_fk` (`author`),
+  CONSTRAINT `topics_categories_id_fk` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `topics_users_login_fk` FOREIGN KEY (`author`) REFERENCES `users` (`login`)
 ) ENGINE=InnoDB AUTO_INCREMENT=74 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
