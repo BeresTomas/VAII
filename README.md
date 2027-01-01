@@ -10,41 +10,36 @@ Bude predstavovať spoločné miesto, kde si budú online vymieňať názory, ve
 
 ## Role v projekte
 - **Neprihlásený používateľ** - si môže prezerať verejnú časť fóra, nemôže však nič pridávať ani komunikovať s ostatnými.
-- **Prihlásený používateľ** - už môže zakladať nové témy, pridávať príspevky, nahrávať fotografie do galérie a spravovať svoj profil. Toto by malo byť gro používateľov.
-- **Moderátor** - zodpovedá za obsah vo fóre, môže editovať a mazať cudzie príspevky a témy, uzamykať témy a odstraňovať nevhodné fotografie z galérie. Budú mať spoločné skryté topiky, do ktorých vidia len privilegovaní.
-- **Administrátor** - má najvyššie oprávnenia, spravuje používateľské kontá a role, vytvára a upravuje kategórie fóra a pridáva oznámenia pre celú komunitu, rieši technické problémy a zodpovedá za beh stránky.
+- **Prihlásený používateľ** - už môže zakladať nové témy, pridávať príspevky a nahrávať fotografie do galérie. Toto by malo byť gro používateľov.
+- **Moderátor** - zodpovedá za obsah vo fóre, môže editovať a mazať cudzie príspevky a témy a odstraňovať nevhodné fotografie z galérie.
+- **Administrátor** - má najvyššie oprávnenia, vytvára, upravuje a maže kategórie fóra a pridáva oznámenia pre celú komunitu, rieši technické problémy a zodpovedá za beh stránky.
 
 ## Prípady použitia podľa rolí
 **Neprihlásený používateľ**
 - prehliada si verejné kategórie, témy a príspevky vo fóre
-- prezerá si galériu fotografií, oznámenia a kontakty
+- prezerá si galériu fotografií a oznámenia
 - zaregistruje sa, resp. sa prihlási do existujúceho konta
 
 **Prihlásený používateľ**
 - založí novú tému v rámci kategórie
 - pridá príspevok do existujúcej témy
-- upraví alebo zmaže svoj vlastný príspevok
+- upraví alebo zmaže svoju vlastnú tému, príspevok alebo fotografiu
 - nahrá fotografiu do galérie
-- upraví si svoj profil vrátane profilovej fotografie
 
 **Moderátor**
 - upraví alebo zmaže ľubovoľný príspevok, resp. tému
-- uzamkne tému, do ktorej už nie je možné pridávať príspevky
 - odstráni nevhodnú fotografiu z galérie
-- rieši hlásenia na nevhodné príspevky od používateľov
 - aktívne kontroluje obsah fóra
 
 **Administrátor**
-- spravuje používateľské kontá a prideľuje im role
-- povyšuje aktívnych používateľov na moderátorov
 - vytvára, upravuje a maže kategórie fóra vrátane ich zanorenia
 - pridáva, upravuje a maže oznámenia pre celú komunitu
-- rieši konflikty medzi moderátormi a spravuje technickú stránku fóra
+- upraví alebo zmaže ľubovoľnú tému, príspevok alebo fotografiu
 
 ## Plánované entity
-- **Používateľ** – reprezentuje registrovaného návštevníka. Obsahuje prihlasovacie meno, e-mail, zahashované heslo, zobrazované meno, profilovú fotografiu a priradenú rolu (ako hodnotu atribútu, nie samostatnú entitu).
+- **Používateľ** – reprezentuje registrovaného návštevníka. Obsahuje prihlasovacie meno (jedinečné, odkazujú naň ostatné entity), zahashované heslo, dátum registrácie, krátky popis a priradenú rolu (ako hodnotu atribútu, nie samostatnú entitu).
 - **Kategória** – zoskupuje príbuzné témy fóra do logických celkov (Choroby včiel, Všeobecná diskusia, Žiadosti, Sťažnosti, Tlačivá...). Obsahuje názov, stručný popis a referenciu na nadradenú kategóriu (môže byť prázdna, ak ide o hlavnú kategóriu)
-- **Téma** – reprezentuje samostatné vlákno v rámci kategórie. Obsahuje názov, dátum založenia, príznak uzamknutia, autora...
+- **Téma** – reprezentuje samostatné vlákno v rámci kategórie. Obsahuje názov, text, dátum založenia a referenciu na autora a kategóriu (témy v koreni fóra kategóriu nemajú).
 - **Príspevok** – jednotlivá správa pridaná v rámci témy. Obsahuje text, dátum pridania a referenciu na autora a tému.
 - **Fotografia** – obrázok nahraný do galérie. Obsahuje názov , popis, dátum pridania a referenciu na autora.
 - **Oznámenie** – nie je samostatná entita: oznámenie je téma v kategórii **Oznamy**, v ktorej môže zakladať témy len administrátor. Reakcie na oznámenie sú bežné príspevky v téme. Stránka Oznámenia vypisuje témy z tejto kategórie.
@@ -58,46 +53,47 @@ Bude predstavovať spoločné miesto, kde si budú online vymieňať názory, ve
 - **Používateľ – Fotografia** (1:N) – používateľ môže nahrať viacero fotografií, každá fotografia má práve jedného autora.
 
 ## Hlavné stránky aplikácie
-- **Úvodná stránka** – privítanie, prehľad najnovších oznámení a najaktívnejších tém.
+- **Úvodná stránka** – privítanie, prehľad najnovších oznámení, tém a fotografií.
 - **Prehľad fóra** – zoznam hlavných kategórií s možnosťou prekliknúť sa do ich obsahu.
 - **Obsah kategórie** – zobrazenie podkategórií a tém patriacich do zvolenej kategórie, s možnosťou založiť novú tému.
 - **Detail témy** – zobrazenie konkrétnej témy spolu so všetkými príspevkami a formulárom na pridanie reakcie.
 - **Prihlásenie a registrácia** – stránky na vytvorenie konta a prihlásenie existujúceho používateľa.
-- **Profil používateľa** – zobrazenie a úprava informácií o používateľovi vrátane profilovej fotografie.
+- **Výsledky hľadania** – témy, ktorých názov alebo text obsahuje hľadaný výraz.
+- **Profil používateľa** – informácie o používateľovi, jeho témy a príspevky.
 - **Galéria** – prehľad nahraných fotografií s možnosťou pridať novú a zobraziť detail.
 - **Oznámenia** – zoznam oznámení od administrátorov zoradený od najnovších.
-- **Kontakty** – statická stránka s kontaktnými údajmi.
-- **Admin sekcia** – rozhranie pre správu používateľov, kategórií (vrátane ich zanorenia a typu) a oznámení.
 
 ## Rozdelenie funkcionality
 **Základné funkcie**
 - registrácia a prihlasovanie používateľov so zabezpečeným ukladaním hesiel
-- správa používateľského profilu vrátane nahratia profilovej fotografie
 - systém rolí a autorizácia prístupu k jednotlivým častiam aplikácie
 - hierarchická štruktúra fóra s možnosťou zanárať kategórie do seba
-- rôzne typy kategórií určujúce, kto v nich môže zakladať témy
-- plné CRUD operácie nad témami a príspevkami
-- galéria s možnosťou nahrávania a mazania vlastných fotografií
+- koreň fóra a kategória Oznamy, v ktorých môže zakladať témy len administrátor
+- plné CRUD operácie nad kategóriami, témami, príspevkami a fotografiami
+- galéria s možnosťou nahrávania, úpravy a mazania vlastných fotografií
 - oznámenia pre celú komunitu spravované administrátorom
-- administračná sekcia
-- moderátorské nástroje na úpravu a mazanie cudzieho obsahu, uzamykanie tém
-- statická stránka s kontaktmi
-- validácia používateľských vstupov
-- asynchrónna komunikácia so serverom (AJAX) pri pridávaní príspevkov a ďalších vybraných akciách (napr. stránkovanie, filtrovanie, úprava profilu)
+- správa kategórií administrátorom
+- úprava a mazanie cudzieho obsahu moderátorom a administrátorom
+- vyhľadávanie v témach
+- validácia používateľských vstupov na serveri aj v prehliadači
+- asynchrónna komunikácia so serverom (AJAX): vyhľadávanie počas písania a náhľad textu pred odoslaním
 
-**Rozširujúce funkcie**
+**Možné rozšírenia (zatiaľ nie sú hotové)**
+- správa používateľských účtov a prideľovanie rolí administrátorom
+- úprava profilu vrátane nahratia profilovej fotografie
+- uzamykanie tém a riešenie hlásení na nevhodné príspevky
+- stránkovanie dlhých zoznamov
 - rozšírený systém rolí (člen zväzu, predseda zväzu, vedenie fóra) so špecifickými oprávneniami
 - interaktívna mapa výskytu chorôb a moru včelstiev s možnosťou pridávania hlásení
 - živý chat medzi prihlásenými používateľmi
 - notifikácie o nových príspevkoch v sledovaných témach
-- vyhľadávanie v témach a príspevkoch
 - komentáre a hodnotenie fotografií v galérii
 - pokročilé moderátorské nástroje (presúvanie tém medzi kategóriami, dočasné obmedzenia pre používateľov)
 - možnosť pripájať súbory k témam (napr. PDF tlačivá v oznamovacích kategóriách)
 
 ## Testovacie účty
 Databáza aj s účtami sa vytvorí pri prvom spustení v Dockeri z dumpu `docker/sql/dump.sql`. Heslá sú v databáze
-uložené len zahashované (`password_hash`). Sú to iba testovacie údaje.
+uložené len zahashované (`password_hash`). Sú to iba testovacie údaje, ukážkové texty vznikli s pomocou AI (Claude).
 
 | Prihlasovacie meno | Heslo | Rola |
 |---|---|---|
