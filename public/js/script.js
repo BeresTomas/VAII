@@ -55,11 +55,16 @@ function markSortButton(buttons, activeButton, descending) {
         buttons[i].classList.remove('btn-primary');
         buttons[i].querySelector('.sort-arrow').textContent = '';
     }
+
+    let arrow = '↑';
+    if (descending) {
+        arrow = '↓';
+    }
     activeButton.classList.add('btn-primary');
-    activeButton.querySelector('.sort-arrow').textContent = descending ? '↓' : '↑';
+    activeButton.querySelector('.sort-arrow').textContent = arrow;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function startSorting() {
     let tableBody = document.querySelector('.topics-table tbody');
     if (tableBody === null) {
         return;
@@ -73,48 +78,66 @@ document.addEventListener('DOMContentLoaded', () => {
             markSortButton(sortButtons, sortButtons[i], table.descending);
         });
     }
-});
+}
 
 class TextEditor {
     constructor(form) {
         this.form = form;
         this.textarea = form.querySelector('textarea');
+        this.createToolbar();
+        this.createPreviewBox();
+        this.createPreviewButton();
+    }
 
-        let tags = ['b', 'i', 'u', 'quote', 'code', 'list', 'url'];
-        let labels = ['<strong>B</strong>', '<em>i</em>', '<u>u</u>', 'Citát', 'Kód', 'Zoznam', 'Odkaz'];
-        let toolbar = document.createElement('div');
-        toolbar.className = 'editor-toolbar';
-        for (let i = 0; i < tags.length; i++) {
-            let button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn';
-            button.innerHTML = labels[i];
-            button.addEventListener('click', () => {
-                this.insertTag(tags[i]);
-            });
-            toolbar.appendChild(button);
-        }
-        this.textarea.before(toolbar);
+    createToolbar() {
+        this.toolbar = document.createElement('div');
+        this.toolbar.className = 'editor-toolbar';
+        this.textarea.before(this.toolbar);
+
+        this.addToolbarButton('<strong>B</strong>', 'b');
+        this.addToolbarButton('<em>i</em>', 'i');
+        this.addToolbarButton('<u>u</u>', 'u');
+        this.addToolbarButton('Citát', 'quote');
+        this.addToolbarButton('Kód', 'code');
+        this.addToolbarButton('Zoznam', 'list');
+        this.addToolbarButton('Odkaz', 'url');
+    }
+
+    addToolbarButton(label, tag) {
+        let button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn';
+        button.innerHTML = label;
+        button.addEventListener('click', () => {
+            this.insertTag(tag);
+        });
+        this.toolbar.appendChild(button);
+    }
+
+    createPreviewBox() {
+        let title = document.createElement('h3');
+        title.textContent = 'Náhľad';
+
+        this.previewText = document.createElement('div');
+        this.previewText.className = 'post-text';
 
         this.preview = document.createElement('div');
         this.preview.className = 'text-preview';
         this.preview.style.display = 'none';
-        let title = document.createElement('h3');
-        title.textContent = 'Náhľad';
-        this.previewText = document.createElement('div');
-        this.previewText.className = 'post-text';
         this.preview.appendChild(title);
         this.preview.appendChild(this.previewText);
         this.textarea.after(this.preview);
+    }
 
-        let previewButton = document.createElement('button');
-        previewButton.type = 'button';
-        previewButton.className = 'btn preview-button';
-        previewButton.textContent = 'Náhľad';
-        previewButton.addEventListener('click', () => {
+    createPreviewButton() {
+        let button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn preview-button';
+        button.textContent = 'Náhľad';
+        button.addEventListener('click', () => {
             this.showPreview();
         });
-        form.querySelector('button[type="submit"]').before(previewButton);
+        this.form.querySelector('button[type="submit"]').before(button);
     }
 
     async showPreview() {
@@ -133,35 +156,35 @@ class TextEditor {
     }
 
     insertTag(tag) {
+        let text = this.textarea.value;
         let start = this.textarea.selectionStart;
         let end = this.textarea.selectionEnd;
-        let text = this.textarea.value;
+        let textBefore = text.substring(0, start);
         let selected = text.substring(start, end);
+        let textAfter = text.substring(end);
+
         let opening = '[' + tag + ']';
         let closing = '[/' + tag + ']';
-
         if (tag === 'list') {
-            let lines = selected.split('\n');
-            selected = '';
-            for (let i = 0; i < lines.length; i++) {
-                selected = selected + '\n[*]' + lines[i];
-            }
+            selected = this.createListItems(selected);
             closing = '\n' + closing;
         }
 
-        this.textarea.value = text.substring(0, start) + opening + selected + closing + text.substring(end);
+        this.textarea.value = textBefore + opening + selected + closing + textAfter;
         let cursor = start + opening.length + selected.length;
         this.textarea.focus();
         this.textarea.setSelectionRange(cursor, cursor);
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    let forms = document.querySelectorAll('.editor-form');
-    for (let i = 0; i < forms.length; i++) {
-        new TextEditor(forms[i]);
+    createListItems(text) {
+        let lines = text.split('\n');
+        let items = '';
+        for (let i = 0; i < lines.length; i++) {
+            items = items + '\n[*]' + lines[i];
+        }
+        return items;
     }
-});
+}
 
 class LiveSearch {
     constructor(form) {
@@ -178,7 +201,7 @@ class LiveSearch {
         });
         document.addEventListener('click', (event) => {
             if (!form.contains(event.target)) {
-                this.results.style.display = 'none';
+                this.hide();
             }
         });
     }
@@ -186,7 +209,7 @@ class LiveSearch {
     async search() {
         let text = this.input.value.trim();
         if (text.length < 2) {
-            this.results.style.display = 'none';
+            this.hide();
             return;
         }
 
@@ -218,22 +241,32 @@ class LiveSearch {
         }
         this.results.style.display = '';
     }
+
+    hide() {
+        this.results.style.display = 'none';
+    }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    let searchForm = document.querySelector('.header-search');
-    if (searchForm !== null) {
-        new LiveSearch(searchForm);
-    }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
+function startDeleteQuestions() {
     let deleteForms = document.querySelectorAll('form[data-confirm]');
     for (let i = 0; i < deleteForms.length; i++) {
         deleteForms[i].addEventListener('submit', (event) => {
-            if (!confirm(deleteForms[i].getAttribute('data-confirm'))) {
+            let question = deleteForms[i].getAttribute('data-confirm');
+            if (!confirm(question)) {
                 event.preventDefault();
             }
         });
     }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    startSorting();
+    startDeleteQuestions();
+
+    let editorForms = document.querySelectorAll('.editor-form');
+    for (let i = 0; i < editorForms.length; i++) {
+        new TextEditor(editorForms[i]);
+    }
+
+    new LiveSearch(document.querySelector('.header-search'));
 });
