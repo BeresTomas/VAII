@@ -149,11 +149,13 @@ class GalleryController extends BaseController
         }
 
         // Pri uprave je novy subor nepovinny - bez neho ostane povodna fotka.
-        // Subor sa ulozi pod jedinecnym menom (cas + povodne meno), aby sa subory s rovnakym menom neprepisali.
+        // Subor dostane nove jedinecne meno a priponu podla skutocneho obsahu, nie meno od pouzivatela,
+        // aby sa nedal nahrat napriklad .php subor.
         $oldFileName = '';
         $file = $request->file('picture');
         if ($file != null && $file->getName() != '') {
-            $fileName = time() . '-' . $file->getName();
+            $extension = mime_content_type($file->getFileTempPath()) == 'image/png' ? '.png' : '.jpg';
+            $fileName = uniqid() . $extension;
             if (!$file->store(Configuration::UPLOAD_DIR . $fileName)) {
                 throw new HttpException(500, 'Fotku sa nepodarilo uložiť.');
             }
@@ -261,7 +263,8 @@ class GalleryController extends BaseController
             $errors[] = 'Fotka je príliš veľká, najviac ' . ini_get('upload_max_filesize') . 'B!';
         } elseif (!$picture->isOk()) {
             $errors[] = 'Fotku sa nepodarilo nahrať!';
-        } elseif (!in_array($picture->getType(), ['image/jpeg', 'image/png'])) {
+        } elseif (!in_array(mime_content_type($picture->getFileTempPath()), ['image/jpeg', 'image/png'])) {
+            // mime_content_type zisti typ z obsahu suboru, getType() posiela prehliadac a da sa sfalsovat
             $errors[] = 'Fotka musí byť typu JPG alebo PNG!';
         }
         return $errors;
