@@ -4,6 +4,7 @@
 /** @var \App\Models\User $profile */
 /** @var \App\Models\Topic[] $topics */
 /** @var \App\Models\Post[] $posts */
+/** @var \App\Models\Photo[] $photos */
 ?>
 <!-- Profil pouzivatela - jeho udaje, temy a odpovede z DB.
      Generovane s pomocou AI (Claude) a upravene. -->
@@ -31,6 +32,7 @@
     <ul class="profile-stats">
         <li><strong><?= count($topics) ?></strong> Témy</li>
         <li><strong><?= count($posts) ?></strong> Odpovede</li>
+        <li><strong><?= count($photos) ?></strong> Fotky</li>
     </ul>
 </section>
 
@@ -40,6 +42,21 @@
         <h2 class="section-title">O mne</h2>
         <div class="section-body">
             <p class="profile-bio"><?= e($profile->getBio()) ?></p>
+        </div>
+    </section>
+<?php } ?>
+
+<!-- Fotky pouzivatela z galerie, len ak nejake ma -->
+<?php if (count($photos) > 0) { ?>
+    <section class="card section-box">
+        <h2 class="section-title">Fotky</h2>
+        <div class="section-body gallery-mini">
+            <?php foreach ($photos as $photo) { ?>
+                <a href="<?= $link->url('gallery.photo', ['id' => $photo->getId()]) ?>">
+                    <img src="<?= App\Configuration::UPLOAD_URL . e($photo->getFilename()) ?>" alt="<?= e($photo->getTitle()) ?>"
+                         width="60" height="60" class="photo">
+                </a>
+            <?php } ?>
         </div>
     </section>
 <?php } ?>

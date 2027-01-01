@@ -583,7 +583,7 @@ tbody tr:nth-child(even) {
   min-height: 44px;
 }
 
-/* Pas so statistikami - styri cisla vedla seba, oddeleny ciarou od hlavicky */
+/* Pas so statistikami - cisla vedla seba, oddeleny ciarou od hlavicky */
 .profile-stats {
   list-style: none;
   display: flex;
@@ -1116,15 +1116,6 @@ a.btn:hover {
   /* Vyhladavanie a zoradenie tem - aspon 44 px vysoke, aby sa na ne dalo pohodlne kliknut */
   .sort .btn {
     min-height: 44px;
-  }
-
-  /* Statistiky profilu v dvoch radoch po dvoch */
-  .profile-stats {
-    flex-wrap: wrap;
-  }
-
-  .profile-stats li {
-    flex-basis: 50%;
   }
 }
 
