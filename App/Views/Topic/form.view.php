@@ -34,7 +34,7 @@ $categoryId = isset($category) ? $category->getId() : '';
     <input type="text" id="title" name="title" value="<?= e($title) ?>" required minlength="5" maxlength="150">
 
     <label for="text">Text:</label>
-    <textarea id="text" name="text" rows="8" required minlength="10"><?= e($text) ?></textarea>
+    <textarea id="text" name="text" rows="8" required minlength="10" maxlength="10000"><?= e($text) ?></textarea>
 
     <button type="submit" class="btn btn-primary">Uložiť</button>
 </form>

@@ -89,6 +89,10 @@ class PostController extends BaseController
      */
     public function save(Request $request): Response
     {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
         // Ak formular poslal id, upravujeme existujucu odpoved, inak vytvarame novu
         $id = (int)$request->value('id');
 

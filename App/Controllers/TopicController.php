@@ -104,6 +104,10 @@ class TopicController extends BaseController
      */
     public function save(Request $request): Response
     {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
         // Ak formular poslal id, upravujeme existujucu temu, inak vytvarame novu
         $id = (int)$request->value('id');
 
@@ -248,8 +252,8 @@ class TopicController extends BaseController
         }
         if ($topic->getText() == "") {
             $errors[] = "Pole Text príspevku musí byť vyplnené!";
-        } elseif (mb_strlen($topic->getText()) < 10) {
-            $errors[] = "Text príspevku musí mať aspoň 10 znakov!";
+        } elseif (mb_strlen($topic->getText()) < 10 || mb_strlen($topic->getText()) > 10000) {
+            $errors[] = "Text príspevku musí mať 10 až 10000 znakov!";
         }
         return $errors;
     }

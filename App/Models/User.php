@@ -131,6 +131,6 @@ class User extends Model implements IIdentity
         if ($this->role == 'admin' || $this->role == 'moderator') {
             return true;
         }
-        return $this->login == $author;
+        return $this->login === $author;
     }
 }
