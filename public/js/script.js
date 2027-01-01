@@ -1,3 +1,5 @@
+// Vytvorene s pomocou AI (Claude).
+
 class TopicRow {
     constructor(element) {
         this.element = element;

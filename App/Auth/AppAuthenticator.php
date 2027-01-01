@@ -1,5 +1,7 @@
 <?php
 
+// Vytvorene s pomocou AI (Claude).
+
 namespace App\Auth;
 
 use App\Models\User;

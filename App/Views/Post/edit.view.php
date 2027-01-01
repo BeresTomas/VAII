@@ -1,5 +1,7 @@
 <?php
 
+// Vytvorene s pomocou AI (Claude).
+
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Post $post */
 ?>

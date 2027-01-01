@@ -1,5 +1,7 @@
 <?php
 
+// Vytvorene s pomocou AI (Claude).
+
 namespace App\Models;
 
 use Framework\Core\IIdentity;

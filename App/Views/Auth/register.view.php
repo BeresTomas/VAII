@@ -1,5 +1,7 @@
 <?php
 
+// Vytvorene s pomocou AI (Claude).
+
 /** @var string $login */
 /** @var array $formErrors */
 /** @var \Framework\Support\LinkGenerator $link */

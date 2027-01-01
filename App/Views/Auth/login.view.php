@@ -1,5 +1,7 @@
 <?php
 
+// Upravene s pomocou AI (Claude).
+
 /** @var string|null $message */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
