@@ -13,9 +13,7 @@ use Framework\Http\Responses\Response;
 
 /**
  * Class ForumController
- * Handles the forum pages (categories, topics).
- *
- * Categories, topics and replies are loaded from the database, the rest of the content is still static.
+ * Handles the forum pages (categories, topics, search). The content is loaded from the database.
  *
  * @package App\Controllers
  */

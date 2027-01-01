@@ -157,20 +157,6 @@ $canAdd = ($category != null && $category->getId() != App\Configuration::ANNOUNC
                 <?php } ?>
                 </tbody>
             </table>
-
-            <!-- Strankovanie -->
-            <nav class="pagination">
-                <a href="#" class="active">1</a>
-                <a href="#">2</a>
-                <a href="#">3</a>
-            </nav>
         <?php } ?>
     </div>
 </section>
-
-<!-- Spodna info lista -->
-<div class="info-bar">
-    <span>Aktuálne je prihlásených: 26 užívateľov</span>
-    <span>Meniny má dnes: Adrián</span>
-</div>
-

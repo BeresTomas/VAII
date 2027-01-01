@@ -5,9 +5,8 @@
 /** @var \App\Models\Topic $topic */
 /** @var \App\Models\Post[] $posts */
 
-// Neprihlaseneho posielaju tlacidla Odpovedat, Dakujem a Sledovat na Login
+// Neprihlaseneho posle tlacidlo Odpovedat na Login
 $replyUrl = $user->isLoggedIn() ? '#odpoved' : App\Configuration::LOGIN_URL;
-$actionUrl = $user->isLoggedIn() ? '#' : App\Configuration::LOGIN_URL;
 
 // Upravit a zmazat temu moze jej autor, moderator alebo admin (rovnaka kontrola je aj v TopicController::authorize)
 $canManage = $user->isLoggedIn() && $user->getIdentity()->canManage($topic->getAuthor());
@@ -28,24 +27,18 @@ $category = $topic->getCategory();
     / <span><?= e($topic->getTitle()) ?></span>
 </nav>
 
-<!-- Tlacidla k teme a strankovanie -->
+<!-- Tlacidlo Odpovedat posunie stranku na formular pod odpovedami -->
 <div class="topics-toolbar">
     <div class="topic-buttons">
         <a href="<?= $replyUrl ?>" class="btn btn-primary">Odpovedať</a>
-        <a href="<?= $actionUrl ?>" class="btn">Sledovať tému</a>
     </div>
-    <!-- Stranka je zatial len jedna -->
-    <nav class="pagination topic-pagination">
-        <a href="#" class="active">1</a>
-    </nav>
 </div>
 
 <!-- Tema: nazov a uvodny prispevok autora su jeden blok -->
 <article class="card section-box post-first" id="prispevok-1">
     <div class="category-header topic-title">
-        <!-- Moderator menu by bolo tu napravo, ale je skryte (role zatial nemame) -->
         <h1><?= e($topic->getTitle()) ?></h1>
-        <p class="category-meta">Odpovede: <?= count($posts) ?> · 214 zobrazení</p>
+        <p class="category-meta">Odpovede: <?= count($posts) ?></p>
     </div>
 
     <div class="post">
@@ -64,18 +57,13 @@ $category = $topic->getCategory();
             <div class="post-text"><?= App\Helpers\BbCode::toHtml($topic->getText()) ?></div>
             <div class="post-foot">
                 <div class="post-actions">
-                    <a href="<?= $actionUrl ?>" class="btn">Ďakujem</a>
                     <a href="<?= $replyUrl ?>" class="btn">Odpovedať</a>
-                    <!-- Menu ⋯ - details/summary sa otvori a zatvori klikom na ⋯.
-                         Rovnake menu (bez Upravit a Zmazat) je aj pri odpovediach. Pridane s pomocou AI (Claude). -->
-                    <details class="post-menu">
-                        <summary class="btn" aria-label="Ďalšie možnosti">⋯</summary>
-                        <ul class="post-menu-list">
-                            <li><a href="<?= $replyUrl ?>">Citovať</a></li>
-                            <li><a href="#prispevok-1">Odkaz na príspevok</a></li>
-                            <li><a href="<?= $actionUrl ?>">Nahlásiť</a></li>
-                            <!-- Upravit a zmazat temu moze jej autor alebo admin. Mazanie cez formular (POST). -->
-                            <?php if ($canManage) { ?>
+                    <!-- Menu ⋯ na upravu a zmazanie - details/summary sa otvori a zatvori klikom na ⋯.
+                         Mazanie je cez formular (POST), nie cez odkaz. -->
+                    <?php if ($canManage) { ?>
+                        <details class="post-menu">
+                            <summary class="btn" aria-label="Možnosti témy">⋯</summary>
+                            <ul class="post-menu-list">
                                 <li><a href="<?= $link->url('topic.edit', ['id' => $topic->getId()]) ?>">Upraviť</a></li>
                                 <li>
                                     <form method="post" action="<?= $link->url('topic.delete') ?>">
@@ -83,9 +71,9 @@ $category = $topic->getCategory();
                                         <button type="submit">Zmazať tému</button>
                                     </form>
                                 </li>
-                            <?php } ?>
-                        </ul>
-                    </details>
+                            </ul>
+                        </details>
+                    <?php } ?>
                 </div>
             </div>
         </div>
@@ -97,7 +85,6 @@ $category = $topic->getCategory();
     <div class="section-title posts-head">
         <span class="posts-head-author">Autor</span>
         <span>Príspevok</span>
-        <button type="button" class="btn">Zoradiť podľa</button>
     </div>
 
     <!-- Odpovede z DB. Cislo #2, #3, ... je poradie odpovede v teme (#1 je uvodny prispevok). -->
@@ -133,41 +120,26 @@ $category = $topic->getCategory();
                 <div class="post-text"><?= App\Helpers\BbCode::toHtml($post->getText()) ?></div>
                 <div class="post-foot">
                     <div class="post-actions">
-                        <a href="<?= $actionUrl ?>" class="btn">Ďakujem</a>
                         <a href="<?= $replyUrl ?>" class="btn">Odpovedať</a>
-                        <details class="post-menu">
-                            <summary class="btn" aria-label="Ďalšie možnosti">⋯</summary>
-                            <ul class="post-menu-list">
-                                <li><a href="<?= $replyUrl ?>">Citovať</a></li>
-                                <li><a href="#odpoved-<?= $post->getId() ?>">Odkaz na príspevok</a></li>
-                                <li><a href="<?= $actionUrl ?>">Nahlásiť</a></li>
-                                <?php if ($canManagePost) { ?>
+                        <?php if ($canManagePost) { ?>
+                            <details class="post-menu">
+                                <summary class="btn" aria-label="Možnosti odpovede">⋯</summary>
+                                <ul class="post-menu-list">
                                     <li><a href="<?= $link->url('post.edit', ['id' => $post->getId()]) ?>">Upraviť</a></li>
-                                    <!-- Mazanie cez formular (POST), nie cez odkaz -->
                                     <li>
                                         <form method="post" action="<?= $link->url('post.delete') ?>">
                                             <input type="hidden" name="id" value="<?= $post->getId() ?>">
                                             <button type="submit">Zmazať</button>
                                         </form>
                                     </li>
-                                <?php } ?>
-                            </ul>
-                        </details>
+                                </ul>
+                            </details>
+                        <?php } ?>
                     </div>
                 </div>
             </div>
         </article>
     <?php } ?>
-</div>
-
-<!-- Pod zoznamom pocet prispevkov a strankovanie -->
-<div class="topics-toolbar">
-    <div class="sort">
-        <span class="muted">Príspevkov v téme: <?= count($posts) + 1 ?></span>
-        <nav class="pagination topic-pagination">
-            <a href="#" class="active">1</a>
-        </nav>
-    </div>
 </div>
 
 <!-- Formular na odpoved vidia len prihlaseni. Skryte topic_id urci, ku ktorej teme odpoved patri. -->
@@ -183,38 +155,3 @@ $category = $topic->getCategory();
         </form>
     </section>
 <?php } ?>
-
-<!-- Podobne temy z tej istej sekcie - tabulka ako vo vypise fora -->
-<section class="card section-box">
-    <h2 class="section-title">Podobné témy</h2>
-    <div class="section-body section-table">
-        <table class="forum-table">
-            <thead>
-            <tr>
-                <th>Téma</th>
-                <th class="count">Odpovede</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><a href="<?= $link->url('forum.topic', ['id' => 2]) ?>">Som zlý človek, ak nemám rád včely?</a></td>
-                <td class="count"><span class="badge">12</span></td>
-            </tr>
-            <tr>
-                <td><a href="<?= $link->url('forum.topic', ['id' => 3]) ?>">Odporučíte spoľahlivý medomet?</a></td>
-                <td class="count"><span class="badge">0</span></td>
-            </tr>
-            <tr>
-                <td><a href="<?= $link->url('forum.topic', ['id' => 4]) ?>">Najlepšie miesto na úľ v záhrade</a></td>
-                <td class="count"><span class="badge">7</span></td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- Spodna info lista - rovnaka ako na stranke fora, navyse pocet ludi v teme -->
-<div class="info-bar">
-    <span>Aktuálne je prihlásených: 26 užívateľov · Tému si práve prezerajú: 3</span>
-    <span>Meniny má dnes: Adrián</span>
-</div>

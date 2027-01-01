@@ -37,7 +37,7 @@ class PostController extends BaseController
             case 'delete':
                 return $this->canManage($request);
             case 'save':
-                // Ulozenie upravenej odpovede (ma id) moze len autor alebo admin, novu odpoved (bez id) kazdy prihlaseny
+                // Ulozenie upravenej odpovede (ma id) moze len jej autor, moderator alebo admin, novu (bez id) kazdy prihlaseny
                 $id = (int)$request->value('id');
                 if ($id > 0) {
                     return $this->canManage($request);

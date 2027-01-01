@@ -38,7 +38,6 @@
                 <li><a href="<?= $link->url('forum.index') ?>">Fórum</a></li>
                 <li><a href="<?= $link->url('announcement.index') ?>">Oznamy</a></li>
                 <li><a href="<?= $link->url('gallery.index') ?>">Galéria</a></li>
-                <li><a href="#">Viac</a></li>
                 <!-- Prihlaseny vidi profilovku a meno (preklik na profil) a Odhlasit, ostatni Login.
                      Pridane s pomocou AI (Claude). -->
                 <?php if ($user->isLoggedIn()) { ?>
@@ -65,11 +64,6 @@
 <!-- Paticka -->
 <footer class="site-footer">
     <div class="container footer-inner">
-        <ul class="footer-links">
-            <li><a href="#">Podmienky používania</a></li>
-            <li><a href="#">Ochrana osobných údajov</a></li>
-            <li><a href="#">Kontakty</a></li>
-        </ul>
         <p class="copyright">© <?= date('Y') ?> ApiForum</p>
     </div>
 </footer>
