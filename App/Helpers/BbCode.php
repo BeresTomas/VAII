@@ -31,6 +31,8 @@ class BbCode
         $html = preg_replace('/\[\*\]([^\r\n]*)\r?\n?/', '<li>$1</li>', $html);
         $html = preg_replace('/\[list\]\s*(.*?)\[\/list\]\r?\n?/s', '<ul>$1</ul>', $html);
         $html = preg_replace('/\[url\](https?:\/\/[^\s\[\]<]+)\[\/url\]/', '<a href="$1">$1</a>', $html);
+        // Odkaz napisany bez http(s)://, napr. www.vcelar.sk
+        $html = preg_replace('/\[url\]([^\s\[\]<]+)\[\/url\]/', '<a href="https://$1">$1</a>', $html);
 
         return nl2br($html, false);
     }
