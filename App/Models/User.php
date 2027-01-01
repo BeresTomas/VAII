@@ -122,6 +122,16 @@ class User extends Model implements IIdentity
     }
 
     /**
+     * Returns true if the user is a moderator. Admins can do everything that moderators can.
+     *
+     * @return bool
+     */
+    public function isModerator(): bool
+    {
+        return $this->role == 'moderator' || $this->role == 'admin';
+    }
+
+    /**
      * Checks if the user can edit and delete a topic or a reply written by $author:
      * moderators and admins can manage everything, other users only their own.
      *
@@ -130,9 +140,6 @@ class User extends Model implements IIdentity
      */
     public function canManage(string $author): bool
     {
-        if ($this->role == 'admin' || $this->role == 'moderator') {
-            return true;
-        }
-        return $this->login === $author;
+        return $this->isModerator() || $this->login === $author;
     }
 }

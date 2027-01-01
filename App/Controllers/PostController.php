@@ -110,7 +110,10 @@ class PostController extends BaseController
 
         // (string) zmeni null na prazdny text, (int) zmeni text, ktory nie je cislo, na 0
         $post->setText(trim((string)$request->value('text')));
-        $post->setTopicId((int)$request->value('topic_id'));
+        // Existujucu odpoved moze presunut do inej temy len moderator alebo admin
+        if ($id == 0 || $this->user->getIdentity()->isModerator()) {
+            $post->setTopicId((int)$request->value('topic_id'));
+        }
 
         $formErrors = $this->formErrors($post);
         if (count($formErrors) > 0) {
