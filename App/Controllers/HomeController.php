@@ -13,10 +13,7 @@ use Framework\Http\Responses\Response;
 
 /**
  * Class HomeController
- * Handles actions related to the home page and other public actions.
- *
- * This controller includes actions that are accessible to all users, including a default landing page and a contact
- * page. It provides a mechanism for authorizing actions based on user permissions.
+ * Handles the home page, which is accessible to all users.
  *
  * @package App\Controllers
  */
@@ -52,18 +49,5 @@ class HomeController extends BaseController
             throw new HttpException(500, "DB Chyba: " . $e->getMessage());
         }
         return $this->html(compact('latestTopics', 'notices', 'photos'));
-    }
-
-    /**
-     * Displays the contact page.
-     *
-     * This action serves the HTML view for the contact page, which is accessible to all users without any
-     * authorization.
-     *
-     * @return Response The response object containing the rendered HTML for the contact page.
-     */
-    public function contact(Request $request): Response
-    {
-        return $this->html();
     }
 }
