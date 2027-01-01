@@ -7,7 +7,10 @@
 /** @var \Framework\Auth\AppUser $user */
 
 // Neprihlaseneho posle tlacidlo Pridat fotku na Login (rovnako ako pri temach)
-$addUrl = $user->isLoggedIn() ? $link->url('gallery.add') : App\Configuration::LOGIN_URL;
+$addUrl = $link->url('gallery.add');
+if (!$user->isLoggedIn()) {
+    $addUrl = $link->url('auth.login', ['back' => $addUrl]);
+}
 ?>
 
 <nav class="breadcrumb">

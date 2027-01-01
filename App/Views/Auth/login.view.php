@@ -3,6 +3,8 @@
 // Upravene s pomocou AI (Claude).
 
 /** @var string|null $message */
+/** @var string $username */
+/** @var string $back */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 
@@ -16,8 +18,11 @@
     <?php } ?>
 
     <form method="post" action="<?= $link->url('auth.login') ?>">
+        <!-- Stranka, na ktoru sa pouzivatel po prihlaseni vrati -->
+        <input type="hidden" name="back" value="<?= e($back) ?>">
+
         <label for="username">Prihlasovacie meno</label>
-        <input type="text" id="username" name="username" required autofocus>
+        <input type="text" id="username" name="username" value="<?= e($username) ?>" required autofocus>
 
         <label for="password">Heslo</label>
         <input type="password" id="password" name="password" required>

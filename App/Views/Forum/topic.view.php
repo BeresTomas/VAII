@@ -5,8 +5,12 @@
 /** @var \App\Models\Topic $topic */
 /** @var \App\Models\Post[] $posts */
 
-// Neprihlaseneho posle tlacidlo Odpovedat na Login
-$replyUrl = $user->isLoggedIn() ? '#odpoved' : App\Configuration::LOGIN_URL;
+// Neprihlaseneho posle tlacidlo Odpovedat na Login a po prihlaseni ho vrati spat k formularu na odpoved
+$replyUrl = '#odpoved';
+if (!$user->isLoggedIn()) {
+    $topicUrl = $link->url('forum.topic', ['id' => $topic->getId()]);
+    $replyUrl = $link->url('auth.login', ['back' => $topicUrl . '#odpoved']);
+}
 
 // Upravit a zmazat temu moze jej autor, moderator alebo admin (rovnaka kontrola je aj v TopicController::authorize)
 $canManage = $user->isLoggedIn() && $user->getIdentity()->canManage($topic->getAuthor());

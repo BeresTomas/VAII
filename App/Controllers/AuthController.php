@@ -40,8 +40,8 @@ class AuthController extends BaseController
      * Authenticates a user and processes the login request.
      *
      * This action handles user login attempts. If the login form is submitted, it attempts to authenticate the user
-     * with the provided credentials. Upon successful login, the user is redirected to the home page.
-     * If authentication fails, an error message is displayed on the login page.
+     * with the provided credentials. Upon successful login, the user is redirected to the page they came from
+     * (field back), or to the home page. If authentication fails, an error message is displayed on the login page.
      *
      * @return Response The response object which can either redirect on success or render the login view with
      *                  an error message on failure.
@@ -50,15 +50,22 @@ class AuthController extends BaseController
     public function login(Request $request): Response
     {
         $logged = null;
+        $username = (string)$request->value('username');
+        // Adresa stranky, z ktorej pouzivatel prisiel. Musi zacinat na ?c=, aby sa nedalo presmerovat na cudzi web.
+        $back = (string)$request->value('back');
+        if (!str_starts_with($back, '?c=')) {
+            $back = $this->url('home.index');
+        }
+
         if ($request->hasValue('submit')) {
-            $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
+            $logged = $this->app->getAuthenticator()->login($username, (string)$request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url('home.index'));
+                return $this->redirect($back);
             }
         }
 
         $message = $logged === false ? 'Nesprávne meno alebo heslo.' : null;
-        return $this->html(compact("message"));
+        return $this->html(compact('message', 'username', 'back'));
     }
 
     /**

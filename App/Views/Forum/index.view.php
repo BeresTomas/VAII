@@ -6,10 +6,13 @@
 /** @var \App\Models\Topic[] $topics */
 /** @var \Framework\Auth\AppUser $user */
 
-// Neprihlaseneho posle tlacidlo Pridat novu temu na Login (rovnako ako v detaile temy).
+// Neprihlaseneho posle tlacidlo Pridat novu temu na Login a po prihlaseni ho vrati na formular novej temy.
 // Nova tema sa zalozi v aktualnej kategorii, v koreni fora je $categoryId null a parameter sa do URL neprida.
 $categoryId = $category != null ? $category->getId() : null;
-$addUrl = $user->isLoggedIn() ? $link->url('topic.add', ['category_id' => $categoryId]) : App\Configuration::LOGIN_URL;
+$addUrl = $link->url('topic.add', ['category_id' => $categoryId]);
+if (!$user->isLoggedIn()) {
+    $addUrl = $link->url('auth.login', ['back' => $addUrl]);
+}
 
 // Kategorie spravuje len admin (rovnaka kontrola je aj v CategoryController::authorize).
 // V koreni fora a v Oznamoch moze zakladat temy tiez len admin (rovnaka kontrola je aj v TopicController::authorize).
