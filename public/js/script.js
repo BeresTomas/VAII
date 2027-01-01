@@ -1,6 +1,12 @@
 // Vytvorene s pomocou AI (Claude).
 
+/**
+ * One row of the table with topics.
+ */
 class TopicRow {
+    /**
+     * @param {HTMLTableRowElement} element The <tr> of one topic.
+     */
     constructor(element) {
         this.element = element;
         this.created = element.getAttribute('data-created');
@@ -8,7 +14,13 @@ class TopicRow {
     }
 }
 
+/**
+ * The table with topics, it can sort its rows.
+ */
 class TopicTable {
+    /**
+     * @param {HTMLTableSectionElement} tableBody The <tbody> of the table with topics.
+     */
     constructor(tableBody) {
         this.tableBody = tableBody;
         this.rows = [];
@@ -21,6 +33,11 @@ class TopicTable {
         }
     }
 
+    /**
+     * Sorts the rows. The second click on the same button reverses the order.
+     *
+     * @param {string} key "created" or "replies"
+     */
     sort(key) {
         if (this.sortKey === key) {
             this.descending = !this.descending;
@@ -34,6 +51,13 @@ class TopicTable {
         }
     }
 
+    /**
+     * Compares two rows. A negative number means that row a goes first.
+     *
+     * @param {TopicRow} a
+     * @param {TopicRow} b
+     * @returns {number}
+     */
     compare(a, b) {
         let result = 0;
         if (this.sortKey === 'replies') {
@@ -50,6 +74,13 @@ class TopicTable {
     }
 }
 
+/**
+ * Highlights the clicked sort button and shows the arrow in it.
+ *
+ * @param {NodeList} buttons All sort buttons.
+ * @param {HTMLButtonElement} activeButton The clicked button.
+ * @param {boolean} descending
+ */
 function markSortButton(buttons, activeButton, descending) {
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].classList.remove('btn-primary');
@@ -64,6 +95,9 @@ function markSortButton(buttons, activeButton, descending) {
     activeButton.querySelector('.sort-arrow').textContent = arrow;
 }
 
+/**
+ * Turns on the sort buttons, if there is a table with topics on the page.
+ */
 function startSorting() {
     let tableBody = document.querySelector('.topics-table tbody');
     if (tableBody === null) {
@@ -80,7 +114,13 @@ function startSorting() {
     }
 }
 
+/**
+ * The buttons above the text field (bold, italic, ...) and the preview of the text.
+ */
 class TextEditor {
+    /**
+     * @param {HTMLFormElement} form The form with the text field.
+     */
     constructor(form) {
         this.form = form;
         this.textarea = form.querySelector('textarea');
@@ -89,6 +129,9 @@ class TextEditor {
         this.createPreviewButton();
     }
 
+    /**
+     * Creates the row of buttons above the text field.
+     */
     createToolbar() {
         this.toolbar = document.createElement('div');
         this.toolbar.className = 'editor-toolbar';
@@ -103,6 +146,10 @@ class TextEditor {
         this.addToolbarButton('Odkaz', 'url');
     }
 
+    /**
+     * @param {string} label HTML shown on the button.
+     * @param {string} tag Name of the BBCode tag, for example "b".
+     */
     addToolbarButton(label, tag) {
         let button = document.createElement('button');
         button.type = 'button';
@@ -114,6 +161,9 @@ class TextEditor {
         this.toolbar.appendChild(button);
     }
 
+    /**
+     * Creates the hidden box for the preview under the text field.
+     */
     createPreviewBox() {
         let title = document.createElement('h3');
         title.textContent = 'Náhľad';
@@ -129,6 +179,9 @@ class TextEditor {
         this.textarea.after(this.preview);
     }
 
+    /**
+     * Creates the preview button next to the submit button.
+     */
     createPreviewButton() {
         let button = document.createElement('button');
         button.type = 'button';
@@ -140,6 +193,9 @@ class TextEditor {
         this.form.querySelector('button[type="submit"]').before(button);
     }
 
+    /**
+     * AJAX: sends the form to the server and shows the returned HTML in the preview box.
+     */
     async showPreview() {
         let response = await fetch(this.form.getAttribute('data-preview-url'), {
             method: 'POST',
@@ -155,6 +211,11 @@ class TextEditor {
         this.preview.style.display = '';
     }
 
+    /**
+     * Puts the BBCode tag around the selected text.
+     *
+     * @param {string} tag Name of the tag, for example "b".
+     */
     insertTag(tag) {
         let text = this.textarea.value;
         let start = this.textarea.selectionStart;
@@ -176,6 +237,12 @@ class TextEditor {
         this.textarea.setSelectionRange(cursor, cursor);
     }
 
+    /**
+     * Adds [*] to the beginning of every line.
+     *
+     * @param {string} text
+     * @returns {string}
+     */
     createListItems(text) {
         let lines = text.split('\n');
         let items = '';
@@ -186,7 +253,13 @@ class TextEditor {
     }
 }
 
+/**
+ * Shows the found topics under the search field while the user is typing.
+ */
 class LiveSearch {
+    /**
+     * @param {HTMLFormElement} form The search form in the header.
+     */
     constructor(form) {
         this.input = form.querySelector('input[name="q"]');
         this.url = form.getAttribute('data-search-url');
@@ -206,6 +279,9 @@ class LiveSearch {
         });
     }
 
+    /**
+     * AJAX: asks the server for the topics that match the typed text.
+     */
     async search() {
         let text = this.input.value.trim();
         if (text.length < 2) {
@@ -223,6 +299,11 @@ class LiveSearch {
         this.show(topics);
     }
 
+    /**
+     * Shows the list of the found topics.
+     *
+     * @param {{title: string, url: string}[]} topics
+     */
     show(topics) {
         this.results.textContent = '';
         if (topics.length === 0) {
@@ -242,11 +323,17 @@ class LiveSearch {
         this.results.style.display = '';
     }
 
+    /**
+     * Hides the list of the found topics.
+     */
     hide() {
         this.results.style.display = 'none';
     }
 }
 
+/**
+ * Asks the user before a form with data-confirm is sent (deleting).
+ */
 function startDeleteQuestions() {
     let deleteForms = document.querySelectorAll('form[data-confirm]');
     for (let i = 0; i < deleteForms.length; i++) {
