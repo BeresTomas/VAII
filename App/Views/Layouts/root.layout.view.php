@@ -30,7 +30,7 @@
               data-search-url="<?= $link->url('forum.search') ?>">
             <input type="hidden" name="c" value="forum">
             <input type="hidden" name="a" value="search">
-            <input type="search" name="q" placeholder="Hľadať vo fóre" required minlength="2">
+            <input type="search" name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="Hľadať vo fóre" required minlength="2">
             <button type="submit" class="btn">Hľadať</button>
         </form>
         <nav class="main-nav">
@@ -38,7 +38,7 @@
                 <li><a href="<?= $link->url('forum.index') ?>">Fórum</a></li>
                 <li><a href="<?= $link->url('announcement.index') ?>">Oznamy</a></li>
                 <li><a href="<?= $link->url('gallery.index') ?>">Galéria</a></li>
-                <!-- Prihlaseny vidi profilovku a meno (preklik na profil) a Odhlasit, ostatni Login.
+                <!-- Prihlaseny vidi profilovku a meno (preklik na profil) a Odhlasit, ostatni Prihlasit.
                      Pridane s pomocou AI (Claude). -->
                 <?php if ($user->isLoggedIn()) { ?>
                     <li>
@@ -49,7 +49,7 @@
                     </li>
                     <li><a href="<?= $link->url('auth.logout') ?>" class="nav-login">Odhlásiť</a></li>
                 <?php } else { ?>
-                    <li><a href="<?= App\Configuration::LOGIN_URL ?>" class="nav-login">Login</a></li>
+                    <li><a href="<?= App\Configuration::LOGIN_URL ?>" class="nav-login">Prihlásiť</a></li>
                 <?php } ?>
             </ul>
         </nav>

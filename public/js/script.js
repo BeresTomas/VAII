@@ -176,6 +176,11 @@ class LiveSearch {
         this.input.addEventListener('input', () => {
             this.search();
         });
+        document.addEventListener('click', (event) => {
+            if (!form.contains(event.target)) {
+                this.results.style.display = 'none';
+            }
+        });
     }
 
     async search() {
