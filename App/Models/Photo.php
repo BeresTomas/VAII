@@ -16,20 +16,15 @@ use Framework\Core\Model;
 class Photo extends Model
 {
     protected ?int $id = null;
-    protected ?string $title;
+    protected ?string $title = null;
     protected ?string $description = null;
-    protected ?string $filename;
-    protected ?string $createdAt;
-    protected ?string $author;
+    protected ?string $filename = null;
+    protected ?string $createdAt = null;
+    protected ?string $author = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): void
-    {
-        $this->id = $id;
     }
 
     public function getTitle(): ?string

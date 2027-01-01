@@ -69,12 +69,7 @@ class PostController extends BaseController
      */
     public function edit(Request $request): Response
     {
-        $id = (int)$request->value('id');
-        $post = Post::getOne($id);
-
-        if (is_null($post)) {
-            throw new HttpException(404);
-        }
+        $post = $this->findPost($request);
         // Vsetky temy pre vyber vo formulari - odpoved sa da presunut do inej temy
         $topics = Topic::getAll(null, [], 'title ASC');
         return $this->html(compact('post', 'topics'));
@@ -97,10 +92,7 @@ class PostController extends BaseController
         $id = (int)$request->value('id');
 
         if ($id > 0) {
-            $post = Post::getOne($id);
-            if (is_null($post)) {
-                throw new HttpException(404);
-            }
+            $post = $this->findPost($request);
         } else {
             $post = new Post();
             // Datum a autor sa nastavia len pri novej odpovedi, pri uprave zostanu povodne
@@ -119,16 +111,17 @@ class PostController extends BaseController
         if (count($formErrors) > 0) {
             // Formular sa zobrazi znova aj s chybami a s tym, co pouzivatel uz napisal
             $topics = Topic::getAll(null, [], 'title ASC');
-            return $this->html(compact('post', 'topics', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+            $view = 'add';
+            if ($id > 0) {
+                $view = 'edit';
+            }
+            return $this->html(compact('post', 'topics', 'formErrors'), $view);
         }
 
-        try {
-            $post->save();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $post->save();
         // Spat na temu, #odpoved-... posunie stranku rovno na novu odpoved
-        return $this->redirect($this->url('forum.topic', ['id' => $post->getTopicId()]) . '#odpoved-' . $post->getId());
+        $topicUrl = $this->url('forum.topic', ['id' => $post->getTopicId()]);
+        return $this->redirect($topicUrl . '#odpoved-' . $post->getId());
     }
 
     /**
@@ -137,7 +130,7 @@ class PostController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function delete(Request $request): Response
     {
@@ -145,18 +138,8 @@ class PostController extends BaseController
             throw new HttpException(405);
         }
 
-        $id = (int)$request->value('id');
-        $post = Post::getOne($id);
-
-        if (is_null($post)) {
-            throw new HttpException(404);
-        }
-
-        try {
-            $post->delete();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $post = $this->findPost($request);
+        $post->delete();
         return $this->redirect($this->url('forum.topic', ['id' => $post->getTopicId()]));
     }
 
@@ -179,6 +162,22 @@ class PostController extends BaseController
     }
 
     /**
+     * Returns the reply with the id from the request. A reply that does not exist gives the error 404.
+     *
+     * @param Request $request
+     * @return Post
+     * @throws Exception
+     */
+    private function findPost(Request $request): Post
+    {
+        $post = Post::getOne((int)$request->value('id'));
+        if ($post == null) {
+            throw new HttpException(404);
+        }
+        return $post;
+    }
+
+    /**
      * Checks if the logged-in user can edit and delete the reply with the id from the request:
      * moderators and admins can manage every reply, other users only their own.
      *
@@ -192,7 +191,7 @@ class PostController extends BaseController
             return false;
         }
         $post = Post::getOne((int)$request->value('id'));
-        if (is_null($post)) {
+        if ($post == null) {
             return false;
         }
         return $this->user->getIdentity()->canManage($post->getAuthor());

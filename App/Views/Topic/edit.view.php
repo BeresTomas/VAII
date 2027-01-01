@@ -5,16 +5,11 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Topic $topic */
 
-$category = $topic->getCategory();
+$path = $topic->getPath();
 ?>
 
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
-    <?php if ($category != null) { ?>
-        <?php foreach ($category->getPath() as $pathCategory) { ?>
-            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
-        <?php } ?>
-    <?php } ?>
+    <?php require __DIR__ . '/../Forum/path.view.php' ?>
     / <a href="<?= $link->url('forum.topic', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>
     / <span>Úprava</span>
 </nav>

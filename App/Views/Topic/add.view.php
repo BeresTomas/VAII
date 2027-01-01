@@ -3,16 +3,13 @@
 // Vytvorene s pomocou AI (Claude).
 
 /** @var \Framework\Support\LinkGenerator $link */
-/** @var \App\Models\Category|null $category */
+/** @var \App\Models\Topic $topic */
+
+$path = $topic->getPath();
 ?>
 
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
-    <?php if ($category != null) { ?>
-        <?php foreach ($category->getPath() as $pathCategory) { ?>
-            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
-        <?php } ?>
-    <?php } ?>
+    <?php require __DIR__ . '/../Forum/path.view.php' ?>
     / <span>Nová téma</span>
 </nav>
 

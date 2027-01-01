@@ -6,30 +6,34 @@
 /** @var \App\Models\Topic[] $topics */
 /** @var \Framework\Auth\AppUser $user */
 
+// V koreni fora nie je ziadna kategoria, preto je $categoryId null a parameter sa do URL neprida
+$categoryId = null;
+$path = [];
+if ($category != null) {
+    $categoryId = $category->getId();
+    $path = $category->getPath();
+}
+
+// Kategorie spravuje len admin (rovnaka kontrola je aj v CategoryController::authorize)
+$isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
+
+// V koreni fora a v Oznamoch moze zakladat temy len admin (rovnaka kontrola je aj v TopicController::authorize)
+$onlyForAdmins = $category == null || $category->isOnlyForAdmins();
+$canAdd = $isAdmin || !$onlyForAdmins;
+
+// Nova tema sa zalozi v aktualnej kategorii.
 // Neprihlaseneho posle tlacidlo Pridat novu temu na Login a po prihlaseni ho vrati na formular novej temy.
-// Nova tema sa zalozi v aktualnej kategorii, v koreni fora je $categoryId null a parameter sa do URL neprida.
-$categoryId = $category != null ? $category->getId() : null;
 $addUrl = $link->url('topic.add', ['category_id' => $categoryId]);
 if (!$user->isLoggedIn()) {
     $addUrl = $link->url('auth.login', ['back' => $addUrl]);
 }
-
-// Kategorie spravuje len admin (rovnaka kontrola je aj v CategoryController::authorize).
-// V koreni fora a v Oznamoch moze zakladat temy tiez len admin (rovnaka kontrola je aj v TopicController::authorize).
-$isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
-$canAdd = ($category != null && $category->getId() != App\Configuration::ANNOUNCEMENTS_CATEGORY_ID) || $isAdmin;
 ?>
 <!-- Stranka fora - bez id koren fora, s id jedna kategoria. Obsah prevzaty z html/forum.html
      (Uloha 4, generovane s pomocou AI a upravene). -->
 
 <!-- Omrvinkova navigacia -->
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
-    <?php if ($category != null) { ?>
-        <?php foreach ($category->getPath() as $pathCategory) { ?>
-            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
-        <?php } ?>
-    <?php } ?>
+    <?php require 'path.view.php' ?>
 </nav>
 
 <!-- Hlavicka kategorie - len nazov a popis, preto vyzera inak ako sekcie s obsahom pod nou -->

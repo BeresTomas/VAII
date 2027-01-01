@@ -4,6 +4,7 @@
 
 namespace App\Models;
 
+use App\Configuration;
 use Framework\Core\Model;
 
 /**
@@ -16,18 +17,13 @@ use Framework\Core\Model;
 class Category extends Model
 {
     protected ?int $id = null;
-    protected ?string $name;
-    protected ?string $description;
+    protected ?string $name = null;
+    protected ?string $description = null;
     protected ?int $parent_id = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): void
-    {
-        $this->id = $id;
     }
 
     public function getName(): ?string
@@ -58,6 +54,16 @@ class Category extends Model
     public function setParentId(?int $parentId): void
     {
         $this->parent_id = $parentId;
+    }
+
+    /**
+     * Returns true if only admins can add topics to this category (the category Oznamy).
+     *
+     * @return bool
+     */
+    public function isOnlyForAdmins(): bool
+    {
+        return $this->id == Configuration::ANNOUNCEMENTS_CATEGORY_ID;
     }
 
     /**

@@ -55,8 +55,8 @@ class CategoryController extends BaseController
      */
     public function add(Request $request): Response
     {
-        $parent = $this->getParent($request);
-        return $this->html(compact('parent'));
+        $category = $this->newCategory($request);
+        return $this->html(compact('category'));
     }
 
     /**
@@ -64,16 +64,11 @@ class CategoryController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function edit(Request $request): Response
     {
-        $id = (int)$request->value('id');
-        $category = Category::getOne($id);
-
-        if (is_null($category)) {
-            throw new HttpException(404);
-        }
+        $category = $this->findCategory($request);
         return $this->html(compact('category'));
     }
 
@@ -94,17 +89,10 @@ class CategoryController extends BaseController
         $id = (int)$request->value('id');
 
         if ($id > 0) {
-            $category = Category::getOne($id);
-            if (is_null($category)) {
-                throw new HttpException(404);
-            }
+            $category = $this->findCategory($request);
         } else {
-            $category = new Category();
             // Nadradena kategoria sa nastavi len pri novej kategorii, pri uprave zostane povodna
-            $parent = $this->getParent($request);
-            if ($parent != null) {
-                $category->setParentId($parent->getId());
-            }
+            $category = $this->newCategory($request);
         }
 
         $category->setName(trim((string)$request->value('name')));
@@ -113,15 +101,14 @@ class CategoryController extends BaseController
         $formErrors = $this->formErrors($category);
         if (count($formErrors) > 0) {
             // Formular sa zobrazi znova aj s chybami a s tym, co admin uz napisal
-            $parent = $category->getParent();
-            return $this->html(compact('category', 'parent', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+            $view = 'add';
+            if ($id > 0) {
+                $view = 'edit';
+            }
+            return $this->html(compact('category', 'formErrors'), $view);
         }
 
-        try {
-            $category->save();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $category->save();
         return $this->redirect($this->url('forum.index', ['id' => $category->getId()]));
     }
 
@@ -131,7 +118,7 @@ class CategoryController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function delete(Request $request): Response
     {
@@ -139,40 +126,46 @@ class CategoryController extends BaseController
             throw new HttpException(405);
         }
 
-        $id = (int)$request->value('id');
-        $category = Category::getOne($id);
-
-        if (is_null($category)) {
-            throw new HttpException(404);
-        }
-
-        try {
-            $category->delete();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $category = $this->findCategory($request);
+        $category->delete();
         return $this->redirect($this->url('forum.index', ['id' => $category->getParentId()]));
     }
 
     /**
-     * Returns the parent category with the id from the request (field parent_id), or null if there is no id
-     * (the root of the forum). A category that does not exist gives the error 404.
+     * Returns the category with the id from the request. A category that does not exist gives the error 404.
      *
      * @param Request $request
-     * @return Category|null
+     * @return Category
      * @throws Exception
      */
-    private function getParent(Request $request): ?Category
+    private function findCategory(Request $request): Category
     {
-        $parentId = (int)$request->value('parent_id');
-        if ($parentId == 0) {
-            return null;
-        }
-        $parent = Category::getOne($parentId);
-        if (is_null($parent)) {
+        $category = Category::getOne((int)$request->value('id'));
+        if ($category == null) {
             throw new HttpException(404);
         }
-        return $parent;
+        return $category;
+    }
+
+    /**
+     * Returns a new empty category inside the category from the request (field parent_id), without it in the root
+     * of the forum. A parent category that does not exist gives the error 404.
+     *
+     * @param Request $request
+     * @return Category
+     * @throws Exception
+     */
+    private function newCategory(Request $request): Category
+    {
+        $category = new Category();
+        $parentId = (int)$request->value('parent_id');
+        if ($parentId != 0) {
+            if (Category::getOne($parentId) == null) {
+                throw new HttpException(404);
+            }
+            $category->setParentId($parentId);
+        }
+        return $category;
     }
 
     /**

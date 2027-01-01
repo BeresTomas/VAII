@@ -8,10 +8,8 @@ use App\Configuration;
 use App\Models\User;
 use Exception;
 use Framework\Core\BaseController;
-use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
-use Framework\Http\Responses\ViewResponse;
 
 /**
  * Class AuthController
@@ -49,7 +47,7 @@ class AuthController extends BaseController
      */
     public function login(Request $request): Response
     {
-        $logged = null;
+        $formErrors = [];
         $username = (string)$request->value('username');
         // Adresa stranky, z ktorej pouzivatel prisiel. Musi zacinat na ?c=, aby sa nedalo presmerovat na cudzi web.
         $back = (string)$request->value('back');
@@ -58,14 +56,13 @@ class AuthController extends BaseController
         }
 
         if ($request->hasValue('submit')) {
-            $logged = $this->app->getAuthenticator()->login($username, (string)$request->value('password'));
-            if ($logged) {
+            $password = (string)$request->value('password');
+            if ($this->app->getAuthenticator()->login($username, $password)) {
                 return $this->redirect($back);
             }
+            $formErrors[] = 'Nesprávne meno alebo heslo.';
         }
-
-        $message = $logged === false ? 'Nesprávne meno alebo heslo.' : null;
-        return $this->html(compact('message', 'username', 'back'));
+        return $this->html(compact('formErrors', 'username', 'back'));
     }
 
     /**
@@ -94,13 +91,12 @@ class AuthController extends BaseController
                 $user->setLogin($login);
                 $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
                 $user->setRole('user');
-                $user->setBio($bio == '' ? null : $bio);
                 $user->setCreatedAt(date('Y-m-d H:i:s'));
-                try {
-                    $user->save();
-                } catch (Exception $e) {
-                    throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+                // Text O mne je nepovinny, bez neho ostane v databaze NULL
+                if ($bio != '') {
+                    $user->setBio($bio);
                 }
+                $user->save();
 
                 $this->app->getAuthenticator()->login($login, $password);
                 return $this->redirect($this->url('home.index'));

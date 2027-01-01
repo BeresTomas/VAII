@@ -8,7 +8,6 @@ use App\Configuration;
 use App\Models\Topic;
 use Exception;
 use Framework\Core\BaseController;
-use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
@@ -38,15 +37,11 @@ class AnnouncementController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function index(Request $request): Response
     {
-        try {
-            $announcements = Topic::getAll('`category_id` = ?', [Configuration::ANNOUNCEMENTS_CATEGORY_ID], 'createdAt DESC');
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $announcements = Topic::getAll('`category_id` = ?', [Configuration::ANNOUNCEMENTS_CATEGORY_ID], 'createdAt DESC');
         return $this->html(compact('announcements'));
     }
 }

@@ -24,7 +24,7 @@ class ForumController extends BaseController
      * without a category), with an id it is one category with its subcategories and topics.
      *
      * @return Response The response object containing the rendered HTML for the forum page.
-     * @throws HttpException
+     * @throws Exception
      */
     public function index(Request $request): Response
     {
@@ -34,21 +34,17 @@ class ForumController extends BaseController
 
         if ($id > 0) {
             $category = Category::getOne($id);
-            if (is_null($category)) {
+            if ($category == null) {
                 throw new HttpException(404);
             }
         }
 
-        try {
-            if ($category == null) {
-                $categories = Category::getAll('`parent_id` IS NULL');
-                $topics = Topic::getAll('`category_id` IS NULL', [], 'createdAt DESC');
-            } else {
-                $categories = Category::getAll('`parent_id` = ?', [$id]);
-                $topics = Topic::getAll('`category_id` = ?', [$id], 'createdAt DESC');
-            }
-        } catch (Exception $e) {
-            throw new HttpException(500, "DB Chyba: " . $e->getMessage());
+        if ($category == null) {
+            $categories = Category::getAll('`parent_id` IS NULL');
+            $topics = Topic::getAll('`category_id` IS NULL', [], 'createdAt DESC');
+        } else {
+            $categories = Category::getAll('`parent_id` = ?', [$id]);
+            $topics = Topic::getAll('`category_id` = ?', [$id], 'createdAt DESC');
         }
         return $this->html(compact('category', 'categories', 'topics'));
     }
@@ -58,7 +54,7 @@ class ForumController extends BaseController
      * The searched text must have at least 2 characters. A request from fetch() gets the first 5 topics as JSON.
      *
      * @return Response The rendered HTML for the search results, or JSON [{"title": ..., "url": ...}, ...].
-     * @throws HttpException
+     * @throws Exception
      */
     public function search(Request $request): Response
     {
@@ -66,18 +62,17 @@ class ForumController extends BaseController
         $topics = [];
 
         if (mb_strlen($query) >= 2) {
-            try {
-                $topics = Topic::getAll('`title` LIKE ? OR `text` LIKE ?', ['%' . $query . '%', '%' . $query . '%'], 'createdAt DESC');
-            } catch (Exception $e) {
-                throw new HttpException(500, "DB Chyba: " . $e->getMessage());
-            }
+            // Znak % znamena "hocijaky text", hlada sa teda kdekolvek v nazve alebo v texte
+            $pattern = '%' . $query . '%';
+            $topics = Topic::getAll('`title` LIKE ? OR `text` LIKE ?', [$pattern, $pattern], 'createdAt DESC');
         }
 
         // Pri pisani do pola v hlavicke posiela JavaScript poziadavku s hlavickou Accept: application/json.
         // Vtedy sa namiesto stranky vrati len prvych 5 tem (nazov a odkaz) ako JSON.
         if ($request->wantsJson()) {
+            $firstTopics = array_slice($topics, 0, 5);
             $results = [];
-            foreach (array_slice($topics, 0, 5) as $topic) {
+            foreach ($firstTopics as $topic) {
                 $results[] = [
                     'title' => $topic->getTitle(),
                     'url' => $this->url('forum.topic', ['id' => $topic->getId()]),
@@ -92,7 +87,7 @@ class ForumController extends BaseController
      * Displays the detail of one topic with its posts.
      *
      * @return Response The response object containing the rendered HTML for the topic page.
-     * @throws HttpException
+     * @throws Exception
      */
     public function topic(Request $request): Response
     {
@@ -100,16 +95,12 @@ class ForumController extends BaseController
         $id = (int)$request->value('id');
         $topic = Topic::getOne($id);
 
-        if (is_null($topic)) {
+        if ($topic == null) {
             throw new HttpException(404);
         }
 
         // Odpovede patriace k tejto teme, najstarsie hore
-        try {
-            $posts = Post::getAll('`topic_id` = ?', [$topic->getId()], 'createdAt ASC');
-        } catch (Exception $e) {
-            throw new HttpException(500, "DB Chyba: " . $e->getMessage());
-        }
+        $posts = Post::getAll('`topic_id` = ?', [$topic->getId()], 'createdAt ASC');
         return $this->html(compact('topic', 'posts'));
     }
 }

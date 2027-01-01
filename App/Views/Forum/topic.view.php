@@ -15,19 +15,14 @@ if (!$user->isLoggedIn()) {
 // Upravit a zmazat temu moze jej autor, moderator alebo admin (rovnaka kontrola je aj v TopicController::authorize)
 $canManage = $user->isLoggedIn() && $user->getIdentity()->canManage($topic->getAuthor());
 
-$category = $topic->getCategory();
+$path = $topic->getPath();
 ?>
 <!-- Detail temy - tema aj jej odpovede su z DB.
      Generovane s pomocou AI (Claude) a upravene. -->
 
 <!-- Omrvinkova navigacia -->
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
-    <?php if ($category != null) { ?>
-        <?php foreach ($category->getPath() as $pathCategory) { ?>
-            / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
-        <?php } ?>
-    <?php } ?>
+    <?php require 'path.view.php' ?>
     / <span><?= e($topic->getTitle()) ?></span>
 </nav>
 

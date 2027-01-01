@@ -5,18 +5,11 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
-/** @var array $formErrors */
 /** @var \App\Models\Post $post */
 /** @var \App\Models\Topic[] $topics */
 ?>
 
-<?php if (isset($formErrors)) { ?>
-    <ul class="form-errors">
-        <?php foreach ($formErrors as $error) { ?>
-            <li><?= e($error) ?></li>
-        <?php } ?>
-    </ul>
-<?php } ?>
+<?php require __DIR__ . '/../Layouts/formErrors.view.php' ?>
 
 <form method="post" action="<?= $link->url('post.save') ?>" class="editor-form"
       data-preview-url="<?= $link->url('post.preview') ?>">
@@ -29,9 +22,11 @@
         <select id="topic_id" name="topic_id" required>
             <option value="">-- vyberte tému --</option>
             <?php foreach ($topics as $topicOption) { ?>
-                <option value="<?= $topicOption->getId() ?>" <?= $topicOption->getId() == $post->getTopicId() ? 'selected' : '' ?>>
-                    <?= e($topicOption->getTitle()) ?>
-                </option>
+                <?php if ($topicOption->getId() == $post->getTopicId()) { ?>
+                    <option value="<?= $topicOption->getId() ?>" selected><?= e($topicOption->getTitle()) ?></option>
+                <?php } else { ?>
+                    <option value="<?= $topicOption->getId() ?>"><?= e($topicOption->getTitle()) ?></option>
+                <?php } ?>
             <?php } ?>
         </select>
     <?php } else { ?>

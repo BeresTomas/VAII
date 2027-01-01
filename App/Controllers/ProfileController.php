@@ -47,13 +47,9 @@ class ProfileController extends BaseController
         }
         $profile = $users[0];
 
-        try {
-            $topics = Topic::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
-            $posts = Post::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
-            $photos = Photo::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $topics = Topic::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
+        $posts = Post::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
+        $photos = Photo::getAll('`author` = ?', [$profile->getLogin()], 'createdAt DESC');
         return $this->html(compact('profile', 'topics', 'posts', 'photos'));
     }
 }

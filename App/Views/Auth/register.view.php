@@ -4,20 +4,13 @@
 
 /** @var string $login */
 /** @var string $bio */
-/** @var array $formErrors */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 
 <section class="card reply-form auth-form">
     <h1>Registrácia</h1>
 
-    <?php if (count($formErrors) > 0) { ?>
-        <ul class="form-errors">
-            <?php foreach ($formErrors as $error) { ?>
-                <li><?= e($error) ?></li>
-            <?php } ?>
-        </ul>
-    <?php } ?>
+    <?php require __DIR__ . '/../Layouts/formErrors.view.php' ?>
 
     <form method="post" action="<?= $link->url('auth.register') ?>">
         <label for="login">Prihlasovacie meno</label>

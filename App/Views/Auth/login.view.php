@@ -2,7 +2,6 @@
 
 // Upravene s pomocou AI (Claude).
 
-/** @var string|null $message */
 /** @var string $username */
 /** @var string $back */
 /** @var \Framework\Support\LinkGenerator $link */
@@ -11,11 +10,7 @@
 <section class="card reply-form auth-form">
     <h1>Prihlásenie</h1>
 
-    <?php if ($message != null) { ?>
-        <ul class="form-errors">
-            <li><?= e($message) ?></li>
-        </ul>
-    <?php } ?>
+    <?php require __DIR__ . '/../Layouts/formErrors.view.php' ?>
 
     <form method="post" action="<?= $link->url('auth.login') ?>">
         <!-- Stranka, na ktoru sa pouzivatel po prihlaseni vrati -->

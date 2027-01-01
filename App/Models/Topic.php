@@ -15,20 +15,15 @@ use Framework\Core\Model;
 class Topic extends Model
 {
     protected ?int $id = null;
-    protected ?string $title;
-    protected ?string $text;
-    protected ?string $createdAt;
-    protected ?string $author;
+    protected ?string $title = null;
+    protected ?string $text = null;
+    protected ?string $createdAt = null;
+    protected ?string $author = null;
     protected ?int $category_id = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): void
-    {
-        $this->id = $id;
     }
 
     public function getTitle(): ?string
@@ -93,6 +88,22 @@ class Topic extends Model
     }
 
     /**
+     * Returns the list of categories from the main category down to the category of this topic (for the breadcrumb
+     * navigation). A topic in the root of the forum has an empty list.
+     *
+     * @return Category[]
+     * @throws \Exception
+     */
+    public function getPath(): array
+    {
+        $category = $this->getCategory();
+        if ($category == null) {
+            return [];
+        }
+        return $category->getPath();
+    }
+
+    /**
      * Returns the number of posts (replies) in this topic.
      *
      * @return int
@@ -128,7 +139,8 @@ class Topic extends Model
     {
         $months = ['JAN', 'FEB', 'MAR', 'APR', 'MÁJ', 'JÚN', 'JÚL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
         // date('n') vrati cislo mesiaca 1-12, pole sa cisluje od 0
-        return $months[date('n', strtotime($this->createdAt)) - 1];
+        $month = (int)date('n', strtotime($this->createdAt));
+        return $months[$month - 1];
     }
 
     /**

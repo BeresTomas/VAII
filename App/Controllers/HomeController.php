@@ -9,7 +9,6 @@ use App\Models\Photo;
 use App\Models\Topic;
 use Exception;
 use Framework\Core\BaseController;
-use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
@@ -39,17 +38,13 @@ class HomeController extends BaseController
      * the category Oznamy) and the 6 newest photos from the gallery.
      *
      * @return Response The response object containing the rendered HTML for the home page.
-     * @throws HttpException
+     * @throws Exception
      */
     public function index(Request $request): Response
     {
-        try {
-            $latestTopics = Topic::getAll(null, [], 'createdAt DESC', 5);
-            $notices = Topic::getAll('`category_id` = ?', [Configuration::ANNOUNCEMENTS_CATEGORY_ID], 'createdAt DESC', 3);
-            $photos = Photo::getAll(null, [], 'createdAt DESC', 6);
-        } catch (Exception $e) {
-            throw new HttpException(500, "DB Chyba: " . $e->getMessage());
-        }
+        $latestTopics = Topic::getAll(null, [], 'createdAt DESC', 5);
+        $notices = Topic::getAll('`category_id` = ?', [Configuration::ANNOUNCEMENTS_CATEGORY_ID], 'createdAt DESC', 3);
+        $photos = Photo::getAll(null, [], 'createdAt DESC', 6);
         return $this->html(compact('latestTopics', 'notices', 'photos'));
     }
 }

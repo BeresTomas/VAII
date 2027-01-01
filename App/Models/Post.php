@@ -16,10 +16,10 @@ use Framework\Core\Model;
 class Post extends Model
 {
     protected ?int $id = null;
-    protected ?string $text;
-    protected ?string $createdAt;
-    protected ?string $author;
-    protected ?int $topic_id;
+    protected ?string $text = null;
+    protected ?string $createdAt = null;
+    protected ?string $author = null;
+    protected ?int $topic_id = null;
 
     public function getId(): ?int
     {

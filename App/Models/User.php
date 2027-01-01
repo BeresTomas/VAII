@@ -20,20 +20,15 @@ use Framework\Core\Model;
 class User extends Model implements IIdentity
 {
     protected ?int $id = null;
-    protected ?string $login;
-    protected ?string $password;
-    protected ?string $role;
-    protected ?string $createdAt;
+    protected ?string $login = null;
+    protected ?string $password = null;
+    protected ?string $role = null;
+    protected ?string $createdAt = null;
     protected ?string $bio = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): void
-    {
-        $this->id = $id;
     }
 
     public function getLogin(): ?string
@@ -140,6 +135,9 @@ class User extends Model implements IIdentity
      */
     public function canManage(string $author): bool
     {
-        return $this->isModerator() || $this->login === $author;
+        if ($this->isModerator()) {
+            return true;
+        }
+        return $this->login === $author;
     }
 }

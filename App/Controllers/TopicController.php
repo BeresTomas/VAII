@@ -4,7 +4,6 @@
 
 namespace App\Controllers;
 
-use App\Configuration;
 use App\Models\Category;
 use App\Models\Topic;
 use Exception;
@@ -73,8 +72,8 @@ class TopicController extends BaseController
      */
     public function add(Request $request): Response
     {
-        $category = $this->getCategory($request);
-        return $this->html(compact('category'));
+        $topic = $this->newTopic($request);
+        return $this->html(compact('topic'));
     }
 
     /**
@@ -82,16 +81,11 @@ class TopicController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function edit(Request $request): Response
     {
-        $id = (int)$request->value('id');
-        $topic = Topic::getOne($id);
-
-        if (is_null($topic)) {
-            throw new HttpException(404);
-        }
+        $topic = $this->findTopic($request);
         return $this->html(compact('topic'));
     }
 
@@ -112,19 +106,12 @@ class TopicController extends BaseController
         $id = (int)$request->value('id');
 
         if ($id > 0) {
-            $topic = Topic::getOne($id);
-            if (is_null($topic)) {
-                throw new HttpException(404);
-            }
+            $topic = $this->findTopic($request);
         } else {
-            $topic = new Topic();
             // Datum zalozenia, autor a kategoria sa nastavia len pri novej teme, pri uprave zostanu povodne
+            $topic = $this->newTopic($request);
             $topic->setCreatedAt(date('Y-m-d H:i:s'));
             $topic->setAuthor($this->user->getName());
-            $category = $this->getCategory($request);
-            if ($category != null) {
-                $topic->setCategoryId($category->getId());
-            }
         }
 
         // (string) zmeni null na prazdny text, trim odstrani medzery na zaciatku a konci
@@ -134,15 +121,14 @@ class TopicController extends BaseController
         $formErrors = $this->formErrors($topic);
         if (count($formErrors) > 0) {
             // Formular sa zobrazi znova aj s chybami a s tym, co pouzivatel uz napisal
-            $category = $topic->getCategory();
-            return $this->html(compact('topic', 'category', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+            $view = 'add';
+            if ($id > 0) {
+                $view = 'edit';
+            }
+            return $this->html(compact('topic', 'formErrors'), $view);
         }
 
-        try {
-            $topic->save();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $topic->save();
         return $this->redirect($this->url('forum.topic', ['id' => $topic->getId()]));
     }
 
@@ -152,7 +138,7 @@ class TopicController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function delete(Request $request): Response
     {
@@ -160,19 +146,42 @@ class TopicController extends BaseController
             throw new HttpException(405);
         }
 
-        $id = (int)$request->value('id');
-        $topic = Topic::getOne($id);
+        $topic = $this->findTopic($request);
+        $topic->delete();
+        return $this->redirect($this->url('forum.index', ['id' => $topic->getCategoryId()]));
+    }
 
-        if (is_null($topic)) {
+    /**
+     * Returns the topic with the id from the request. A topic that does not exist gives the error 404.
+     *
+     * @param Request $request
+     * @return Topic
+     * @throws Exception
+     */
+    private function findTopic(Request $request): Topic
+    {
+        $topic = Topic::getOne((int)$request->value('id'));
+        if ($topic == null) {
             throw new HttpException(404);
         }
+        return $topic;
+    }
 
-        try {
-            $topic->delete();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+    /**
+     * Returns a new empty topic in the category from the request (without a category in the root of the forum).
+     *
+     * @param Request $request
+     * @return Topic
+     * @throws Exception
+     */
+    private function newTopic(Request $request): Topic
+    {
+        $topic = new Topic();
+        $category = $this->getCategory($request);
+        if ($category != null) {
+            $topic->setCategoryId($category->getId());
         }
-        return $this->redirect($this->url('forum.index', ['id' => $topic->getCategoryId()]));
+        return $topic;
     }
 
     /**
@@ -190,7 +199,7 @@ class TopicController extends BaseController
             return null;
         }
         $category = Category::getOne($categoryId);
-        if (is_null($category)) {
+        if ($category == null) {
             throw new HttpException(404);
         }
         return $category;
@@ -210,7 +219,7 @@ class TopicController extends BaseController
             return false;
         }
         $topic = Topic::getOne((int)$request->value('id'));
-        if (is_null($topic)) {
+        if ($topic == null) {
             return false;
         }
         return $this->user->getIdentity()->canManage($topic->getAuthor());
@@ -222,14 +231,15 @@ class TopicController extends BaseController
      *
      * @param Request $request
      * @return bool
+     * @throws Exception
      */
     private function canAdd(Request $request): bool
     {
         if (!$this->user->isLoggedIn()) {
             return false;
         }
-        $categoryId = (int)$request->value('category_id');
-        if ($categoryId == 0 || $categoryId == Configuration::ANNOUNCEMENTS_CATEGORY_ID) {
+        $category = $this->getCategory($request);
+        if ($category == null || $category->isOnlyForAdmins()) {
             return $this->user->getIdentity()->isAdmin();
         }
         return true;

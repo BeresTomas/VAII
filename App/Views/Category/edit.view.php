@@ -4,13 +4,12 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Category $category */
+
+$path = $category->getPath();
 ?>
 
 <nav class="breadcrumb">
-    <a href="<?= $link->url('forum.index') ?>">Fórum</a>
-    <?php foreach ($category->getPath() as $pathCategory) { ?>
-        / <a href="<?= $link->url('forum.index', ['id' => $pathCategory->getId()]) ?>"><?= e($pathCategory->getName()) ?></a>
-    <?php } ?>
+    <?php require __DIR__ . '/../Forum/path.view.php' ?>
     / <span>Úprava</span>
 </nav>
 

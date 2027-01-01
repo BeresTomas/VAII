@@ -11,6 +11,7 @@ use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use Framework\Http\UploadedFile;
 
 /**
  * Class GalleryController
@@ -57,15 +58,11 @@ class GalleryController extends BaseController
      *
      * @param Request $request
      * @return Response
-     * @throws HttpException
+     * @throws Exception
      */
     public function index(Request $request): Response
     {
-        try {
-            $photos = Photo::getAll(null, [], 'createdAt DESC');
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $photos = Photo::getAll(null, [], 'createdAt DESC');
         return $this->html(compact('photos'));
     }
 
@@ -78,10 +75,7 @@ class GalleryController extends BaseController
      */
     public function photo(Request $request): Response
     {
-        $photo = Photo::getOne((int)$request->value('id'));
-        if (is_null($photo)) {
-            throw new HttpException(404);
-        }
+        $photo = $this->findPhoto($request);
         return $this->html(compact('photo'));
     }
 
@@ -93,7 +87,8 @@ class GalleryController extends BaseController
      */
     public function add(Request $request): Response
     {
-        return $this->html();
+        $photo = new Photo();
+        return $this->html(compact('photo'));
     }
 
     /**
@@ -105,10 +100,7 @@ class GalleryController extends BaseController
      */
     public function edit(Request $request): Response
     {
-        $photo = Photo::getOne((int)$request->value('id'));
-        if (is_null($photo)) {
-            throw new HttpException(404);
-        }
+        $photo = $this->findPhoto($request);
         return $this->html(compact('photo'));
     }
 
@@ -129,10 +121,7 @@ class GalleryController extends BaseController
         // Ak formular poslal id, upravujeme existujucu fotku, inak vytvarame novu
         $id = (int)$request->value('id');
         if ($id > 0) {
-            $photo = Photo::getOne($id);
-            if (is_null($photo)) {
-                throw new HttpException(404);
-            }
+            $photo = $this->findPhoto($request);
         } else {
             $photo = new Photo();
             $photo->setAuthor($this->user->getName());
@@ -141,37 +130,34 @@ class GalleryController extends BaseController
         $photo->setTitle(trim((string)$request->value('title')));
         // Popis je nepovinny - prazdny sa ulozi ako NULL
         $description = trim((string)$request->value('description'));
-        $photo->setDescription($description == '' ? null : $description);
+        if ($description == '') {
+            $photo->setDescription(null);
+        } else {
+            $photo->setDescription($description);
+        }
 
-        $formErrors = $this->formErrors($request, $photo, $id == 0);
+        $picture = $this->getPicture($request);
+        $formErrors = $this->formErrors($photo, $picture);
         if (count($formErrors) > 0) {
-            return $this->html(compact('photo', 'formErrors'), ($id > 0) ? 'edit' : 'add');
+            $view = 'add';
+            if ($id > 0) {
+                $view = 'edit';
+            }
+            return $this->html(compact('photo', 'formErrors'), $view);
         }
 
         // Pri uprave je novy subor nepovinny - bez neho ostane povodna fotka.
-        // Subor dostane nove jedinecne meno a priponu podla skutocneho obsahu, nie meno od pouzivatela,
-        // aby sa nedal nahrat napriklad .php subor.
-        $oldFileName = '';
-        $file = $request->file('picture');
-        if ($file != null && $file->getName() != '') {
-            $extension = mime_content_type($file->getFileTempPath()) == 'image/png' ? '.png' : '.jpg';
-            $fileName = uniqid() . $extension;
-            if (!$file->store(Configuration::UPLOAD_DIR . $fileName)) {
-                throw new HttpException(500, 'Fotku sa nepodarilo uložiť.');
-            }
-            if ($id > 0) {
-                $oldFileName = $photo->getFilename();
-            }
-            $photo->setFilename($fileName);
+        $oldFileName = null;
+        if ($picture != null) {
+            $oldFileName = $photo->getFilename();
+            $photo->setFilename($this->storePicture($picture));
         }
+        $photo->save();
 
-        try {
-            $photo->save();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
+        // Stary subor sa zmaze az vtedy, ked je fotka s novym suborom ulozena (nova fotka stary subor nema)
+        if ($oldFileName != null) {
+            $this->deletePicture($oldFileName);
         }
-        // Stary subor sa zmaze az vtedy, ked je fotka s novym suborom ulozena
-        $this->deletePicture($oldFileName);
         return $this->redirect($this->url('gallery.photo', ['id' => $photo->getId()]));
     }
 
@@ -188,18 +174,26 @@ class GalleryController extends BaseController
             throw new HttpException(405);
         }
 
-        $photo = Photo::getOne((int)$request->value('id'));
-        if (is_null($photo)) {
-            throw new HttpException(404);
-        }
-
-        try {
-            $photo->delete();
-        } catch (Exception $e) {
-            throw new HttpException(500, 'DB Chyba: ' . $e->getMessage());
-        }
+        $photo = $this->findPhoto($request);
+        $photo->delete();
         $this->deletePicture($photo->getFilename());
         return $this->redirect($this->url('gallery.index'));
+    }
+
+    /**
+     * Returns the photo with the id from the request. A photo that does not exist gives the error 404.
+     *
+     * @param Request $request
+     * @return Photo
+     * @throws Exception
+     */
+    private function findPhoto(Request $request): Photo
+    {
+        $photo = Photo::getOne((int)$request->value('id'));
+        if ($photo == null) {
+            throw new HttpException(404);
+        }
+        return $photo;
     }
 
     /**
@@ -216,10 +210,47 @@ class GalleryController extends BaseController
             return false;
         }
         $photo = Photo::getOne((int)$request->value('id'));
-        if (is_null($photo)) {
+        if ($photo == null) {
             return false;
         }
         return $this->user->getIdentity()->canManage($photo->getAuthor());
+    }
+
+    /**
+     * Returns the file chosen in the form, or null if the user has not chosen any (then its name is empty).
+     *
+     * @param Request $request
+     * @return UploadedFile|null
+     */
+    private function getPicture(Request $request): ?UploadedFile
+    {
+        $picture = $request->file('picture');
+        if ($picture == null || $picture->getName() == '') {
+            return null;
+        }
+        return $picture;
+    }
+
+    /**
+     * Saves the uploaded file to the folder uploads and returns its new file name. The name is unique and the
+     * extension depends on the real content, so nobody can upload for example a .php file.
+     *
+     * @param UploadedFile $picture
+     * @return string
+     * @throws HttpException
+     */
+    private function storePicture(UploadedFile $picture): string
+    {
+        if (mime_content_type($picture->getFileTempPath()) == 'image/png') {
+            $fileName = uniqid() . '.png';
+        } else {
+            $fileName = uniqid() . '.jpg';
+        }
+
+        if (!$picture->store(Configuration::UPLOAD_DIR . $fileName)) {
+            throw new HttpException(500, 'Fotku sa nepodarilo uložiť.');
+        }
+        return $fileName;
     }
 
     /**
@@ -230,8 +261,11 @@ class GalleryController extends BaseController
      */
     private function deletePicture(string $fileName): void
     {
+        if (str_starts_with($fileName, 'demo-')) {
+            return;
+        }
         $path = Configuration::UPLOAD_DIR . $fileName;
-        if ($fileName != '' && !str_starts_with($fileName, 'demo-') && is_file($path)) {
+        if (is_file($path)) {
             unlink($path);
         }
     }
@@ -239,12 +273,11 @@ class GalleryController extends BaseController
     /**
      * Checks the values from the form and the uploaded file.
      *
-     * @param Request $request
      * @param Photo $photo
-     * @param bool $isNew True for a new photo, the file is required only for a new photo.
+     * @param UploadedFile|null $picture The file is required only for a new photo (without an id).
      * @return array List of error messages, empty if everything is OK.
      */
-    private function formErrors(Request $request, Photo $photo, bool $isNew): array
+    private function formErrors(Photo $photo, ?UploadedFile $picture): array
     {
         $errors = [];
         if (mb_strlen($photo->getTitle()) < 3 || mb_strlen($photo->getTitle()) > 100) {
@@ -254,9 +287,8 @@ class GalleryController extends BaseController
             $errors[] = 'Popis môže mať najviac 500 znakov!';
         }
 
-        $picture = $request->file('picture');
-        if ($picture == null || $picture->getName() == '') {
-            if ($isNew) {
+        if ($picture == null) {
+            if ($photo->getId() == null) {
                 $errors[] = 'Vyberte súbor s fotkou!';
             }
         } elseif ($picture->getError() == UPLOAD_ERR_INI_SIZE) {
