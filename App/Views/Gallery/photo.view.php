@@ -28,7 +28,7 @@ $canManage = $user->isLoggedIn() && $user->getIdentity()->canManage($photo->getA
                 <ul class="post-menu-list">
                     <li><a href="<?= $link->url('gallery.edit', ['id' => $photo->getId()]) ?>">Upraviť</a></li>
                     <li>
-                        <form method="post" action="<?= $link->url('gallery.delete') ?>">
+                        <form method="post" action="<?= $link->url('gallery.delete') ?>" data-confirm="Naozaj chcete zmazať túto fotku?">
                             <input type="hidden" name="id" value="<?= $photo->getId() ?>">
                             <button type="submit">Zmazať fotku</button>
                         </form>

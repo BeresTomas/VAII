@@ -66,7 +66,7 @@ $category = $topic->getCategory();
                             <ul class="post-menu-list">
                                 <li><a href="<?= $link->url('topic.edit', ['id' => $topic->getId()]) ?>">Upraviť</a></li>
                                 <li>
-                                    <form method="post" action="<?= $link->url('topic.delete') ?>">
+                                    <form method="post" action="<?= $link->url('topic.delete') ?>" data-confirm="Naozaj chcete zmazať túto tému aj so všetkými odpoveďami?">
                                         <input type="hidden" name="id" value="<?= $topic->getId() ?>">
                                         <button type="submit">Zmazať tému</button>
                                     </form>
@@ -127,7 +127,7 @@ $category = $topic->getCategory();
                                 <ul class="post-menu-list">
                                     <li><a href="<?= $link->url('post.edit', ['id' => $post->getId()]) ?>">Upraviť</a></li>
                                     <li>
-                                        <form method="post" action="<?= $link->url('post.delete') ?>">
+                                        <form method="post" action="<?= $link->url('post.delete') ?>" data-confirm="Naozaj chcete zmazať túto odpoveď?">
                                             <input type="hidden" name="id" value="<?= $post->getId() ?>">
                                             <button type="submit">Zmazať</button>
                                         </form>

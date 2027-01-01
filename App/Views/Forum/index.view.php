@@ -41,7 +41,7 @@ $canAdd = ($category != null && $category->getId() != App\Configuration::ANNOUNC
                     <ul class="post-menu-list">
                         <li><a href="<?= $link->url('category.edit', ['id' => $category->getId()]) ?>">Upraviť</a></li>
                         <li>
-                            <form method="post" action="<?= $link->url('category.delete') ?>">
+                            <form method="post" action="<?= $link->url('category.delete') ?>" data-confirm="Naozaj chcete zmazať túto kategóriu aj so všetkými podkategóriami, témami a odpoveďami?">
                                 <input type="hidden" name="id" value="<?= $category->getId() ?>">
                                 <button type="submit">Zmazať kategóriu aj s obsahom</button>
                             </form>

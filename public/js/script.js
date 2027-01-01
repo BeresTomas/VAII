@@ -221,3 +221,14 @@ document.addEventListener('DOMContentLoaded', () => {
         new LiveSearch(searchForm);
     }
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    let deleteForms = document.querySelectorAll('form[data-confirm]');
+    for (let i = 0; i < deleteForms.length; i++) {
+        deleteForms[i].addEventListener('submit', (event) => {
+            if (!confirm(deleteForms[i].getAttribute('data-confirm'))) {
+                event.preventDefault();
+            }
+        });
+    }
+});
