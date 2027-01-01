@@ -79,19 +79,22 @@ class AuthController extends BaseController
     public function register(Request $request): Response
     {
         $login = '';
+        $bio = '';
         $formErrors = [];
 
         if ($request->isPost()) {
             $login = trim((string)$request->value('login'));
             $password = (string)$request->value('password');
             $passwordAgain = (string)$request->value('password_again');
+            $bio = trim((string)$request->value('bio'));
 
-            $formErrors = $this->registerErrors($login, $password, $passwordAgain);
+            $formErrors = $this->registerErrors($login, $password, $passwordAgain, $bio);
             if (count($formErrors) == 0) {
                 $user = new User();
                 $user->setLogin($login);
                 $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
                 $user->setRole('user');
+                $user->setBio($bio == '' ? null : $bio);
                 $user->setCreatedAt(date('Y-m-d H:i:s'));
                 try {
                     $user->save();
@@ -103,7 +106,7 @@ class AuthController extends BaseController
                 return $this->redirect($this->url('home.index'));
             }
         }
-        return $this->html(compact('login', 'formErrors'));
+        return $this->html(compact('login', 'bio', 'formErrors'));
     }
 
     /**
@@ -126,10 +129,11 @@ class AuthController extends BaseController
      * @param string $login
      * @param string $password
      * @param string $passwordAgain
+     * @param string $bio
      * @return array List of error messages, empty if everything is OK.
      * @throws Exception
      */
-    private function registerErrors(string $login, string $password, string $passwordAgain): array
+    private function registerErrors(string $login, string $password, string $passwordAgain, string $bio): array
     {
         $errors = [];
         if (mb_strlen($login) < 3 || mb_strlen($login) > 30) {
@@ -141,6 +145,9 @@ class AuthController extends BaseController
             $errors[] = 'Heslo musí mať aspoň 6 znakov!';
         } elseif ($password != $passwordAgain) {
             $errors[] = 'Heslá sa nezhodujú!';
+        }
+        if (mb_strlen($bio) > 500) {
+            $errors[] = 'Text O mne môže mať najviac 500 znakov!';
         }
         return $errors;
     }

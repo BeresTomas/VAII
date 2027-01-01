@@ -3,6 +3,7 @@
 // Vytvorene s pomocou AI (Claude).
 
 /** @var string $login */
+/** @var string $bio */
 /** @var array $formErrors */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
@@ -27,6 +28,9 @@
 
         <label for="password_again">Heslo znova</label>
         <input type="password" id="password_again" name="password_again" required minlength="6">
+
+        <label for="bio">O mne (nepovinné)</label>
+        <textarea id="bio" name="bio" rows="3" maxlength="500"><?= e($bio) ?></textarea>
 
         <button type="submit" class="btn btn-primary">Zaregistrovať sa</button>
     </form>
