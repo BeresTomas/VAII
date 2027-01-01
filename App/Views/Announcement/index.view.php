@@ -9,6 +9,10 @@
 $isAdmin = $user->isLoggedIn() && $user->getIdentity()->isAdmin();
 ?>
 
+<nav class="breadcrumb">
+    <a href="<?= $link->url('home.index') ?>">Úvod</a> / <span>Oznamy</span>
+</nav>
+
 <section class="card category-header category-info">
     <h1>Oznamy</h1>
     <p class="category-desc">Správy od vedenia zväzu a fóra.</p>
