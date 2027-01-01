@@ -694,8 +694,13 @@ tbody tr:nth-child(even) {
   border-radius: 6px;
 }
 
+/* Medzera medzi fotkou a riadkom s nazvom a menu ⋯ */
+.photo-detail .category-top {
+  margin-top: 16px;
+}
+
 .photo-detail h1 {
-  margin: 16px 0 4px;
+  margin: 0 0 4px;
   color: #2f5d3a;
 }
 
